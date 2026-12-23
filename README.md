@@ -18,6 +18,18 @@ Visitors only ever load static pages. Their browsers never call Salesforce.
 | `salesforce/` | The Salesforce DX project (added on Day 5) |
 | `docs/` | Requirements, architecture, decisions and plan |
 
+## Run it locally
+
+Use the Node version in `site/.nvmrc`.
+
+```bash
+cd site
+npm install
+npm run dev
+```
+
+`npm run check` runs every check that a pull request must pass. See [docs/testing.md](docs/testing.md).
+
 ## Status
 
 In progress. The site is built over seven days, one branch and one pull request per day.
