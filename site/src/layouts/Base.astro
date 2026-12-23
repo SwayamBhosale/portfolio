@@ -1,0 +1,81 @@
+---
+import { pageTitle } from '../lib/site';
+
+interface Props {
+  /** Leave out on the home page. */
+  page?: string;
+}
+
+const { page } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#FBFDFF" />
+    {/* Removed at launch, together with the X-Robots-Tag header in vercel.json. */}
+    <meta name="robots" content="noindex" />
+    <title>{pageTitle(page)}</title>
+  </head>
+  <body>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --navy: #0b1f4d;
+    --deep-blue: #0a6fc2;
+    --paper: #fbfdff;
+    --muted: #47598a;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--navy);
+    font-family: system-ui, sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+
+  main {
+    display: grid;
+    min-height: 100svh;
+    align-content: center;
+    padding: 1.5rem clamp(1.25rem, 6vw, 6rem);
+  }
+
+  h1 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: clamp(2.5rem, 6.1vw, 5.5rem);
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+  }
+
+  p {
+    margin: 1rem 0 0;
+    color: var(--muted);
+  }
+
+  a {
+    color: var(--deep-blue);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--navy);
+    outline-offset: 3px;
+  }
+</style>
