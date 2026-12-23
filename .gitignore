@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.astro/
+.vercel/
+
+# Test output
+coverage/
+test-results/
+playwright-report/
+
+# Environment files. Only the example, which has names and no values, is shared.
+.env
+.env.*
+!.env.example
+
+# Salesforce CLI
+.sf/
+.sfdx/
+
+# System and editor files
+.DS_Store
+*.log
+.idea/
+.vscode/

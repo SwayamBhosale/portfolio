@@ -1,0 +1,23 @@
+# Portfolio
+
+The source of my portfolio website. I am Swayam Bhosale, a Salesforce Developer in Nashik, India.
+
+The plan is a static site whose content lives in Salesforce:
+
+1. I edit a record in Salesforce and click Publish.
+2. Salesforce calls a deploy hook on Vercel.
+3. Vercel rebuilds the site with the new content.
+
+Visitors only ever load static pages. Their browsers never call Salesforce.
+
+## Layout
+
+| Folder | Contents |
+| --- | --- |
+| `site/` | The website, built with Astro and TypeScript |
+| `salesforce/` | The Salesforce DX project (added on Day 5) |
+| `docs/` | Requirements, architecture, decisions and plan |
+
+## Status
+
+In progress. The site is built over seven days, one branch and one pull request per day.
