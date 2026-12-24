@@ -1,10 +1,10 @@
 import { currentSection } from '../lib/navigation';
 
 /**
- * How far down the screen a section counts as being read. The limit keeps it right on tall
- * screens, where the section after a short one would otherwise be marked instead.
+ * How far down the screen, in pixels, a section counts as being read. It is just below the place
+ * where a header link stops, so a short section is marked and not the one after it.
  */
-const markerLine = () => Math.min(window.innerHeight * 0.45, 400);
+const markerLine = 200;
 
 /** Marks the header link of the section being read. Does nothing on pages without sections. */
 export function trackActiveSection(header: HTMLElement): void {
@@ -24,7 +24,7 @@ export function trackActiveSection(header: HTMLElement): void {
     const page = document.documentElement;
     const current = currentSection(
       entries.map(({ id, section }) => ({ id, top: section.getBoundingClientRect().top })),
-      markerLine(),
+      markerLine,
       window.scrollY > 0 && window.scrollY + window.innerHeight >= page.scrollHeight - 2,
     );
     for (const { id, link } of entries) {

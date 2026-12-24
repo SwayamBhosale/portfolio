@@ -5,20 +5,27 @@ import { expectNoViolations } from './accessibility';
 test.describe('header', () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
-  for (const height of [900, 1600]) {
-    test(`marks the section being read on a screen ${height} px high`, async ({ page }) => {
-      await page.setViewportSize({ width: 1440, height });
+  // Skills is shorter than half a screen, so it is the section most easily skipped.
+  for (const section of ['Projects', 'Skills', 'About']) {
+    test(`marks ${section} after its link is used`, async ({ page }) => {
       await page.goto(styleguideUrl);
       const nav = page.getByRole('navigation', { name: 'Main' });
       await expect(nav.locator('[aria-current]')).toHaveCount(0);
 
-      await nav.getByRole('link', { name: 'Projects' }).click();
-      await expect(nav.locator('[aria-current]')).toHaveText('Projects');
+      await nav.getByRole('link', { name: section }).click();
 
-      await page.keyboard.press('End');
-      await expect(nav.locator('[aria-current]')).toHaveText('Contact');
+      await expect(nav.locator('[aria-current]')).toHaveText(section);
     });
   }
+
+  test('marks the last section at the end of the page', async ({ page }) => {
+    await page.goto(styleguideUrl);
+
+    await page.keyboard.press('End');
+
+    const nav = page.getByRole('navigation', { name: 'Main' });
+    await expect(nav.locator('[aria-current]')).toHaveText('Contact');
+  });
 
   test('has no menu button on a wide screen', async ({ page }) => {
     await page.goto(styleguideUrl);

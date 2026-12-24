@@ -42,6 +42,10 @@ The menu is a modal `<dialog>`. The browser keeps focus out of the page behind i
 
 Without JavaScript there is no menu button. The header shows its links in rows instead, and project cards show all their details.
 
+## Current section
+
+The header marks the last section whose top is above a line 200 px from the top of the screen. At the end of the page it always marks the last section. On a very tall screen the page can end before a late section reaches the top, so the last section is marked although the link was for an earlier one.
+
 ## Trailhead artwork
 
 Four earned badges are shown with their original files, unaltered. A page that shows a badge must pass `badgeNotice` to the layout. The Trailhead mascot, the rank patch and the Legend banner are not used, so rank and status are shown as text.
@@ -51,7 +55,7 @@ Four earned badges are shown with their original files, unaltered. A page that s
 | Design | Site | Reason |
 | --- | --- | --- |
 | Dashed boxes with placeholder text | Hidden until there is real content | No placeholder may be public |
-| The current section is found at 45% of the screen height | The same, but never lower than 400 px | On tall screens the wrong section was marked |
+| The current section is found at 45% of the screen height | Found 200 px from the top | A short section was skipped, and the one after it was marked |
 | Mascot, rank patch and Legend banner | Kingfisher and text | Salesforce brand rules |
 | No tags | A small `Tag` component | Added for lists of tools. It uses only existing tokens |
 
