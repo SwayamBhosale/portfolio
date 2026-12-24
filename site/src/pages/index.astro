@@ -1,9 +1,12 @@
 ---
+import PageMessage from '../components/PageMessage.astro';
 import Base from '../layouts/Base.astro';
 import { site } from '../lib/site';
 ---
 
 <Base>
-  <h1>{site.name}</h1>
-  <p>{site.role}</p>
+  <PageMessage>
+    <h1>{site.name}</h1>
+    <p>{site.role}</p>
+  </PageMessage>
 </Base>

@@ -2,14 +2,22 @@
 import '../styles/global.css';
 import bodyFont from '../assets/fonts/libre-franklin-latin.woff2?url';
 import headingFont from '../assets/fonts/source-serif-4-latin.woff2?url';
-import { pageTitle } from '../lib/site';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import type { Section } from '../lib/navigation';
+import { pageTitle, site } from '../lib/site';
 
 interface Props {
   /** Leave out on the home page. */
   page?: string;
+  /** Links in the header. Leave out while the sections they point to do not exist. */
+  sections?: readonly Section[];
+  homePath?: string;
+  parent?: string;
+  notice?: string;
 }
 
-const { page } = Astro.props;
+const { page, sections = [], homePath = '/', parent, notice } = Astro.props;
 ---
 
 <!doctype html>
@@ -26,26 +34,43 @@ const { page } = Astro.props;
     <title>{pageTitle(page)}</title>
   </head>
   <body>
-    <main>
+    <a class="skip" href="#content">
+      Skip to content
+    </a>
+    <Header person={site} sections={sections} homePath={homePath} parent={parent} />
+    <main id="content">
       <slot />
     </main>
+    <Footer person={site} notice={notice} />
   </body>
 </html>
 
 <style>
-  main {
-    display: grid;
+  body {
+    display: flex;
+    flex-direction: column;
     min-height: 100svh;
-    align-content: center;
-    gap: var(--space-4);
-    padding: var(--space-5) var(--gutter);
   }
 
-  main :global(h1) {
-    font-size: var(--size-heading);
+  main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
   }
 
-  main :global(p) {
-    color: var(--text-muted);
+  .skip {
+    position: fixed;
+    top: var(--space-2);
+    left: var(--space-2);
+    z-index: calc(var(--layer-header) + 1);
+    padding: var(--space-3) var(--space-5);
+    border-radius: var(--radius-button);
+    background: var(--navy);
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  .skip:not(:focus) {
+    transform: translateY(-200%);
   }
 </style>

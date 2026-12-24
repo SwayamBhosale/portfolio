@@ -1,0 +1,44 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+/** A link whose orange underline draws on hover, and stays when the link is current. */
+type Props = HTMLAttributes<'a'> & { href: string };
+---
+
+<a class="nav-link" {...Astro.props}>
+  <slot />
+</a>
+
+<style>
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: inherit;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 6px;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--orange);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform var(--duration-underline) var(--ease-travel);
+  }
+
+  .nav-link[aria-current]::after {
+    transform: none;
+  }
+
+  @media (hover: hover) {
+    .nav-link:hover::after {
+      transform: none;
+    }
+  }
+</style>

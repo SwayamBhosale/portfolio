@@ -1,0 +1,25 @@
+---
+/** A short message in the middle of an otherwise empty page. */
+---
+
+<div class="message">
+  <slot />
+</div>
+
+<style>
+  .message {
+    display: grid;
+    flex: 1;
+    align-content: center;
+    gap: var(--space-4);
+    padding: var(--space-8) var(--gutter);
+  }
+
+  .message :global(h1) {
+    font-size: var(--size-heading);
+  }
+
+  .message :global(p) {
+    color: var(--text-muted);
+  }
+</style>

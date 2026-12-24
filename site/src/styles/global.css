@@ -69,6 +69,14 @@ a {
   outline-offset: 4px;
 }
 
+/* A dark surface: text, links and focus rings switch to light. */
+.on-navy {
+  --focus: var(--white);
+
+  background: var(--navy);
+  color: var(--white);
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
