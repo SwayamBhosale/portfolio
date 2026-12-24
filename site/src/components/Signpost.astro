@@ -1,0 +1,93 @@
+---
+interface Props {
+  signs: readonly { label: string; value: string }[];
+}
+
+const { signs } = Astro.props;
+
+/** The planks point right and left in turn. */
+const planks = ['M8 6L250 2L276 28L252 56L6 52Z', 'M28 4L272 6L274 54L30 56L2 30Z'];
+---
+
+<dl class="signpost">
+  {signs.map(({ label, value }, index) => (
+    <div class="plank">
+      <svg aria-hidden="true" viewBox="0 0 278 58" fill="none">
+        <path
+          d={planks[index % planks.length]}
+          fill="var(--paper)"
+          stroke="var(--navy)"
+          stroke-width="4"
+          stroke-linejoin="round"
+        />
+      </svg>
+      <dt>{label}</dt>
+      <dd>{value}</dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  .signpost {
+    position: relative;
+    display: grid;
+    gap: 10px;
+    width: 278px;
+    padding: 20px 0 32px;
+  }
+
+  .signpost::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 128px;
+    width: 14px;
+    border-radius: 6px;
+    background: var(--navy);
+  }
+
+  .plank {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 58px;
+    padding: 0 40px;
+    rotate: -2deg;
+  }
+
+  .plank:nth-child(2) {
+    rotate: 1.5deg;
+  }
+
+  .plank:nth-child(3) {
+    rotate: -1deg;
+  }
+
+  .plank:nth-child(4) {
+    rotate: 2deg;
+  }
+
+  .plank svg {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+  }
+
+  dt,
+  dd {
+    position: relative;
+  }
+
+  dt {
+    font-size: var(--size-body);
+    font-weight: 600;
+  }
+
+  dd {
+    font-family: var(--font-heading);
+    font-size: var(--size-card);
+    font-variant-numeric: lining-nums tabular-nums;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+</style>

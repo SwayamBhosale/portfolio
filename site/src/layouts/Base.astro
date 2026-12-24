@@ -5,7 +5,7 @@ import headingFont from '../assets/fonts/source-serif-4-latin.woff2?url';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import type { Section } from '../lib/navigation';
-import { pageTitle, site } from '../lib/site';
+import { pageTitle, site, type Person } from '../lib/site';
 
 interface Props {
   /** Leave out on the home page. */
@@ -15,9 +15,11 @@ interface Props {
   homePath?: string;
   parent?: string;
   notice?: string;
+  /** Only the styleguide sets this, to show states that real content does not reach yet. */
+  person?: Person;
 }
 
-const { page, sections = [], homePath = '/', parent, notice } = Astro.props;
+const { page, sections = [], homePath = '/', parent, notice, person = site } = Astro.props;
 ---
 
 <!doctype html>
@@ -37,11 +39,11 @@ const { page, sections = [], homePath = '/', parent, notice } = Astro.props;
     <a class="skip" href="#content">
       Skip to content
     </a>
-    <Header person={site} sections={sections} homePath={homePath} parent={parent} />
+    <Header person={person} sections={sections} homePath={homePath} parent={parent} />
     <main id="content">
       <slot />
     </main>
-    <Footer person={site} notice={notice} />
+    <Footer person={person} notice={notice} />
   </body>
 </html>
 

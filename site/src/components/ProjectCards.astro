@@ -1,0 +1,21 @@
+---
+/** The row that holds the project cards. Below 1180 px the cards stack. */
+---
+
+<div class="cards">
+  <slot />
+</div>
+
+<style>
+  .cards {
+    display: flex;
+    gap: var(--space-5);
+    container-type: inline-size;
+  }
+
+  @media (max-width: 1180px) {
+    .cards {
+      flex-direction: column;
+    }
+  }
+</style>

@@ -1,0 +1,73 @@
+---
+import type { ComponentProps } from 'astro/types';
+import SignShape from './illustrations/SignShape.astro';
+
+interface Props {
+  kind: ComponentProps<typeof SignShape>['kind'];
+  label: string;
+  /** A second line, such as the record the system sends. */
+  detail?: string | undefined;
+}
+
+const { kind, label, detail } = Astro.props;
+---
+
+<div class:list={['sign', kind]}>
+  <SignShape kind={kind} />
+  <p class="text">
+    <span class="label">{label}</span>
+    {detail && <span class="detail">{detail}</span>}
+  </p>
+</div>
+
+<style>
+  .sign {
+    position: relative;
+    width: fit-content;
+    rotate: var(--tilt);
+  }
+
+  /* The text sits on a drawing of a fixed size, so it is placed by hand for each drawing. */
+  .ticket {
+    --tilt: -3deg;
+    --text-at: 21px auto auto 70px;
+  }
+
+  .document {
+    --tilt: 2deg;
+    --text-at: 28px auto auto 17px;
+  }
+
+  .bubble {
+    --tilt: -1.5deg;
+    --text-at: 16px auto auto 28px;
+  }
+
+  .browser {
+    --tilt: 1.5deg;
+    --text-at: 37px auto auto 16px;
+  }
+
+  .text {
+    position: absolute;
+    inset: var(--text-at);
+    display: grid;
+    white-space: nowrap;
+  }
+
+  .label {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .detail {
+    color: var(--text-body);
+    font-size: 14px;
+    line-height: 1.3;
+  }
+
+  .bubble .detail {
+    color: var(--navy);
+  }
+</style>

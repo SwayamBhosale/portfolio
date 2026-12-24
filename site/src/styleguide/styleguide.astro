@@ -1,0 +1,402 @@
+---
+import Badge from '../components/Badge.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import Cloud from '../components/illustrations/Cloud.astro';
+import Drawing from '../components/illustrations/Drawing.astro';
+import Hills from '../components/illustrations/Hills.astro';
+import Kingfisher from '../components/illustrations/Kingfisher.astro';
+import Packet from '../components/illustrations/Packet.astro';
+import Pole from '../components/illustrations/Pole.astro';
+import Postbox from '../components/illustrations/Postbox.astro';
+import SkillArt from '../components/illustrations/SkillArt.astro';
+import TrailHills from '../components/illustrations/TrailHills.astro';
+import Wire from '../components/illustrations/Wire.astro';
+import NavLink from '../components/NavLink.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ProjectCards from '../components/ProjectCards.astro';
+import RecordCard from '../components/RecordCard.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Sign from '../components/Sign.astro';
+import Signpost from '../components/Signpost.astro';
+import Tag from '../components/Tag.astro';
+import TextLink from '../components/TextLink.astro';
+import Base from '../layouts/Base.astro';
+import { badgeNotice } from '../lib/badges';
+import { homeSections } from '../lib/navigation';
+import { site } from '../lib/site';
+import Example from './Example.astro';
+import { sampleDecision, sampleFacts, sampleProject } from './samples';
+
+const colours = [
+  'navy',
+  'deep-blue',
+  'blue',
+  'sky',
+  'pale',
+  'wash',
+  'orange',
+  'paper',
+  'white',
+  'line',
+  'text-body',
+  'text-muted',
+];
+const sizes = ['label', 'small', 'text', 'body', 'lead'];
+const headings = ['card', 'record', 'row', 'heading-project', 'heading-about', 'heading'];
+const spaces = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+const radii = ['small', 'button', 'option', 'step', 'record', 'panel'];
+---
+
+<Base
+  page="Styleguide"
+  sections={homeSections}
+  homePath="/styleguide"
+  notice={badgeNotice}
+  person={{ ...site, resumeUrl: '#buttons' }}
+>
+  <Example title="Display heading">
+    <h1>Styleguide</h1>
+  </Example>
+
+  <Example title="Colour">
+    <ul class="swatches">
+      {colours.map((name) => (
+        <li>
+          <span class="swatch" style={`background: var(--${name})`} />
+          {name}
+        </li>
+      ))}
+    </ul>
+  </Example>
+
+  <Example title="Type scale">
+    {headings.map((name) => (
+      <p class="serif" style={`font-size: var(--size-${name})`}>
+        {name}
+      </p>
+    ))}
+    {sizes.map((name) => (
+      <p style={`font-size: var(--size-${name})`}>{name}: Libre Franklin</p>
+    ))}
+  </Example>
+
+  <Example title="Space, radius and border">
+    <ul class="row">
+      {spaces.map((step) => (
+        <li class="space" style={`width: var(--space-${step})`}>
+          {step}
+        </li>
+      ))}
+    </ul>
+    <ul class="row">
+      {radii.map((name) => (
+        <li class="radius" style={`border-radius: var(--radius-${name})`}>
+          {name}
+        </li>
+      ))}
+    </ul>
+  </Example>
+
+  <Example title="Hero scene: hills, pole, wire, cloud, packet, kingfisher and signs" bleed>
+    <div class="scene">
+      <Drawing width={1440} height={900}>
+        <Hills />
+        <Pole />
+        <Wire />
+        <Cloud />
+        <g transform="translate(429 229)">
+          <Packet glow />
+        </g>
+        <g transform="translate(1244 326) scale(.96)">
+          <Kingfisher />
+        </g>
+      </Drawing>
+    </div>
+  </Example>
+
+  <Example title="Signs">
+    <div class="row">
+      <Sign kind="ticket" label="Support desk" detail="Case" />
+      <Sign kind="document" label="Python service" detail="Form__c" />
+      <Sign kind="bubble" label="Agentforce" detail="On it." />
+      <Sign kind="browser" label="Partner website" detail="Signup__c" />
+    </div>
+  </Example>
+
+  <Example title="Buttons, links and icons" id="buttons">
+    <div class="row">
+      <Button href="#buttons">Primary</Button>
+      <Button href="#buttons" variant="secondary">
+        Secondary
+      </Button>
+      <Button href="#buttons" variant="secondary" size="small">
+        Small
+      </Button>
+      <TextLink href="#buttons">Text link</TextLink>
+      <NavLink href="#buttons">Nav link</NavLink>
+      <NavLink href="#buttons" aria-current="true">
+        Current nav link
+      </NavLink>
+      <Icon name="arrow" />
+      <Icon name="arrow-back" />
+      <Icon name="check" />
+      <Icon name="plus" />
+    </div>
+  </Example>
+
+  <Example
+    title="Project cards: with every field, open, and with required fields only"
+    id="projects"
+  >
+    <ProjectCards>
+      <ProjectCard
+        {...sampleProject}
+        title="Sample project with every field"
+        art="ticket"
+        tone="pale"
+        href="#projects"
+      />
+      <ProjectCard
+        {...sampleProject}
+        title="Sample project, open"
+        art="form"
+        tone="navy"
+        href="#projects"
+        open
+      />
+      <ProjectCard
+        title="Sample project with little content"
+        summary={sampleProject.summary}
+        tools={[]}
+        art="signup"
+        tone="sky"
+      />
+    </ProjectCards>
+  </Example>
+
+  <Example title="Record cards: candidate, project and decision" id="experience">
+    <div class="records">
+      <div class="candidate">
+        <svg
+          class="perched"
+          aria-hidden="true"
+          width="200"
+          height="130"
+          viewBox="0 0 200 130"
+          fill="none"
+        >
+          <g transform="translate(120 122) scale(.6)">
+            <Kingfisher />
+          </g>
+        </svg>
+        <RecordCard
+          object="Candidate__c"
+          title={site.name}
+          fields={[
+            { label: 'Role', value: site.tagline },
+            { label: 'Based in', value: site.location },
+            { label: 'Empty field', value: undefined },
+          ]}
+        >
+          <Fragment slot="actions">
+            <Button href="#experience">Download résumé</Button>
+            <Button href="#experience" variant="secondary">
+              LinkedIn
+            </Button>
+          </Fragment>
+        </RecordCard>
+      </div>
+      <RecordCard object="Project__c" fields={sampleFacts} layout="row" />
+      <RecordCard
+        object="Decision__c"
+        title={sampleDecision.question}
+        fields={sampleDecision.fields}
+        tone="sky"
+      />
+    </div>
+  </Example>
+
+  <Example title="Signpost, badges and the trail" id="certifications">
+    <div class="row start">
+      <Signpost
+        signs={[
+          { label: 'Badges', value: '111' },
+          { label: 'Points', value: '60,400' },
+          { label: 'Superbadges', value: '4' },
+          { label: 'Trails', value: '9' },
+        ]}
+      />
+      <Badge
+        name="Certified Agentforce Specialist"
+        detail="December 2025"
+        image="certified-agentforce-specialist"
+        size="large"
+      />
+      <Badge
+        name="Prompt Builder Templates"
+        detail="24 November 2025"
+        image="prompt-builder-templates"
+      />
+      <Badge name="Ranger rank" detail="Without artwork" />
+    </div>
+    <div class="scene trail">
+      <Drawing width={1440} height={900}>
+        <TrailHills />
+      </Drawing>
+    </div>
+  </Example>
+
+  <Example title="Skill drawings and tags" id="skills">
+    <div class="row">
+      {(['plug', 'code', 'flow', 'chat'] as const).map((kind) => (
+        <div class="skill">
+          <SkillArt kind={kind} />
+        </div>
+      ))}
+      {sampleProject.tools.map((tool) => (
+        <Tag>{tool}</Tag>
+      ))}
+    </div>
+  </Example>
+
+  <Example title="Section headings" id="about">
+    <div class="stack">
+      <SectionHeading>Section heading</SectionHeading>
+      <SectionHeading size="about">About heading</SectionHeading>
+      <SectionHeading size="project">Project page heading</SectionHeading>
+    </div>
+  </Example>
+
+  <section class="contact on-navy" id="contact">
+    <div class="stack">
+      <SectionHeading size="contact">Contact heading</SectionHeading>
+      <div class="row">
+        <Button href="#contact" variant="accent" size="large">
+          Accent, large
+        </Button>
+        <Button href="#contact" variant="secondary">
+          Secondary on navy
+        </Button>
+        <NavLink href="#contact">Nav link on navy</NavLink>
+      </div>
+    </div>
+    <div class="postbox">
+      <Postbox />
+    </div>
+  </section>
+</Base>
+
+<style>
+  h1 {
+    font-size: var(--size-display);
+    letter-spacing: var(--tracking-display);
+  }
+
+  .serif {
+    font-family: var(--font-heading);
+    letter-spacing: var(--tracking-card);
+    line-height: 1.25;
+  }
+
+  .row,
+  .swatches {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-5) var(--space-6);
+    padding: 0;
+    list-style: none;
+  }
+
+  .row + .row {
+    margin-top: var(--space-6);
+  }
+
+  .start {
+    align-items: flex-start;
+  }
+
+  .stack {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .swatches li {
+    width: 110px;
+    font-size: var(--size-label);
+  }
+
+  .swatch {
+    display: block;
+    height: 64px;
+    border: var(--border-line);
+    border-radius: var(--radius-button);
+  }
+
+  .space {
+    height: 40px;
+    background: var(--sky);
+    font-size: var(--size-label);
+  }
+
+  .radius {
+    display: grid;
+    place-items: center;
+    width: 96px;
+    height: 72px;
+    border: var(--border-card);
+    font-size: var(--size-label);
+  }
+
+  .scene {
+    overflow: hidden;
+  }
+
+  .trail {
+    margin-top: var(--space-8);
+    background: var(--pale);
+  }
+
+  .records {
+    display: grid;
+    gap: var(--space-8);
+    max-width: 920px;
+  }
+
+  .candidate {
+    position: relative;
+    max-width: 500px;
+    margin-top: 122px;
+  }
+
+  .perched {
+    position: absolute;
+    top: -122px;
+    right: 26px;
+    overflow: visible;
+  }
+
+  .skill {
+    width: 80px;
+  }
+
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px 24px;
+    overflow: hidden;
+    padding: var(--space-10) var(--gutter-end) 0 var(--gutter);
+  }
+
+  .contact .stack {
+    padding-bottom: 90px;
+  }
+
+  .postbox {
+    width: 380px;
+    max-width: 100%;
+  }
+</style>

@@ -1,0 +1,39 @@
+---
+interface Props {
+  name: 'arrow' | 'arrow-back' | 'check' | 'plus';
+}
+
+const { name } = Astro.props;
+
+const icons = {
+  arrow: { size: [28, 20], path: 'M3 10H25M17 2L25 10L17 18', width: 3 },
+  'arrow-back': { size: [28, 20], path: 'M25 10H3M11 2L3 10L11 18', width: 3 },
+  check: { size: [24, 24], path: 'M4 13L10 19L21 5', width: 4 },
+  plus: { size: [20, 20], path: 'M10 2V18M2 10H18', width: 3 },
+};
+const { size, path, width } = icons[name];
+---
+
+<svg
+  class="icon"
+  aria-hidden="true"
+  width={size[0]}
+  height={size[1]}
+  viewBox={`0 0 ${size.join(' ')}`}
+  fill="none"
+>
+  <path
+    d={path}
+    stroke={name === 'plus' ? 'currentColor' : 'var(--orange)'}
+    stroke-width={width}
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  ></path>
+</svg>
+
+<style>
+  .icon {
+    display: block;
+    flex: none;
+  }
+</style>

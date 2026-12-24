@@ -1,0 +1,378 @@
+---
+import type { ComponentProps } from 'astro/types';
+import Icon from './Icon.astro';
+import ProjectArt from './illustrations/ProjectArt.astro';
+
+interface Props {
+  title: string;
+  summary: string;
+  art: ComponentProps<typeof ProjectArt>['kind'];
+  tone: 'pale' | 'navy' | 'sky';
+  tools: readonly string[];
+  /** Leave out while the project has no page. */
+  href?: string | undefined;
+  result?: string | undefined;
+  role?: string | undefined;
+  decision?: string | undefined;
+  open?: boolean;
+}
+
+const {
+  title,
+  summary,
+  art,
+  tone,
+  tools,
+  href,
+  result,
+  role,
+  decision,
+  open = false,
+} = Astro.props;
+
+const details = [
+  { label: 'My role', value: role },
+  { label: 'Key decision', value: decision },
+  { label: 'Built with', value: tools.join(', ') },
+].filter(({ value }) => value);
+---
+
+<article class:list={['card', tone, { 'on-navy': tone === 'navy' }]}>
+  <div class="main">
+    <div class="art">
+      <ProjectArt kind={art} />
+    </div>
+    <h3>
+      {href ? (
+        <a class="cover-link" href={href}>
+          {title}
+        </a>
+      ) : (
+        title
+      )}
+    </h3>
+    <p class="summary">{summary}</p>
+    {result && <p class="result">{result}</p>}
+    {href && (
+      <p class="more" aria-hidden="true">
+        <span class="more-text">Read the case study</span>
+        <Icon name="arrow" />
+      </p>
+    )}
+  </div>
+  {details.length > 0 && (
+    <>
+      {/* Before the details in the page order, so the keyboard reaches them after opening. */}
+      <button
+        class="plus"
+        type="button"
+        aria-expanded={open ? 'true' : 'false'}
+        aria-label={`Quick look: ${title}`}
+      >
+        <Icon name="plus" />
+      </button>
+      <dl class="details">
+        {details.map(({ label, value }) => (
+          <div>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </>
+  )}
+</article>
+
+<script>
+  import { setUpQuickLook } from '../scripts/quick-look';
+
+  setUpQuickLook([...document.querySelectorAll<HTMLButtonElement>('.plus')]);
+</script>
+
+<style>
+  .card {
+    --card-text: var(--text-body);
+    --closed-width: calc((100cqw - 2 * var(--space-5)) / 3.85);
+
+    position: relative;
+    display: grid;
+    flex: 1 1 0;
+    /* Fixed columns, so the text does not wrap again while a card changes width. */
+    grid-template-columns: var(--closed-width) calc(0.85 * var(--closed-width));
+    min-width: 0;
+    min-height: 592px;
+    overflow: hidden;
+    border-radius: var(--radius-panel);
+    transition: flex-grow var(--duration-travel) var(--ease-travel);
+  }
+
+  .card:has([aria-expanded='true']) {
+    flex-grow: 1.85;
+  }
+
+  .pale {
+    background: var(--pale);
+  }
+
+  .navy {
+    --card-text: var(--text-on-navy);
+  }
+
+  .sky {
+    --card-text: var(--text-on-sky);
+
+    background: var(--sky);
+  }
+
+  .main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: 18px 20px 24px 26px;
+  }
+
+  .art {
+    flex: none;
+    width: 100%;
+    max-width: 238px;
+  }
+
+  h3 {
+    font-family: var(--font-heading);
+    font-size: var(--size-card);
+    font-weight: 400;
+    letter-spacing: var(--tracking-card);
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  .cover-link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* The whole card is clickable, but the real link is its title. */
+  .cover-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .cover-link:focus-visible {
+    outline: none;
+  }
+
+  .card:has(.cover-link:focus-visible) {
+    outline: 3px solid var(--deep-blue);
+    outline-offset: 4px;
+  }
+
+  .summary {
+    color: var(--card-text);
+    font-size: var(--size-text);
+    line-height: 1.45;
+  }
+
+  .result {
+    padding: 11px 14px;
+    border: 2px solid currentColor;
+    border-radius: var(--radius-button);
+    font-size: var(--size-label);
+    line-height: 1.4;
+  }
+
+  .more {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    font-size: var(--size-text);
+    font-weight: 600;
+  }
+
+  .result + .more {
+    margin-top: 0;
+  }
+
+  .summary + .result {
+    margin-top: auto;
+  }
+
+  .more-text {
+    position: relative;
+  }
+
+  .more-text::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -5px;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--orange);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform var(--duration-underline) var(--ease-travel);
+  }
+
+  .more :global(.icon) {
+    transition: transform var(--duration-underline) var(--ease-arrive);
+  }
+
+  .plus {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border: 2.5px solid var(--navy);
+    border-radius: var(--radius-option);
+    background: var(--paper);
+    color: var(--navy);
+    cursor: pointer;
+  }
+
+  .plus :global(.icon) {
+    transition: rotate var(--duration-spring) var(--ease-spring);
+  }
+
+  .plus[aria-expanded='true'] :global(.icon) {
+    rotate: 135deg;
+  }
+
+  .details {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 76px 24px 24px 0;
+    font-size: var(--size-small);
+  }
+
+  .plus[aria-expanded='false'] + .details {
+    visibility: hidden;
+  }
+
+  dt {
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  dd {
+    color: var(--card-text);
+  }
+
+  @media (hover: hover) {
+    .card:hover .more-text::after {
+      transform: none;
+    }
+
+    .card:hover .more :global(.icon) {
+      transform: translateX(8px);
+    }
+  }
+
+  /* On smaller screens, and without scripting, every card shows its details. */
+  @media (max-width: 1180px) {
+    .card {
+      display: block;
+      flex: none;
+      min-height: 0;
+    }
+
+    .main {
+      padding: 20px 24px 8px;
+    }
+
+    .main:last-child {
+      padding-bottom: 28px;
+    }
+
+    .summary + .result {
+      margin-top: 4px;
+    }
+
+    .plus {
+      display: none;
+    }
+
+    .plus[aria-expanded='false'] + .details {
+      visibility: visible;
+    }
+
+    .details {
+      flex-flow: row wrap;
+      padding: 16px 24px 28px;
+    }
+
+    .details > div {
+      flex: 1 1 240px;
+    }
+  }
+
+  @media (min-width: 701px) and (max-width: 1180px) {
+    .main {
+      display: grid;
+      grid-template-rows: 1fr auto auto auto 1fr;
+      grid-template-columns: 272px minmax(0, 1fr);
+      column-gap: 36px;
+    }
+
+    .art {
+      grid-row: 1 / span 5;
+    }
+
+    h3 {
+      grid-row: 2;
+      font-size: 2.375rem;
+    }
+
+    .summary {
+      grid-row: 3;
+      font-size: var(--size-body);
+    }
+
+    .result {
+      grid-row: 4;
+    }
+
+    .more {
+      grid-row: 5;
+      align-self: start;
+      margin-top: 0;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .art {
+      width: 72%;
+      max-width: 172px;
+    }
+
+    .details {
+      gap: 14px;
+    }
+
+    .details > div {
+      flex-basis: 100%;
+    }
+  }
+
+  @media (scripting: none) {
+    .plus {
+      display: none;
+    }
+
+    .card {
+      grid-template-columns: 1fr;
+    }
+
+    .plus[aria-expanded='false'] + .details {
+      visibility: visible;
+      padding: 0 24px 24px 26px;
+    }
+  }
+</style>
