@@ -1,0 +1,96 @@
+:root {
+  /* Colour: brand */
+  --navy: #0b1f4d;
+  --blue: #1ca3ff;
+  --deep-blue: #0a6fc2;
+  --sky: #8fd0f8;
+  --pale: #d3ecff;
+  --wash: #eaf5ff;
+  --orange: #ff6a2b; /* Fills and accents only. Too light for small text on a light surface. */
+  --glow: #ffd9c7;
+  --paper: #fbfdff;
+  --white: #ffffff;
+  --line: #b9d3ee;
+
+  /* Colour: text, by the surface it sits on */
+  --text-body: #2a3d70;
+  --text-muted: #47598a;
+  --text-on-sky: #12295f;
+  --text-on-navy: #cfe0fa;
+  --text-on-navy-muted: #a9c2ea;
+  --focus: var(--deep-blue);
+
+  /* Type */
+  --font-heading:
+    'Source Serif 4', 'Heading fallback Georgia', 'Heading fallback Times', 'Heading fallback Noto',
+    serif;
+  --font-body:
+    'Libre Franklin', 'Body fallback Arial', 'Body fallback Roboto', 'Helvetica Neue', sans-serif;
+
+  --size-label: 0.9375rem;
+  --size-small: 1rem;
+  --size-text: 1.0625rem;
+  --size-body: 1.125rem;
+  --size-lead: 1.25rem;
+  --size-card: 1.875rem;
+  --size-record: 2.375rem;
+  --size-row: clamp(1.875rem, 3.6vw, 3.25rem);
+  --size-heading-project: clamp(2.125rem, 3.9vw, 3.5rem);
+  --size-heading-about: clamp(2.25rem, 4.5vw, 4rem);
+  --size-heading: clamp(2.5rem, 6.1vw, 5.5rem);
+  --size-heading-contact: clamp(2.75rem, 6.7vw, 6rem);
+  --size-display: clamp(2.875rem, 8.9vw, 8rem);
+  --size-menu: 2.875rem;
+
+  --leading-heading: 1.02;
+  --leading-card: 1.1;
+  --leading-text: 1.5;
+  --tracking-display: -0.04em;
+  --tracking-heading: -0.035em;
+  --tracking-card: -0.025em;
+
+  /* Space */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 28px;
+  --space-7: 36px;
+  --space-8: 48px;
+  --space-9: 72px;
+  --space-10: 130px;
+
+  --page: 1440px;
+  --gutter: clamp(20px, 4.45vw, 64px);
+  /* Wider on the right, to leave room for the page wire. */
+  --gutter-end: clamp(20px, 7.4vw, 106px);
+  --header-height: 81px;
+
+  /* Shape */
+  --radius-small: 10px;
+  --radius-button: 12px;
+  --radius-option: 14px;
+  --radius-step: 20px;
+  --radius-record: 24px;
+  --radius-panel: 28px;
+
+  --border-hairline: 1px solid var(--line);
+  --border-line: 2px solid var(--navy);
+  --border-card: 4px solid var(--navy);
+
+  /* Layers */
+  --layer-scene: 1;
+  --layer-content: 2;
+  --layer-header: 50;
+
+  /* Motion */
+  --ease-arrive: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-travel: cubic-bezier(0.6, 0, 0.15, 1);
+  --ease-spring: cubic-bezier(0.3, 1.5, 0.5, 1);
+  --duration-hover: 250ms;
+  --duration-underline: 350ms;
+  --duration-arrive: 700ms;
+  --duration-travel: 750ms;
+  --duration-spring: 650ms;
+}
