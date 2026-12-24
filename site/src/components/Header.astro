@@ -1,0 +1,125 @@
+---
+import type { Section } from '../lib/navigation';
+import type { Candidate } from '../content-source';
+import Button from './Button.astro';
+import NavLink from './NavLink.astro';
+import PhoneMenu from './PhoneMenu.astro';
+
+interface Props {
+  candidate: Candidate;
+  sections: readonly Section[];
+  /** The page that holds the sections. */
+  homePath: string;
+  /** The section a sub-page belongs to, such as `projects` on a project page. */
+  parent?: string | undefined;
+}
+
+const { candidate, sections, homePath, parent } = Astro.props;
+---
+
+<header class="header">
+  <div class="bar">
+    <p class="identity">
+      <a class="name" href={homePath}>
+        {candidate.name}
+      </a>
+      <span class="tagline">{candidate.tagline}</span>
+    </p>
+    {sections.length > 0 && (
+      <nav class="links" aria-label="Main">
+        {sections.map(({ id, label }) => (
+          <NavLink
+            href={`${homePath}#${id}`}
+            data-section={id}
+            aria-current={id === parent ? 'page' : undefined}
+          >
+            {label}
+          </NavLink>
+        ))}
+        {candidate.resumeUrl && (
+          <Button href={candidate.resumeUrl} variant="secondary" size="small">
+            Résumé
+          </Button>
+        )}
+      </nav>
+    )}
+    {sections.length > 0 && (
+      <PhoneMenu candidate={candidate} sections={sections} homePath={homePath} />
+    )}
+  </div>
+</header>
+
+<script>
+  import { trackActiveSection } from '../scripts/active-section';
+
+  const header = document.querySelector<HTMLElement>('.header');
+  if (header) trackActiveSection(header);
+</script>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: var(--layer-header);
+    padding: 0 var(--gutter);
+    background: var(--paper);
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 24px;
+    max-width: calc(var(--page) - 2 * var(--gutter));
+    margin: 0 auto;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--navy);
+  }
+
+  .identity {
+    display: flex;
+    align-items: center;
+    column-gap: var(--space-4);
+  }
+
+  .name {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .tagline {
+    color: var(--text-muted);
+    font-size: var(--size-small);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 30px;
+    font-size: var(--size-small);
+  }
+
+  @media (max-width: 1260px) {
+    .tagline {
+      display: none;
+    }
+  }
+
+  @media (max-width: 1000px) and (scripting: enabled) {
+    .links {
+      display: none;
+    }
+  }
+
+  /* The links take several rows here, so the header must not stay over the text. */
+  @media (max-width: 1000px) and (scripting: none) {
+    .header {
+      position: static;
+    }
+  }
+</style>

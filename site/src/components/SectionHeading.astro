@@ -1,0 +1,29 @@
+---
+interface Props {
+  size?: 'section' | 'about' | 'project' | 'contact';
+}
+
+const { size = 'section' } = Astro.props;
+---
+
+<h2 class={size}>
+  <slot />
+</h2>
+
+<style>
+  .section {
+    font-size: var(--size-heading);
+  }
+
+  .about {
+    font-size: var(--size-heading-about);
+  }
+
+  .project {
+    font-size: var(--size-heading-project);
+  }
+
+  .contact {
+    font-size: var(--size-heading-contact);
+  }
+</style>

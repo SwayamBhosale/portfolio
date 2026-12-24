@@ -1,0 +1,69 @@
+---
+interface Props {
+  href: string;
+  /** `accent` is for the one main action on a dark surface. */
+  variant?: 'primary' | 'secondary' | 'accent';
+  size?: 'small' | 'medium' | 'large';
+}
+
+const { href, variant = 'primary', size = 'medium' } = Astro.props;
+---
+
+<a class:list={['button', variant, size]} href={href}>
+  <slot />
+</a>
+
+<style>
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid transparent;
+    border-radius: var(--radius-button);
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: transform var(--duration-hover) var(--ease-arrive);
+  }
+
+  .small {
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: var(--radius-small);
+    font-size: var(--size-small);
+  }
+
+  .medium {
+    min-height: 52px;
+    padding: 0 22px;
+    font-size: var(--size-text);
+  }
+
+  .large {
+    min-height: 60px;
+    padding: 0 28px;
+    font-size: 1.1875rem;
+  }
+
+  .primary {
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  /* Takes the colour of its surface, so it works on light and dark. */
+  .secondary {
+    border-color: currentColor;
+    color: inherit;
+  }
+
+  .accent {
+    background: var(--orange);
+    color: var(--navy);
+  }
+
+  @media (hover: hover) {
+    .button:hover {
+      transform: translateY(-2px);
+    }
+  }
+</style>

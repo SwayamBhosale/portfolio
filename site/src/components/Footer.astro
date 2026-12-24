@@ -1,0 +1,71 @@
+---
+import type { Candidate } from '../content-source';
+import NavLink from './NavLink.astro';
+
+interface Props {
+  candidate: Candidate;
+  /** A legal line, such as the trademark notice on pages that show badges. */
+  notice?: string | undefined;
+}
+
+const { candidate, notice } = Astro.props;
+
+const profiles = [
+  { label: 'LinkedIn', href: candidate.linkedinUrl },
+  { label: 'GitHub', href: candidate.githubUrl },
+  { label: 'Trailblazer profile', href: candidate.trailblazerUrl },
+].flatMap(({ label, href }) => (href ? [{ label, href }] : []));
+---
+
+<footer class="footer on-navy">
+  <div class="inner">
+    {profiles.length > 0 && (
+      <ul class="profiles">
+        {profiles.map(({ label, href }) => (
+          <li>
+            <NavLink href={href} rel="me">
+              {label}
+            </NavLink>
+          </li>
+        ))}
+      </ul>
+    )}
+    <p class="quiet">{candidate.location}</p>
+    {notice && <p class="quiet notice">{notice}</p>}
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding: var(--space-7) var(--gutter);
+  }
+
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-7);
+    max-width: calc(var(--page) - 2 * var(--gutter));
+    margin: 0 auto;
+  }
+
+  .profiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) 32px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .quiet {
+    color: var(--text-on-navy-muted);
+    font-size: var(--size-small);
+  }
+
+  .notice {
+    flex-basis: 100%;
+    max-width: 80ch;
+    font-size: var(--size-label);
+  }
+</style>

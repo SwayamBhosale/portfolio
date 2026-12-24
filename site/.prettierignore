@@ -1,4 +1,5 @@
 dist/
+dist-styleguide/
 .astro/
 test-results/
 playwright-report/

@@ -1,12 +1,33 @@
 ---
-import { pageTitle } from '../lib/site';
+import '../styles/global.css';
+import bodyFont from '../assets/fonts/libre-franklin-latin.woff2?url';
+import headingFont from '../assets/fonts/source-serif-4-latin.woff2?url';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { getContent, type Candidate } from '../content-source';
+import type { Section } from '../lib/navigation';
+import { pageTitle } from '../lib/page-title';
 
 interface Props {
   /** Leave out on the home page. */
   page?: string;
+  /** Links in the header. Leave out while the sections they point to do not exist. */
+  sections?: readonly Section[];
+  homePath?: string;
+  parent?: string;
+  notice?: string;
+  /** Only the styleguide sets this, to show states that real content does not reach yet. */
+  candidate?: Candidate;
 }
 
-const { page } = Astro.props;
+const {
+  page,
+  sections = [],
+  homePath = '/',
+  parent,
+  notice,
+  candidate = (await getContent()).candidate,
+} = Astro.props;
 ---
 
 <!doctype html>
@@ -17,65 +38,49 @@ const { page } = Astro.props;
     <meta name="theme-color" content="#FBFDFF" />
     {/* Removed at launch, together with the X-Robots-Tag header in vercel.json. */}
     <meta name="robots" content="noindex" />
-    <title>{pageTitle(page)}</title>
+    {[headingFont, bodyFont].map((href) => (
+      <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+    ))}
+    <title>{pageTitle(candidate, page)}</title>
   </head>
   <body>
-    <main>
+    <a class="skip" href="#content">
+      Skip to content
+    </a>
+    <Header candidate={candidate} sections={sections} homePath={homePath} parent={parent} />
+    <main id="content">
       <slot />
     </main>
+    <Footer candidate={candidate} notice={notice} />
   </body>
 </html>
 
-<style is:global>
-  :root {
-    --navy: #0b1f4d;
-    --deep-blue: #0a6fc2;
-    --paper: #fbfdff;
-    --muted: #47598a;
-  }
-
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
-  }
-
+<style>
   body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--navy);
-    font-family: system-ui, sans-serif;
-    font-size: 1.125rem;
-    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
   }
 
   main {
-    display: grid;
-    min-height: 100svh;
-    align-content: center;
-    padding: 1.5rem clamp(1.25rem, 6vw, 6rem);
+    display: flex;
+    flex: 1;
+    flex-direction: column;
   }
 
-  h1 {
-    margin: 0;
-    font-family: Georgia, serif;
-    font-size: clamp(2.5rem, 6.1vw, 5.5rem);
-    font-weight: 400;
-    letter-spacing: -0.035em;
-    line-height: 1.02;
+  .skip {
+    position: fixed;
+    top: var(--space-2);
+    left: var(--space-2);
+    z-index: calc(var(--layer-header) + 1);
+    padding: var(--space-3) var(--space-5);
+    border-radius: var(--radius-button);
+    background: var(--navy);
+    color: var(--white);
+    font-weight: 600;
   }
 
-  p {
-    margin: 1rem 0 0;
-    color: var(--muted);
-  }
-
-  a {
-    color: var(--deep-blue);
-  }
-
-  :focus-visible {
-    outline: 3px solid var(--navy);
-    outline-offset: 3px;
+  .skip:not(:focus) {
+    transform: translateY(-200%);
   }
 </style>

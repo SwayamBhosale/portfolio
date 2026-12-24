@@ -1,5 +1,5 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { expectNoSidewaysScroll, expectNoViolations } from './accessibility';
 
 const pages = [
   {
@@ -32,21 +32,13 @@ for (const { name, path, status, heading, title } of pages) {
     test('has no accessibility violations', async ({ page }) => {
       await page.goto(path);
 
-      const results = await new AxeBuilder({ page })
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
-        .analyze();
-
-      expect(results.violations).toEqual([]);
+      await expectNoViolations(page);
     });
 
     test('does not scroll sideways', async ({ page }) => {
       await page.goto(path);
 
-      const overflow = await page.evaluate(
-        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-      );
-
-      expect(overflow).toBe(0);
+      await expectNoSidewaysScroll(page);
     });
 
     test('asks search engines not to index it before launch', async ({ page }) => {
@@ -66,6 +58,9 @@ test('the home page shows the role', async ({ page }) => {
 test('the 404 page leads back to the home page with the keyboard', async ({ page }) => {
   await page.goto('/this-page-does-not-exist');
 
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
+  await page.keyboard.press('Enter');
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'Go to the home page' })).toBeFocused();
   await page.keyboard.press('Enter');

@@ -1,0 +1,153 @@
+{
+  "candidate": {
+    "name": "Swayam Bhosale",
+    "role": "Salesforce Developer",
+    "tagline": "Salesforce and Agentforce Developer",
+    "pageTitle": "Swayam Bhosale, Salesforce and Agentforce Developer",
+    "headline": "I connect Salesforce to the systems your business runs on.",
+    "intro": "I'm a Salesforce developer and certified Agentforce Specialist with 2 years of experience, based in Nashik, India. I build with Apex, Lightning Web Components and Flow.",
+    "lookingFor": "A full-time role, open to remote",
+    "location": "Nashik, India (IST, UTC+5:30)",
+    "experience": "2 years",
+    "email": "swayamb7@gmail.com",
+    "linkedinUrl": "https://www.linkedin.com/in/swayambhosale/",
+    "githubUrl": "https://github.com/SwayamBhosale",
+    "trailblazerUrl": "https://www.salesforce.com/trailblazer/swayambhosale",
+    "aboutHeading": "I'm Swayam, a Salesforce developer from Nashik.",
+    "about": [
+      "Most of my work happens where Salesforce meets something else: a support platform, a Python service or a partner-facing website.",
+      "I build integrations and also handle the daily Jira items and support tickets, so I see how a feature behaves after people start using it.",
+      "I'm a certified Agentforce Specialist, and AI on Salesforce is where I'm growing next."
+    ],
+    "contactHeading": "Let's talk about your Salesforce team",
+    "contactText": "I'm looking for a full-time role and I'm open to remote. Tell me what your team is building and I'll get back to you.",
+    "badges": 111,
+    "points": 60400,
+    "superbadges": 4,
+    "trails": 9,
+    "rank": "Ranger",
+    "statsDate": "2026-12-23"
+  },
+  "experience": [
+    {
+      "type": "Work",
+      "title": "Salesforce Developer",
+      "organisation": "Skillminds LLP",
+      "startDate": "2025",
+      "isCurrent": true,
+      "highlights": [
+        "Built an integration between Salesforce and Zendesk using Flow, Apex, Batch Apex, Platform Events and APIs.",
+        "Built a Lightning Web Component and a custom Python service that fill in government forms from Salesforce data.",
+        "Integrated a partner signup and onboarding website with Salesforce, including validation, event handling and testing.",
+        "Resolve daily Jira items and support tickets."
+      ]
+    }
+  ],
+  "credentials": [
+    {
+      "name": "Certified Agentforce Specialist",
+      "type": "Certification",
+      "issuedDate": "2025-12",
+      "imageKey": "certified-agentforce-specialist"
+    },
+    {
+      "name": "Agentblazer Legend '25",
+      "type": "Status"
+    },
+    {
+      "name": "Advanced Flow for Agentforce",
+      "type": "Superbadge",
+      "issuedDate": "2025-12-11",
+      "imageKey": "advanced-flow-for-agentforce"
+    },
+    {
+      "name": "Agentforce Service",
+      "type": "Superbadge",
+      "issuedDate": "2025-11-25",
+      "imageKey": "agentforce-service"
+    },
+    {
+      "name": "Prompt Builder Templates",
+      "type": "Superbadge",
+      "issuedDate": "2025-11-24",
+      "imageKey": "prompt-builder-templates"
+    }
+  ],
+  "skills": [
+    {
+      "type": "Strength",
+      "name": "Integrations and APIs",
+      "description": "Connecting Salesforce to support tools, websites and custom services.",
+      "iconKey": "plug"
+    },
+    {
+      "type": "Strength",
+      "name": "Apex and LWC development",
+      "description": "Business logic and custom screens built inside Salesforce.",
+      "iconKey": "code"
+    },
+    {
+      "type": "Strength",
+      "name": "Flow and automation",
+      "description": "Replacing repeated manual steps with automation, using Flow or Apex as the job needs.",
+      "iconKey": "flow"
+    },
+    {
+      "type": "Strength",
+      "name": "Agentforce",
+      "description": "AI agents on Salesforce, backed by the Agentforce Specialist certification.",
+      "iconKey": "chat"
+    },
+    {
+      "type": "Tools",
+      "name": "Development",
+      "tools": ["Apex", "Batch Apex", "Lightning Web Components"]
+    },
+    {
+      "type": "Tools",
+      "name": "Automation",
+      "tools": ["Flow", "Platform Events"]
+    },
+    {
+      "type": "Tools",
+      "name": "Integration",
+      "tools": ["APIs", "Zendesk", "custom Python services", "websites"]
+    },
+    {
+      "type": "Tools",
+      "name": "Quality",
+      "tools": ["Validation", "integration testing"]
+    },
+    {
+      "type": "Tools",
+      "name": "Ways of working",
+      "tools": ["Jira", "support tickets"]
+    }
+  ],
+  "projects": [
+    {
+      "slug": "salesforce-zendesk-integration",
+      "title": "Salesforce and Zendesk integration",
+      "summary": "Connected Salesforce with Zendesk using Flow, Apex and Platform Events.",
+      "imageKey": "ticket",
+      "domain": "Customer support",
+      "tools": ["Flow", "Apex", "Batch Apex", "Platform Events", "APIs"]
+    },
+    {
+      "slug": "government-form-filling",
+      "title": "Automated government form filling",
+      "summary": "Used Salesforce data and a custom Python service to fill in government forms automatically.",
+      "imageKey": "form",
+      "tools": ["Lightning Web Components", "Python", "Salesforce integration"]
+    },
+    {
+      "slug": "partner-signup-onboarding",
+      "title": "Partner signup and onboarding",
+      "summary": "Linked a partner signup website to Salesforce, with validation and testing built in.",
+      "imageKey": "signup",
+      "tools": ["Apex", "APIs", "event handling", "validation", "integration testing"]
+    }
+  ],
+  "decisions": [],
+  "projectItems": []
+}
