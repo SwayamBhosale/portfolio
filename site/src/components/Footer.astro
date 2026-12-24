@@ -1,19 +1,19 @@
 ---
-import type { Person } from '../lib/site';
+import type { Candidate } from '../content-source';
 import NavLink from './NavLink.astro';
 
 interface Props {
-  person: Person;
+  candidate: Candidate;
   /** A legal line, such as the trademark notice on pages that show badges. */
   notice?: string | undefined;
 }
 
-const { person, notice } = Astro.props;
+const { candidate, notice } = Astro.props;
 
 const profiles = [
-  { label: 'LinkedIn', href: person.linkedinUrl },
-  { label: 'GitHub', href: person.githubUrl },
-  { label: 'Trailblazer profile', href: person.trailblazerUrl },
+  { label: 'LinkedIn', href: candidate.linkedinUrl },
+  { label: 'GitHub', href: candidate.githubUrl },
+  { label: 'Trailblazer profile', href: candidate.trailblazerUrl },
 ].flatMap(({ label, href }) => (href ? [{ label, href }] : []));
 ---
 
@@ -30,7 +30,7 @@ const profiles = [
         ))}
       </ul>
     )}
-    <p class="quiet">{person.location}</p>
+    <p class="quiet">{candidate.location}</p>
     {notice && <p class="quiet notice">{notice}</p>}
   </div>
 </footer>

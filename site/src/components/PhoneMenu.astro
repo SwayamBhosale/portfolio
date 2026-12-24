@@ -1,15 +1,15 @@
 ---
 import type { Section } from '../lib/navigation';
-import type { Person } from '../lib/site';
+import type { Candidate } from '../content-source';
 import Button from './Button.astro';
 
 interface Props {
-  person: Person;
+  candidate: Candidate;
   sections: readonly Section[];
   homePath: string;
 }
 
-const { person, sections, homePath } = Astro.props;
+const { candidate, sections, homePath } = Astro.props;
 ---
 
 <button class="menu-button opener" type="button" aria-haspopup="dialog" aria-expanded="false">
@@ -19,7 +19,7 @@ const { person, sections, homePath } = Astro.props;
 <dialog class="menu" aria-label="Menu">
   {/* Repeats the header bar, because the page behind a modal dialog cannot be used. */}
   <div class="top">
-    <span class="name">{person.name}</span>
+    <span class="name">{candidate.name}</span>
     <button class="menu-button" type="button" data-close>
       Close
     </button>
@@ -34,15 +34,15 @@ const { person, sections, homePath } = Astro.props;
         ))}
       </ul>
     </nav>
-    {(person.resumeUrl || person.linkedinUrl) && (
+    {(candidate.resumeUrl || candidate.linkedinUrl) && (
       <div class="actions">
-        {person.resumeUrl && (
-          <Button href={person.resumeUrl} variant="accent">
+        {candidate.resumeUrl && (
+          <Button href={candidate.resumeUrl} variant="accent">
             Résumé (PDF)
           </Button>
         )}
-        {person.linkedinUrl && (
-          <Button href={person.linkedinUrl} variant="secondary">
+        {candidate.linkedinUrl && (
+          <Button href={candidate.linkedinUrl} variant="secondary">
             LinkedIn
           </Button>
         )}

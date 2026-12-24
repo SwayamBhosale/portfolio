@@ -1,12 +1,12 @@
 ---
 import type { Section } from '../lib/navigation';
-import type { Person } from '../lib/site';
+import type { Candidate } from '../content-source';
 import Button from './Button.astro';
 import NavLink from './NavLink.astro';
 import PhoneMenu from './PhoneMenu.astro';
 
 interface Props {
-  person: Person;
+  candidate: Candidate;
   sections: readonly Section[];
   /** The page that holds the sections. */
   homePath: string;
@@ -14,16 +14,16 @@ interface Props {
   parent?: string | undefined;
 }
 
-const { person, sections, homePath, parent } = Astro.props;
+const { candidate, sections, homePath, parent } = Astro.props;
 ---
 
 <header class="header">
   <div class="bar">
     <p class="identity">
       <a class="name" href={homePath}>
-        {person.name}
+        {candidate.name}
       </a>
-      <span class="tagline">{person.tagline}</span>
+      <span class="tagline">{candidate.tagline}</span>
     </p>
     {sections.length > 0 && (
       <nav class="links" aria-label="Main">
@@ -36,14 +36,16 @@ const { person, sections, homePath, parent } = Astro.props;
             {label}
           </NavLink>
         ))}
-        {person.resumeUrl && (
-          <Button href={person.resumeUrl} variant="secondary" size="small">
+        {candidate.resumeUrl && (
+          <Button href={candidate.resumeUrl} variant="secondary" size="small">
             Résumé
           </Button>
         )}
       </nav>
     )}
-    {sections.length > 0 && <PhoneMenu person={person} sections={sections} homePath={homePath} />}
+    {sections.length > 0 && (
+      <PhoneMenu candidate={candidate} sections={sections} homePath={homePath} />
+    )}
   </div>
 </header>
 

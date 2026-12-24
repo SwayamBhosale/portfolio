@@ -1,12 +1,14 @@
 ---
 import PageMessage from '../components/PageMessage.astro';
 import Base from '../layouts/Base.astro';
-import { site } from '../lib/site';
+import { getContent } from '../content-source';
+
+const { candidate } = await getContent();
 ---
 
 <Base>
   <PageMessage>
-    <h1>{site.name}</h1>
-    <p>{site.role}</p>
+    <h1>{candidate.name}</h1>
+    <p>{candidate.role}</p>
   </PageMessage>
 </Base>

@@ -21,12 +21,16 @@ import Sign from '../components/Sign.astro';
 import Signpost from '../components/Signpost.astro';
 import Tag from '../components/Tag.astro';
 import TextLink from '../components/TextLink.astro';
+import { getContent } from '../content-source';
 import Base from '../layouts/Base.astro';
 import { badgeNotice } from '../lib/badges';
+import { formatCount, formatDate } from '../lib/format';
 import { homeSections } from '../lib/navigation';
-import { site } from '../lib/site';
 import Example from './Example.astro';
 import { sampleDecision, sampleFacts, sampleProject } from './samples';
+
+const { candidate, credentials, projects, strengths, tools } = await getContent();
+const tones = ['pale', 'navy', 'sky'] as const;
 
 const colours = [
   'navy',
@@ -53,7 +57,7 @@ const radii = ['small', 'button', 'option', 'step', 'record', 'panel'];
   sections={homeSections}
   homePath="/styleguide"
   notice={badgeNotice}
-  person={{ ...site, resumeUrl: '#buttons' }}
+  candidate={{ ...candidate, resumeUrl: '/sample.pdf' }}
 >
   <Example title="Display heading">
     <h1>Styleguide</h1>
@@ -175,6 +179,22 @@ const radii = ['small', 'button', 'option', 'step', 'record', 'panel'];
     </ProjectCards>
   </Example>
 
+  <Example title="Project cards with today's real content">
+    <ProjectCards>
+      {projects.map(({ title, summary, imageKey, tools, result, role }, index) => (
+        <ProjectCard
+          title={title}
+          summary={summary}
+          art={imageKey}
+          tone={tones[index % tones.length] ?? 'pale'}
+          tools={tools}
+          result={result}
+          role={role}
+        />
+      ))}
+    </ProjectCards>
+  </Example>
+
   <Example title="Record cards: candidate, project and decision" id="experience">
     <div class="records">
       <div class="candidate">
@@ -192,11 +212,13 @@ const radii = ['small', 'button', 'option', 'step', 'record', 'panel'];
         </svg>
         <RecordCard
           object="Candidate__c"
-          title={site.name}
+          title={candidate.name}
           fields={[
-            { label: 'Role', value: site.tagline },
-            { label: 'Based in', value: site.location },
-            { label: 'Empty field', value: undefined },
+            { label: 'Role', value: candidate.tagline },
+            { label: 'Looking for', value: candidate.lookingFor },
+            { label: 'Based in', value: candidate.location },
+            { label: 'Experience', value: candidate.experience },
+            ...tools.map(({ name, tools }) => ({ label: name, value: tools.join(', ') })),
           ]}
         >
           <Fragment slot="actions">
@@ -221,24 +243,21 @@ const radii = ['small', 'button', 'option', 'step', 'record', 'panel'];
     <div class="row start">
       <Signpost
         signs={[
-          { label: 'Badges', value: '111' },
-          { label: 'Points', value: '60,400' },
-          { label: 'Superbadges', value: '4' },
-          { label: 'Trails', value: '9' },
+          { label: 'Badges', value: formatCount(candidate.badges) },
+          { label: 'Points', value: formatCount(candidate.points) },
+          { label: 'Superbadges', value: formatCount(candidate.superbadges) },
+          { label: 'Trails', value: formatCount(candidate.trails) },
         ]}
       />
-      <Badge
-        name="Certified Agentforce Specialist"
-        detail="December 2025"
-        image="certified-agentforce-specialist"
-        size="large"
-      />
-      <Badge
-        name="Prompt Builder Templates"
-        detail="24 November 2025"
-        image="prompt-builder-templates"
-      />
-      <Badge name="Ranger rank" detail="Without artwork" />
+      {credentials.map(({ name, type, issuedDate, imageKey, verifyUrl }) => (
+        <Badge
+          name={name}
+          detail={issuedDate && formatDate(issuedDate)}
+          image={imageKey}
+          verifyUrl={verifyUrl}
+          size={type === 'Certification' ? 'large' : 'medium'}
+        />
+      ))}
     </div>
     <div class="scene trail">
       <Drawing width={1440} height={900}>
@@ -249,14 +268,16 @@ const radii = ['small', 'button', 'option', 'step', 'record', 'panel'];
 
   <Example title="Skill drawings and tags" id="skills">
     <div class="row">
-      {(['plug', 'code', 'flow', 'chat'] as const).map((kind) => (
+      {strengths.map(({ iconKey }) => (
         <div class="skill">
-          <SkillArt kind={kind} />
+          <SkillArt kind={iconKey} />
         </div>
       ))}
-      {sampleProject.tools.map((tool) => (
-        <Tag>{tool}</Tag>
-      ))}
+      {tools
+        .flatMap((group) => group.tools)
+        .map((tool) => (
+          <Tag>{tool}</Tag>
+        ))}
     </div>
   </Example>
 
