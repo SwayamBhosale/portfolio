@@ -1,0 +1,58 @@
+---
+import Drawing from './Drawing.astro';
+
+interface Props {
+  kind: 'ticket' | 'document' | 'bubble' | 'browser';
+}
+
+const sizes = {
+  ticket: { width: 208, height: 88 },
+  document: { width: 178, height: 96 },
+  bubble: { width: 156, height: 92 },
+  browser: { width: 176, height: 98 },
+};
+
+const { kind } = Astro.props;
+---
+
+<Drawing {...sizes[kind]}>
+  <g stroke="var(--navy)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    {kind === 'ticket' && (
+      <>
+        <path
+          d="M6 8L204 4V30A11 11 0 0 0 205 52L204 84L4 82L5 54A11 11 0 0 0 5 32Z"
+          fill="var(--paper)"
+        />
+        <path d="M57 9V81" stroke-dasharray="1 8" />
+        <path d="M20 44V41A12 12 0 0 1 44 41V44M43 54C43 60 39 62 33 62" stroke-width="3" />
+        <path d="M17 43h6v12h-6zM41 43h6v12h-6z" fill="var(--blue)" stroke-width="3" />
+      </>
+    )}
+    {kind === 'document' && (
+      <>
+        <path d="M4 6L146 2L172 27L174 92L6 94Z" fill="var(--paper)" />
+        <path d="M146 2L147 28L172 27Z" fill="var(--sky)" />
+        <path d="M124 72L134 82L156 57" stroke="var(--orange)" stroke-width="6" />
+      </>
+    )}
+    {kind === 'bubble' && (
+      <>
+        <path
+          d="M14 6C60 2 120 2 142 7C152 10 154 18 153 38C152 60 150 66 134 68C120 70 96 69 82 69L62 90L60 69C40 69 22 69 12 66C2 60 2 14 14 6Z"
+          fill="var(--blue)"
+        />
+      </>
+    )}
+    {kind === 'browser' && (
+      <>
+        <path
+          d="M6 5L168 3Q174 3 174 9L172 92Q172 97 166 97L8 95Q3 95 3 89L2 11Q2 5 6 5Z"
+          fill="var(--paper)"
+        />
+        <path d="M2 26L3 11Q3 5 8 5L168 3Q174 3 174 9L174 25Z" fill="var(--blue)" />
+        <path d="M14 15.5h.1M26 15.3h.1M38 15h.1" stroke-width="6" />
+        <path d="M150 66L160 76L148 85M160 76H136" stroke="var(--orange)" stroke-width="5" />
+      </>
+    )}
+  </g>
+</Drawing>

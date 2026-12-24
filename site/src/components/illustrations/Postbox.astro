@@ -1,0 +1,63 @@
+---
+import Drawing from './Drawing.astro';
+import Kingfisher from './Kingfisher.astro';
+import Packet from './Packet.astro';
+---
+
+<Drawing width={380} height={500}>
+  <circle cx="176" cy="126" r="214" fill="var(--pale)" />
+  <path
+    d="M458 236C400 262 340 262 292 240"
+    stroke="var(--deep-blue)"
+    stroke-width="3"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path d="M112 470L268 466L272 500L108 500Z" fill="var(--sky)" />
+  <path
+    d="M92 170C94 116 140 92 192 92C246 92 288 118 290 170L286 468L98 472Z"
+    fill="var(--blue)"
+  />
+  <path
+    d="M74 172C76 158 90 152 104 152L280 148C298 148 308 158 308 172C308 186 298 190 284 190L100 194C84 194 74 188 74 172Z"
+    fill="var(--paper)"
+  />
+  <path d="M136 230L248 227L249 246L137 249Z" fill="var(--navy)" />
+  <path d="M134 286L252 283L254 372L136 376Z" fill="var(--paper)" />
+  <path
+    d="M152 312L232 310M153 332L214 330M154 350L196 349"
+    stroke="var(--navy)"
+    stroke-width="5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <g class="postbox-flag">
+    <path
+      d="M296 268L300 180"
+      stroke="var(--paper)"
+      stroke-width="7"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M302 180L352 184L350 218L302 214Z"
+      fill="var(--orange)"
+      stroke="var(--navy)"
+      stroke-width="4"
+      stroke-linejoin="round"
+    />
+  </g>
+  <path
+    d="M112 216V440M272 330V452"
+    stroke="var(--sky)"
+    stroke-width="6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <g transform="translate(186 92) scale(.66)">
+    <Kingfisher />
+  </g>
+  <g class="postbox-packet" transform="translate(192 222)">
+    <Packet glow />
+  </g>
+</Drawing>
