@@ -3,6 +3,7 @@ import type { Section } from '../lib/navigation';
 import type { Person } from '../lib/site';
 import Button from './Button.astro';
 import NavLink from './NavLink.astro';
+import PhoneMenu from './PhoneMenu.astro';
 
 interface Props {
   person: Person;
@@ -42,6 +43,7 @@ const { person, sections, homePath, parent } = Astro.props;
         )}
       </nav>
     )}
+    {sections.length > 0 && <PhoneMenu person={person} sections={sections} homePath={homePath} />}
   </div>
 </header>
 
@@ -106,8 +108,14 @@ const { person, sections, homePath, parent } = Astro.props;
     }
   }
 
+  @media (max-width: 1000px) and (scripting: enabled) {
+    .links {
+      display: none;
+    }
+  }
+
   /* The links take several rows here, so the header must not stay over the text. */
-  @media (max-width: 1000px) {
+  @media (max-width: 1000px) and (scripting: none) {
     .header {
       position: static;
     }

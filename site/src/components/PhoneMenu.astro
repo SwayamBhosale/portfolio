@@ -1,0 +1,150 @@
+---
+import type { Section } from '../lib/navigation';
+import type { Person } from '../lib/site';
+import Button from './Button.astro';
+
+interface Props {
+  person: Person;
+  sections: readonly Section[];
+  homePath: string;
+}
+
+const { person, sections, homePath } = Astro.props;
+---
+
+<button class="menu-button opener" type="button" aria-haspopup="dialog" aria-expanded="false">
+  Menu
+</button>
+
+<dialog class="menu" aria-label="Menu">
+  {/* Repeats the header bar, because the page behind a modal dialog cannot be used. */}
+  <div class="top">
+    <span class="name">{person.name}</span>
+    <button class="menu-button" type="button" data-close>
+      Close
+    </button>
+  </div>
+  <div class="sheet on-navy">
+    <nav aria-label="Main">
+      <ul>
+        {sections.map(({ id, label }) => (
+          <li>
+            <a href={`${homePath}#${id}`}>{label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    {(person.resumeUrl || person.linkedinUrl) && (
+      <div class="actions">
+        {person.resumeUrl && (
+          <Button href={person.resumeUrl} variant="accent">
+            Résumé (PDF)
+          </Button>
+        )}
+        {person.linkedinUrl && (
+          <Button href={person.linkedinUrl} variant="secondary">
+            LinkedIn
+          </Button>
+        )}
+      </div>
+    )}
+  </div>
+</dialog>
+
+<script>
+  import { setUpPhoneMenu } from '../scripts/phone-menu';
+
+  const opener = document.querySelector<HTMLButtonElement>('.opener');
+  const menu = document.querySelector<HTMLDialogElement>('.menu');
+  if (opener && menu) setUpPhoneMenu(opener, menu);
+</script>
+
+<style>
+  .menu-button {
+    min-height: 44px;
+    padding: 0 18px;
+    border: var(--border-line);
+    border-radius: var(--radius-button);
+    background: var(--paper);
+    color: var(--navy);
+    font: 600 var(--size-small) / 1.2 var(--font-body);
+    cursor: pointer;
+  }
+
+  .opener {
+    display: none;
+  }
+
+  .menu {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    background: var(--navy);
+  }
+
+  .menu[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .top {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--header-height);
+    padding: 0 var(--gutter);
+    background: var(--paper);
+    color: var(--navy);
+  }
+
+  .name {
+    font-size: var(--size-body);
+    font-weight: 600;
+  }
+
+  .sheet {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--space-5) var(--gutter) 40px;
+  }
+
+  ul {
+    display: grid;
+    gap: 6px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sheet li a {
+    display: block;
+    padding: var(--space-2) 0;
+    color: inherit;
+    font-family: var(--font-heading);
+    font-size: var(--size-menu);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    text-decoration: none;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+
+  :global(.menu-open) {
+    overflow: hidden;
+  }
+
+  /* Without scripting the button could do nothing, so the header keeps its links instead. */
+  @media (max-width: 1000px) and (scripting: enabled) {
+    .opener {
+      display: block;
+    }
+  }
+</style>
