@@ -8,11 +8,15 @@ Run everything from `site/` with `npm run check`. The first time, also run `npx 
 | --- | --- |
 | `npm run lint` | The code follows the lint rules and is formatted |
 | `npm run typecheck` | TypeScript and Astro files have no type errors |
-| `npm run test` | Small functions return the right results |
+| `npm run test` | The content file is valid, and content rules, dates and navigation work |
 | `npm run build` | The site can be built for production |
 | `npm run test:e2e` | The built pages work in a real browser |
 
-The browser tests run at 1440 px and 360 px. On every page they check the status code, title, main heading, WCAG 2.2 AA rules, sideways scrolling and the request not to index the site. They also check keyboard use of the 404 page and the home page without JavaScript.
+The browser tests use two builds: the production site, and the same site with the internal styleguide.
+
+- **Pages** are tested at 1440 px and 360 px. On every page the tests check the status code, title, main heading, WCAG 2.2 AA rules, sideways scrolling and the request not to index the site. They also check keyboard use of the 404 page and the home page without JavaScript.
+- **Components** are tested in the styleguide at 1440, 1024, 390 and 360 px, for WCAG 2.2 AA rules and sideways scrolling. The tests also check that empty fields are hidden, that badge images and fonts load, and that quick look works with a keyboard.
+- **Navigation** tests cover the current section in the header, and the phone menu: focus stays out of the page behind it, Escape and the button close it, focus returns, and links work. They also cover the header without JavaScript.
 
 An automatic accessibility check finds only some problems. Keyboard, zoom and screen reader checks are also done by hand on Day 7.
 

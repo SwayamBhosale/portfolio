@@ -22,7 +22,7 @@ The order is deliberate. The site is useful to recruiters from Day 4, before it 
 | --- | --- | --- | --- |
 | Project details are not ready for Day 4 | High | Thin project pages | Missing sections are hidden. Writing starts on Day 1, not Day 4 |
 | The employer does not allow some details | Medium | A project page is cut or removed | Ask before writing. Describe the kind of customer and never name one |
-| Trailhead images may not be used | Medium | The certifications section needs other artwork | Check the brand rules by Day 2. The fallback is text and original illustrations |
+| Trailhead images may not be used | Medium | The certifications section needs other artwork | Checked on 23 December 2026. Earned badges are allowed unaltered with a notice. The mascot, rank patch and Legend banner are replaced by text and original illustrations |
 | Animation slows phones or distracts readers | Medium | Missed speed and accessibility targets | Build each section without motion first. Animate only position and opacity |
 | Salesforce sign-in setup takes longer than planned | Medium | Day 5 runs over | Version 1 already works with local content |
 | The assistant gives wrong or unsafe answers | Medium | Damaged trust | One read-only action, a test set of 20 questions, a clear notice and an off switch |

@@ -30,7 +30,11 @@ npm install
 npm run dev
 ```
 
+Content comes from `site/content/portfolio.json`. All components can be seen at `/styleguide` while the site runs locally.
+
 `npm run check` runs every check that a pull request must pass. See [docs/testing.md](docs/testing.md).
+
+More detail: [design system](docs/design-system.md) and [content model](docs/content-model.md).
 
 ## Status
 
