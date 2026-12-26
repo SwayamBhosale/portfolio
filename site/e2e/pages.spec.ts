@@ -6,7 +6,7 @@ const pages = [
     name: 'home page',
     path: '/',
     status: 200,
-    heading: 'Swayam Bhosale',
+    heading: 'I connect Salesforce to the systems your business runs on.',
     title: 'Swayam Bhosale, Salesforce and Agentforce Developer',
   },
   {
@@ -49,12 +49,6 @@ for (const { name, path, status, heading, title } of pages) {
   });
 }
 
-test('the home page shows the role', async ({ page }) => {
-  await page.goto('/');
-
-  await expect(page.getByText('Salesforce Developer', { exact: true })).toBeVisible();
-});
-
 test('the 404 page leads back to the home page with the keyboard', async ({ page }) => {
   await page.goto('/this-page-does-not-exist');
 
@@ -75,6 +69,6 @@ test.describe('without JavaScript', () => {
     await page.goto('/');
 
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    await expect(page.getByText('Salesforce Developer', { exact: true })).toBeVisible();
+    await expect(page.getByText("I'm a Salesforce developer")).toBeVisible();
   });
 });

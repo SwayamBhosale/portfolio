@@ -1,0 +1,155 @@
+---
+import Cloud from '../illustrations/Cloud.astro';
+import Drawing from '../illustrations/Drawing.astro';
+import Hills from '../illustrations/Hills.astro';
+import Kingfisher from '../illustrations/Kingfisher.astro';
+import Packet from '../illustrations/Packet.astro';
+import Pole from '../illustrations/Pole.astro';
+import Wire from '../illustrations/Wire.astro';
+import Sign from '../Sign.astro';
+
+/**
+ * The picture behind the hero, drawn at 1440 by 900. It repeats what the intro says, so all of it
+ * is hidden from screen readers. Below 1241 px there is no room for the pole and the wire, and the
+ * kingfisher waits on the cloud instead.
+ */
+const signs = [
+  { kind: 'ticket', label: 'Support desk', detail: 'Case' },
+  { kind: 'document', label: 'Python service', detail: 'Form__c' },
+  { kind: 'bubble', label: 'Agentforce', detail: 'On it.' },
+  { kind: 'browser', label: 'Partner website', detail: 'Signup__c' },
+] as const;
+---
+
+<div class="scene" aria-hidden="true">
+  <Drawing width={1440} height={900}>
+    <Hills />
+    <g class="wired">
+      <Pole />
+      <Wire />
+    </g>
+    <Cloud />
+    <g class="wired">
+      <path
+        class="packet-trail"
+        pathLength="100"
+        d="M262 229H1020C1110 229 1150 322 1244 328C1310 332 1345 268 1383 244C1378 420 1350 610 1296 716L1132 716C1104 716 1096 682 1066 680H718C690 684 676 722 640 726"
+        stroke="var(--orange)"
+        stroke-width="4.5"
+        stroke-linecap="round"
+      />
+      <g class="packet-ride">
+        <Packet glow />
+      </g>
+    </g>
+    <g class="perch">
+      <g class="landing">
+        <g class="hopping">
+          <Kingfisher />
+        </g>
+      </g>
+    </g>
+  </Drawing>
+  <p class="caption wired">Platform event, coming&nbsp;through.</p>
+  {signs.map((sign) => (
+    <div class={`place ${sign.kind}`}>
+      <Sign {...sign} />
+    </div>
+  ))}
+</div>
+
+<style>
+  .scene {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    z-index: var(--layer-scene);
+    width: 1440px;
+    height: 900px;
+    margin-left: -720px;
+    pointer-events: none;
+  }
+
+  .packet-ride {
+    offset-path: path(
+      'M262 229H1020C1110 229 1150 322 1244 328C1310 332 1345 268 1383 244C1378 420 1350 610 1296 716L1132 716C1104 716 1096 682 1066 680H718C690 684 676 722 640 726'
+    );
+    offset-rotate: 0deg;
+    offset-distance: 22%;
+  }
+
+  /* A short dash just behind the packet. */
+  .packet-trail {
+    stroke-dasharray: 5 300;
+    stroke-dashoffset: -17;
+  }
+
+  .perch {
+    transform: translate(1244px, 326px) scale(0.96);
+  }
+
+  .caption {
+    position: absolute;
+    top: 412px;
+    left: 1100px;
+    width: 250px;
+    rotate: -3deg;
+    font-family: var(--font-heading);
+    font-size: 25px;
+    font-style: italic;
+    line-height: 1.15;
+  }
+
+  .place {
+    position: absolute;
+  }
+
+  .ticket {
+    top: 684px;
+    left: 440px;
+  }
+
+  .document {
+    top: 784px;
+    left: 640px;
+  }
+
+  .bubble {
+    top: 800px;
+    left: 944px;
+  }
+
+  .browser {
+    top: 690px;
+    left: 1126px;
+  }
+
+  /* Between the narrowest desktop and the full page width, the whole scene shrinks to fit. */
+  @media (min-width: 1241px) and (max-width: 1439px) {
+    .scene {
+      top: calc(-1 * var(--header-height));
+      bottom: auto;
+      left: 0;
+      margin-left: 0;
+      transform: scale(tan(atan2(100cqw, 1440px)));
+      transform-origin: 0 var(--header-height);
+    }
+  }
+
+  @media (max-width: 1240px) {
+    .wired {
+      display: none;
+    }
+
+    .perch {
+      transform: translate(868px, 552px) scale(0.62);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .scene {
+      transform: translateX(-170px) scale(0.58);
+      transform-origin: 890px 100%;
+    }
+  }
+</style>
