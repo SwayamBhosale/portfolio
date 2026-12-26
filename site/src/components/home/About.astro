@@ -13,13 +13,15 @@ interface Props {
 
 const { candidate } = Astro.props;
 
-/** Adding src/assets/photo.jpg is all it takes to show the photo. Until then it is left out. */
+/** The picture is src/assets/photo.*. Without that file the frame is left out. */
 const [photo] = Object.values(
   import.meta.glob<ImageMetadata>('../../assets/photo.{jpg,jpeg,png,webp}', {
     eager: true,
     import: 'default',
   }),
 );
+/** Describes the current picture. Change it together with the file. */
+const photoDescription = 'Cartoon man in a white shirt and green trousers, holding out his hands';
 const firstName = candidate.name.split(' ')[0];
 const city = candidate.location.split(',')[0];
 const paragraphs = [...candidate.about, candidate.personalDetail].filter(Boolean);
@@ -39,12 +41,7 @@ const paragraphs = [...candidate.about, candidate.personalDetail].filter(Boolean
   <div class:list={['about', { 'with-photo': photo }]}>
     {photo && (
       <PhotoFrame caption={`${firstName}, ${city}`}>
-        <Image
-          src={photo}
-          alt={`Portrait of ${candidate.name}`}
-          widths={[400, 800]}
-          sizes="400px"
-        />
+        <Image src={photo} alt={photoDescription} widths={[400, 800]} sizes="400px" />
       </PhotoFrame>
     )}
     <div class="text">
