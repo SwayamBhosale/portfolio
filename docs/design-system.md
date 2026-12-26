@@ -69,10 +69,8 @@ Everything is visible in the HTML. Motion plays on top of it, so a script that f
 
 ## Photo and résumé
 
-Both are left out until their files are ready.
-
-- **Photo:** save it as `site/src/assets/photo.jpg`. The frame then appears in the about section, and the build makes smaller versions of it.
-- **Résumé:** save it as `site/public/resume.pdf` and set `resumeUrl` to `/resume.pdf` in the content. The links then appear in the header, menu, hero, record card and contact section.
+- **Photo:** `site/src/assets/photo.jpeg`, a temporary picture. To change it, replace the file and update its description in `About.astro`. Without a file the frame is left out.
+- **Résumé:** `site/public/resume.pdf`. To change it, replace the file. The links in the header, menu, hero, record card and contact section appear while `resumeUrl` is set in the content.
 
 ## Trailhead artwork
 
@@ -88,7 +86,6 @@ Four earned badges are shown with their original files, unaltered. A page that s
 | The headline and intro start hidden | They move but can be read at once | The main text must never wait for an animation |
 | Badges pop in and turn on hover | They rise and fade in, without scaling or turning | Salesforce allows its badges only unaltered |
 | A legend about the three Agentblazer levels | "Trailhead status" | The sentence is not in the confirmed facts |
-| Photo beside the about text | Heading and text side by side until there is a photo | No placeholder may be public |
 | The page ends at the postbox | A trademark notice below it, with a line for the postbox to stand on | The notice is required wherever badges are shown |
 | No tags | A small `Tag` component | Added for lists of tools. It uses only existing tokens |
 
