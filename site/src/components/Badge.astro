@@ -47,6 +47,8 @@ const artwork = image && badgeImages[image];
   img {
     width: auto;
     height: 114px;
+    /* If a narrow column limits the width, the artwork gets smaller but is never stretched. */
+    object-fit: contain;
   }
 
   .large img {
@@ -72,5 +74,11 @@ const artwork = image && badgeImages[image];
 
   .detail {
     font-size: var(--size-label);
+  }
+
+  @media (max-width: 1180px) {
+    .large img {
+      height: 114px;
+    }
   }
 </style>

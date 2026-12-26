@@ -1,4 +1,5 @@
 ---
+import Certifications from '../components/home/Certifications.astro';
 import Experience from '../components/home/Experience.astro';
 import Hero from '../components/home/Hero.astro';
 import Projects from '../components/home/Projects.astro';
@@ -18,4 +19,5 @@ const { candidate, credentials, experience, projects, tools } = await getContent
     credentials={credentials}
     tools={tools}
   />
+  <Certifications candidate={candidate} credentials={credentials} />
 </Base>
