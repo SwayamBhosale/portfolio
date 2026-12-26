@@ -16,6 +16,8 @@ interface Props {
   homePath?: string;
   parent?: string;
   notice?: string;
+  /** Turn off when the page already shows the profile links and the location. */
+  footerLinks?: boolean;
   /** Only the styleguide sets this, to show states that real content does not reach yet. */
   candidate?: Candidate;
 }
@@ -26,6 +28,7 @@ const {
   homePath = '/',
   parent,
   notice,
+  footerLinks = true,
   candidate = (await getContent()).candidate,
 } = Astro.props;
 ---
@@ -51,7 +54,7 @@ const {
     <main id="content">
       <slot />
     </main>
-    <Footer candidate={candidate} notice={notice} />
+    <Footer candidate={candidate} notice={notice} links={footerLinks} />
   </body>
 </html>
 

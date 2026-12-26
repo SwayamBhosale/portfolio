@@ -1,0 +1,112 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import type { Candidate } from '../../content-source';
+import Drawing from '../illustrations/Drawing.astro';
+import PhotoFrame from '../PhotoFrame.astro';
+import SectionHeading from '../SectionHeading.astro';
+import HomeSection from './HomeSection.astro';
+
+interface Props {
+  candidate: Candidate;
+}
+
+const { candidate } = Astro.props;
+
+/** Adding src/assets/photo.jpg is all it takes to show the photo. Until then it is left out. */
+const [photo] = Object.values(
+  import.meta.glob<ImageMetadata>('../../assets/photo.{jpg,jpeg,png,webp}', {
+    eager: true,
+    import: 'default',
+  }),
+);
+const firstName = candidate.name.split(' ')[0];
+const city = candidate.location.split(',')[0];
+const paragraphs = [...candidate.about, candidate.personalDetail].filter(Boolean);
+---
+
+<HomeSection id="about" space={[140, 130]}>
+  <div class="line">
+    <Drawing width={1440} height={260}>
+      <path
+        d="M-700 96C-300 110 -60 116 90 122C260 130 440 150 560 146C780 140 1180 92 1408 70"
+        stroke="var(--navy)"
+        stroke-width="3"
+        stroke-linecap="round"
+      />
+    </Drawing>
+  </div>
+  <div class:list={['about', { 'with-photo': photo }]}>
+    {photo && (
+      <PhotoFrame caption={`${firstName}, ${city}`}>
+        <Image
+          src={photo}
+          alt={`Portrait of ${candidate.name}`}
+          widths={[400, 800]}
+          sizes="400px"
+        />
+      </PhotoFrame>
+    )}
+    <div class="text">
+      <SectionHeading size="about">{candidate.aboutHeading}</SectionHeading>
+      <div class="paragraphs">
+        {paragraphs.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+      </div>
+    </div>
+  </div>
+</HomeSection>
+
+<style>
+  .line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1440px;
+    pointer-events: none;
+  }
+
+  .about {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 56px 96px;
+  }
+
+  .text {
+    display: grid;
+    flex: 1 1 460px;
+    gap: var(--space-6);
+    min-width: 0;
+  }
+
+  .with-photo .text {
+    padding-top: 90px;
+  }
+
+  /* Without a photo the text takes both columns, below the wire. */
+  @media (min-width: 1001px) {
+    .about:not(.with-photo) .text {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 96px;
+      padding-top: 56px;
+    }
+  }
+
+  .paragraphs {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 60ch;
+    color: var(--text-body);
+    font-size: 1.1875rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 1180px) {
+    .line {
+      display: none;
+    }
+  }
+</style>

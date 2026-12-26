@@ -1,20 +1,18 @@
 ---
 import type { Candidate } from '../content-source';
+import { profileLinks } from '../lib/profiles';
 import NavLink from './NavLink.astro';
 
 interface Props {
   candidate: Candidate;
   /** A legal line, such as the trademark notice on pages that show badges. */
   notice?: string | undefined;
+  /** Off on the home page, where the contact section already has the links and the location. */
+  links?: boolean;
 }
 
-const { candidate, notice } = Astro.props;
-
-const profiles = [
-  { label: 'LinkedIn', href: candidate.linkedinUrl },
-  { label: 'GitHub', href: candidate.githubUrl },
-  { label: 'Trailblazer profile', href: candidate.trailblazerUrl },
-].flatMap(({ label, href }) => (href ? [{ label, href }] : []));
+const { candidate, notice, links = true } = Astro.props;
+const profiles = links ? profileLinks(candidate) : [];
 ---
 
 <footer class="footer on-navy">
@@ -30,7 +28,7 @@ const profiles = [
         ))}
       </ul>
     )}
-    <p class="quiet">{candidate.location}</p>
+    {links && <p class="quiet">{candidate.location}</p>}
     {notice && <p class="quiet notice">{notice}</p>}
   </div>
 </footer>

@@ -1,0 +1,84 @@
+---
+import type { SiteContent } from '../../content-source';
+import SkillArt from '../illustrations/SkillArt.astro';
+import SectionHeading from '../SectionHeading.astro';
+import HomeSection from './HomeSection.astro';
+
+interface Props {
+  strengths: SiteContent['strengths'];
+}
+
+const { strengths } = Astro.props;
+---
+
+<HomeSection id="skills" space={[120, 60]}>
+  <SectionHeading>What I bring to a team</SectionHeading>
+  <ul>
+    {strengths.map(({ name, description, iconKey }) => (
+      <li class="strength">
+        <div class="name">
+          <h3>{name}</h3>
+          <div class="art">
+            <SkillArt kind={iconKey} />
+          </div>
+        </div>
+        <p>{description}</p>
+      </li>
+    ))}
+  </ul>
+</HomeSection>
+
+<style>
+  ul {
+    margin-top: var(--space-8);
+    padding: 0;
+    border-top: var(--border-line);
+    list-style: none;
+  }
+
+  .strength {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 40px;
+    padding: 26px 0;
+    border-bottom: var(--border-line);
+  }
+
+  .name {
+    display: flex;
+    flex: 1 1 420px;
+    align-items: center;
+    gap: 24px;
+  }
+
+  h3 {
+    font-family: var(--font-heading);
+    font-size: var(--size-row);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .art {
+    flex: none;
+    width: 80px;
+  }
+
+  p {
+    flex: 0 1 440px;
+    color: var(--text-body);
+  }
+
+  @media (max-width: 700px) {
+    .name {
+      flex-basis: 100%;
+    }
+
+    p {
+      flex-basis: auto;
+    }
+  }
+</style>

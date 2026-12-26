@@ -4,6 +4,7 @@ import RecordCard from '../../components/RecordCard.astro';
 import TextLink from '../../components/TextLink.astro';
 import { getContent, type ProjectWithDetails } from '../../content-source';
 import Base from '../../layouts/Base.astro';
+import { homeSections } from '../../lib/navigation';
 
 export const getStaticPaths = (async () => {
   const { projects } = await getContent();
@@ -17,7 +18,7 @@ interface Props {
 const { project } = Astro.props;
 ---
 
-<Base page={project.title}>
+<Base page={project.title} sections={homeSections} parent="projects">
   <article class="project">
     <h1>{project.title}</h1>
     <p class="summary">{project.summary}</p>

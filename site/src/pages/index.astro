@@ -1,16 +1,20 @@
 ---
+import About from '../components/home/About.astro';
 import Certifications from '../components/home/Certifications.astro';
+import Contact from '../components/home/Contact.astro';
 import Experience from '../components/home/Experience.astro';
 import Hero from '../components/home/Hero.astro';
 import Projects from '../components/home/Projects.astro';
+import Skills from '../components/home/Skills.astro';
 import { getContent } from '../content-source';
 import Base from '../layouts/Base.astro';
 import { badgeNotice } from '../lib/badges';
+import { homeSections } from '../lib/navigation';
 
-const { candidate, credentials, experience, projects, tools } = await getContent();
+const { candidate, credentials, experience, projects, strengths, tools } = await getContent();
 ---
 
-<Base notice={badgeNotice}>
+<Base sections={homeSections} notice={badgeNotice} footerLinks={false}>
   <Hero candidate={candidate} credentials={credentials} />
   <Projects projects={projects} />
   <Experience
@@ -20,4 +24,7 @@ const { candidate, credentials, experience, projects, tools } = await getContent
     tools={tools}
   />
   <Certifications candidate={candidate} credentials={credentials} />
+  <Skills strengths={strengths} />
+  <About candidate={candidate} />
+  <Contact candidate={candidate} />
 </Base>
