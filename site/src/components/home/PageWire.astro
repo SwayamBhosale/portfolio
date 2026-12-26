@@ -1,0 +1,53 @@
+---
+import Drawing from '../illustrations/Drawing.astro';
+import Packet from '../illustrations/Packet.astro';
+
+/** The wire at the right edge, from the hero's pole to the postbox. Only on a wide screen. */
+---
+
+<div class="page-wire" aria-hidden="true">
+  <div class="wire-fill"></div>
+  <div class="wire-packet">
+    <Drawing width={2} height={2}>
+      <Packet glow />
+    </Drawing>
+  </div>
+</div>
+
+<style>
+  .page-wire {
+    position: absolute;
+    /* From the foot of the pole to the end of the wire on the postbox. */
+    top: min(805px, calc(56.875vw - 14px));
+    bottom: 262px;
+    left: var(--wire-x);
+    z-index: var(--layer-wire);
+    width: 3px;
+    background: var(--deep-blue);
+    pointer-events: none;
+  }
+
+  .wire-fill {
+    position: absolute;
+    inset: 0;
+    background: var(--orange);
+    transform: scaleY(0);
+    transform-origin: 50% 0;
+  }
+
+  .wire-packet {
+    position: absolute;
+    top: 0;
+    left: 1.5px;
+    /* In front of the knots, which come later in the page. */
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 300ms;
+  }
+
+  @media (max-width: 1180px) {
+    .page-wire {
+      display: none;
+    }
+  }
+</style>

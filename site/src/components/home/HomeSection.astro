@@ -1,4 +1,6 @@
 ---
+import Knot from './Knot.astro';
+
 /** The frame of every home page section: its link target, page width and vertical space. */
 interface Props {
   id: string;
@@ -13,6 +15,7 @@ const {
 ---
 
 <section class="section" id={id} style={`--top: ${top}px; --bottom: ${bottom}px`}>
+  <Knot />
   <div class="inner">
     <slot />
   </div>

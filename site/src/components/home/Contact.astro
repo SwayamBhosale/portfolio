@@ -5,6 +5,7 @@ import Button from '../Button.astro';
 import Postbox from '../illustrations/Postbox.astro';
 import NavLink from '../NavLink.astro';
 import SectionHeading from '../SectionHeading.astro';
+import Knot from './Knot.astro';
 
 interface Props {
   candidate: Candidate;
@@ -15,11 +16,14 @@ const profiles = profileLinks(candidate);
 ---
 
 <section class="contact on-navy" id="contact">
+  <Knot />
   <div class="inner">
     <div class="text">
       <SectionHeading size="contact">{candidate.contactHeading}</SectionHeading>
-      <p class="lead">{candidate.contactText}</p>
-      <div class="actions">
+      <p class="lead" data-enter="rise">
+        {candidate.contactText}
+      </p>
+      <div class="actions" data-enter="rise">
         <Button href={`mailto:${candidate.email}`} variant="accent" size="large">
           {candidate.email}
         </Button>
@@ -30,7 +34,7 @@ const profiles = profileLinks(candidate);
         )}
       </div>
       {profiles.length > 0 && (
-        <ul>
+        <ul data-enter="rise">
           {profiles.map(({ label, href }) => (
             <li>
               <NavLink href={href} rel="me">

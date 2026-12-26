@@ -15,7 +15,7 @@ const { strengths } = Astro.props;
   <SectionHeading>What I bring to a team</SectionHeading>
   <ul>
     {strengths.map(({ name, description, iconKey }) => (
-      <li class="strength">
+      <li class="strength" data-enter="rise">
         <div class="name">
           <h3>{name}</h3>
           <div class="art">
@@ -70,6 +70,38 @@ const { strengths } = Astro.props;
   p {
     flex: 0 1 440px;
     color: var(--text-body);
+  }
+
+  .name,
+  .art {
+    transition: transform 450ms var(--ease-arrive);
+  }
+
+  .strength::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -4px;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--orange);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 600ms var(--ease-travel);
+  }
+
+  /* Only on a desktop with a mouse. */
+  @media (hover: hover) and (min-width: 1181px) {
+    .strength:hover::after {
+      transform: none;
+    }
+
+    .strength:hover .name {
+      transform: translateX(24px);
+    }
+
+    .strength:hover .art {
+      transform: rotate(-8deg) scale(1.2);
+    }
   }
 
   @media (max-width: 700px) {

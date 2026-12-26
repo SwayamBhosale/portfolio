@@ -1,0 +1,30 @@
+---
+/** Marks a section on the page wire. It sits in the section, so its place needs no script. */
+---
+
+<span class="knot" aria-hidden="true"></span>
+
+<style>
+  .knot {
+    position: absolute;
+    top: 40px;
+    left: calc(var(--wire-x) - 9px);
+    z-index: var(--layer-wire);
+    width: 21px;
+    height: 26px;
+    border: 3px solid var(--navy);
+    border-radius: 5px;
+    background: var(--blue);
+    transition: background-color 300ms;
+  }
+
+  .knot.lit {
+    background: var(--orange);
+  }
+
+  @media (max-width: 1180px) {
+    .knot {
+      display: none;
+    }
+  }
+</style>

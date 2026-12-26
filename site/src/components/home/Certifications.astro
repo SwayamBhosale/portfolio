@@ -8,6 +8,7 @@ import TrailHills from '../illustrations/TrailHills.astro';
 import SectionHeading from '../SectionHeading.astro';
 import Signpost from '../Signpost.astro';
 import TextLink from '../TextLink.astro';
+import Knot from './Knot.astro';
 
 /**
  * The trail, drawn at 1440 by 900. On a wide screen each part has a fixed place on the drawing.
@@ -36,6 +37,7 @@ const shown =
 ---
 
 <section class="trail" id="certifications">
+  <Knot />
   <div class="stage">
     <div class="land">
       <Drawing width={1440} height={900}>
@@ -44,7 +46,7 @@ const shown =
     </div>
     <div class="intro">
       <SectionHeading>The trail so far</SectionHeading>
-      <p>
+      <p data-enter="rise">
         Certified, and still climbing. {shown} Figures from my Trailblazer profile,{' '}
         {formatDate(candidate.statsDate)}.{' '}
         {candidate.trailblazerUrl && (
@@ -63,7 +65,7 @@ const shown =
       />
     </div>
     {status && (
-      <div class="status">
+      <div class="status" data-enter="rise">
         <div class="board">
           <h3>{status.name}</h3>
           <p>Trailhead status{status.issuedDate && `, ${formatDate(status.issuedDate)}`}</p>
@@ -71,7 +73,7 @@ const shown =
       </div>
     )}
     {superbadges.map(({ name, issuedDate, imageKey, verifyUrl }, index) => (
-      <div class={`milestone place-${index + 1}`}>
+      <div class={`milestone place-${index + 1}`} data-enter="rise">
         <Badge
           name={name}
           detail={issuedDate && formatDate(issuedDate)}
@@ -81,7 +83,7 @@ const shown =
       </div>
     ))}
     {certification && (
-      <div class="milestone summit">
+      <div class="milestone summit" data-enter="rise">
         <Badge
           name={certification.name}
           detail={certification.issuedDate && `Issued ${formatDate(certification.issuedDate)}`}
@@ -92,7 +94,7 @@ const shown =
       </div>
     )}
     {candidate.rank && (
-      <p class="rank">
+      <p class="rank" data-enter="rise">
         <strong>{candidate.rank} rank</strong>
         <span>Trailhead</span>
       </p>

@@ -51,7 +51,7 @@ const paragraphs = [...candidate.about, candidate.personalDetail].filter(Boolean
       <SectionHeading size="about">{candidate.aboutHeading}</SectionHeading>
       <div class="paragraphs">
         {paragraphs.map((paragraph) => (
-          <p>{paragraph}</p>
+          <p data-enter="rise">{paragraph}</p>
         ))}
       </div>
     </div>

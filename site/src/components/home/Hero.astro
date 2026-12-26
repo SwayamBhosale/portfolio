@@ -21,7 +21,7 @@ const status = credentials.find(({ type }) => type === 'Status');
 const badge = certification?.imageKey && badgeImages[certification.imageKey];
 ---
 
-<div class="hero">
+<div class="hero" data-scene>
   <div class="text">
     <h1>
       {words.map((word, index) => (

@@ -77,6 +77,21 @@ a {
   color: var(--white);
 }
 
+/* Set by scripts/home-motion.ts. Nothing is animated while nobody can see it. */
+[data-off-screen] * {
+  animation-play-state: paused !important;
+}
+
+/* Hides a heading's word until it rises. See scripts/motion.ts. */
+.word-mask,
+.word-mask > span {
+  display: inline-block;
+}
+
+.word-mask {
+  clip-path: inset(-0.1em -0.2em -0.22em -0.1em);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

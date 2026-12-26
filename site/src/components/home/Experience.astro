@@ -39,7 +39,7 @@ const hasLinks = candidate.resumeUrl || candidate.linkedinUrl;
       <SectionHeading>Experience</SectionHeading>
       <ol>
         {experience.map((entry) => (
-          <li class="role">
+          <li class="role" data-enter="rise">
             <p class="when">{formatPeriod(entry) ?? entry.type}</p>
             <h3>{`${entry.title}, ${entry.organisation}`}</h3>
             {entry.highlights.length > 0 && (
@@ -61,7 +61,7 @@ const hasLinks = candidate.resumeUrl || candidate.linkedinUrl;
           </g>
         </Drawing>
       </div>
-      <div class="card">
+      <div class="card" data-enter="rise">
         <RecordCard object="Candidate__c" title={candidate.name} fields={facts}>
           {hasLinks && (
             <Fragment slot="actions">

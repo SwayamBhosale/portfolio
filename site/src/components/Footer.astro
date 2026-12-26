@@ -15,7 +15,7 @@ const { candidate, notice, links = true } = Astro.props;
 const profiles = links ? profileLinks(candidate) : [];
 ---
 
-<footer class="footer on-navy">
+<footer class:list={['footer', 'on-navy', { ground: !links }]}>
   <div class="inner">
     {profiles.length > 0 && (
       <ul class="profiles">
@@ -36,6 +36,11 @@ const profiles = links ? profileLinks(candidate) : [];
 <style>
   .footer {
     padding: var(--space-7) var(--gutter);
+  }
+
+  /* The line that the postbox of the contact section stands on. */
+  .ground {
+    border-top: 2px solid var(--sky);
   }
 
   .inner {

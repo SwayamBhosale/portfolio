@@ -73,7 +73,7 @@ const { kind } = Astro.props;
       <g transform="translate(100 232) scale(0.72) translate(-720 -553)">
         <Cloud />
       </g>
-      <g class="art-packet" transform="translate(146.6 212.2)">
+      <g class="art-packet ticket-packet">
         <Packet />
       </g>
     </>
@@ -109,7 +109,7 @@ const { kind } = Astro.props;
         stroke-linejoin="round"
       />
       <path
-        class="art-writing"
+        class="art-line line-1"
         pathLength="1"
         d="M106 142C120 122 126 146 138 136C150 126 154 142 170 132C186 124 190 140 206 131C220 124 228 136 246 128"
         stroke="var(--blue)"
@@ -117,7 +117,7 @@ const { kind } = Astro.props;
         stroke-linecap="round"
       />
       <path
-        class="art-writing"
+        class="art-line line-2"
         pathLength="1"
         d="M108 200C122 180 130 204 142 194C156 182 160 200 178 190C196 180 206 196 222 187"
         stroke="var(--blue)"
@@ -125,7 +125,7 @@ const { kind } = Astro.props;
         stroke-linecap="round"
       />
       <path
-        class="art-writing"
+        class="art-line line-3"
         pathLength="1"
         d="M110 258C124 238 132 262 146 252C160 242 168 258 184 248C200 238 212 254 228 246C244 238 256 250 276 242"
         stroke="var(--blue)"
@@ -133,7 +133,7 @@ const { kind } = Astro.props;
         stroke-linecap="round"
       />
       <path
-        class="art-tick"
+        class="art-line line-4"
         pathLength="1"
         d="M214 322L240 348L302 284"
         stroke="var(--orange)"
@@ -191,7 +191,7 @@ const { kind } = Astro.props;
         stroke-linejoin="round"
       />
       <path
-        class="art-tick"
+        class="art-line line-1"
         pathLength="1"
         d="M264 119L273 128L289 110"
         stroke="var(--orange)"
@@ -214,7 +214,7 @@ const { kind } = Astro.props;
         stroke-linejoin="round"
       />
       <path
-        class="art-tick"
+        class="art-line line-2"
         pathLength="1"
         d="M264 179L273 188L289 170"
         stroke="var(--orange)"
@@ -246,9 +246,29 @@ const { kind } = Astro.props;
       <g transform="translate(236 318) scale(0.4) translate(-720 -553)">
         <Cloud />
       </g>
-      <g class="art-packet" transform="translate(269.6 305.4)">
+      <g class="art-packet signup-packet">
         <Packet />
       </g>
     </>
   )}
 </Drawing>
+
+<style>
+  .art-packet {
+    offset-rotate: 0deg;
+  }
+
+  .ticket-packet {
+    offset-path: path('M150 134C190 190 90 226 196 268');
+    offset-distance: 50%;
+  }
+
+  .signup-packet {
+    offset-path: path('M208 258C300 262 250 372 330 378');
+    offset-distance: 45%;
+  }
+
+  .art-line {
+    stroke-dasharray: 1 1;
+  }
+</style>

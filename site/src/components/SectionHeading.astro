@@ -6,7 +6,7 @@ interface Props {
 const { size = 'section' } = Astro.props;
 ---
 
-<h2 class={size}>
+<h2 class={size} data-enter="words">
   <slot />
 </h2>
 

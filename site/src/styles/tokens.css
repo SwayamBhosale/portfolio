@@ -66,6 +66,8 @@
   /* Wider on the right, to leave room for the page wire. */
   --gutter-end: clamp(20px, 7.4vw, 106px);
   --header-height: 81px;
+  /* Where the page wire runs, inside a full-width section. */
+  --wire-x: min(calc(50% + 687px), calc(100% - 33px));
 
   /* Shape */
   --radius-small: 10px;
@@ -82,6 +84,7 @@
   /* Layers */
   --layer-scene: 1;
   --layer-content: 2;
+  --layer-wire: 6;
   --layer-header: 50;
 
   /* Motion */

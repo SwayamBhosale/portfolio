@@ -4,6 +4,7 @@ import Certifications from '../components/home/Certifications.astro';
 import Contact from '../components/home/Contact.astro';
 import Experience from '../components/home/Experience.astro';
 import Hero from '../components/home/Hero.astro';
+import PageWire from '../components/home/PageWire.astro';
 import Projects from '../components/home/Projects.astro';
 import Skills from '../components/home/Skills.astro';
 import { getContent } from '../content-source';
@@ -15,16 +16,52 @@ const { candidate, credentials, experience, projects, strengths, tools } = await
 ---
 
 <Base sections={homeSections} notice={badgeNotice} footerLinks={false}>
-  <Hero candidate={candidate} credentials={credentials} />
-  <Projects projects={projects} />
-  <Experience
-    candidate={candidate}
-    experience={experience}
-    credentials={credentials}
-    tools={tools}
-  />
-  <Certifications candidate={candidate} credentials={credentials} />
-  <Skills strengths={strengths} />
-  <About candidate={candidate} />
-  <Contact candidate={candidate} />
+  <div class="home">
+    <Hero candidate={candidate} credentials={credentials} />
+    <Projects projects={projects} />
+    <Experience
+      candidate={candidate}
+      experience={experience}
+      credentials={credentials}
+      tools={tools}
+    />
+    <Certifications candidate={candidate} credentials={credentials} />
+    <Skills strengths={strengths} />
+    <About candidate={candidate} />
+    <Contact candidate={candidate} />
+    <PageWire />
+  </div>
 </Base>
+
+<script>
+  import { setUpDelivery, setUpEntrances, setUpScenes, setUpWalker } from '../scripts/home-motion';
+  import { setUpPageWire } from '../scripts/page-wire';
+  import { setUpCardLabel, setUpLean } from '../scripts/pointer';
+
+  const home = document.querySelector<HTMLElement>('.home');
+  if (home) {
+    setUpEntrances(home);
+    setUpScenes(home);
+    setUpLean(home.querySelectorAll<HTMLElement>('.button'));
+
+    const wire = home.querySelector<HTMLElement>('.page-wire');
+    if (wire) setUpPageWire(wire);
+
+    const walker = home.querySelector<SVGGElement>('.walker');
+    const trail = home.querySelector<HTMLElement>('.trail');
+    if (walker && trail) setUpWalker(walker, trail);
+
+    const postbox = home.querySelector('.postbox');
+    if (postbox) setUpDelivery(postbox);
+
+    const cards = home.querySelector<HTMLElement>('#projects .cards');
+    const label = home.querySelector<HTMLElement>('.open-label');
+    if (cards && label) setUpCardLabel(cards, label);
+  }
+</script>
+
+<style>
+  .home {
+    position: relative;
+  }
+</style>
