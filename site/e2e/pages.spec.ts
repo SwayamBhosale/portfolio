@@ -10,6 +10,13 @@ const pages = [
     title: 'Swayam Bhosale, Salesforce and Agentforce Developer',
   },
   {
+    name: 'project page',
+    path: '/projects/government-form-filling',
+    status: 200,
+    heading: 'Automated government form filling',
+    title: 'Automated government form filling | Swayam Bhosale',
+  },
+  {
     name: '404 page',
     path: '/this-page-does-not-exist',
     status: 404,
