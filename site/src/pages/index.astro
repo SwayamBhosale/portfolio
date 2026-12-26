@@ -63,5 +63,7 @@ const { candidate, credentials, experience, projects, strengths, tools } = await
 <style>
   .home {
     position: relative;
+    /* Drawings may reach past the edge of the page. They must not make it scroll sideways. */
+    overflow-x: clip;
   }
 </style>
