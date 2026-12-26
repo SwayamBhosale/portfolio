@@ -39,6 +39,12 @@ Each list matches one planned Salesforce object, and field names match in a diff
 - **Lists of text:** in Salesforce these are long text fields with one entry on each line.
 - **Image keys:** each key names a file in this repository, so a new image needs a commit.
 
+## Limits on the home page
+
+- The trail has three places for superbadges. It shows the newest three, and the text says how many there are in total.
+- The hero underlines the word "connect". A headline without that word has no underline.
+- The project colours repeat after the third project.
+
 ## Unfinished content
 
 Empty text, `SKIP`, `[FILL: ...]`, `[YOUR ...]` and text that is only a note in square brackets all count as missing.
