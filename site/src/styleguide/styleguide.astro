@@ -13,6 +13,7 @@ import SkillArt from '../components/illustrations/SkillArt.astro';
 import TrailHills from '../components/illustrations/TrailHills.astro';
 import Wire from '../components/illustrations/Wire.astro';
 import NavLink from '../components/NavLink.astro';
+import PhotoFrame from '../components/PhotoFrame.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ProjectCards from '../components/ProjectCards.astro';
 import RecordCard from '../components/RecordCard.astro';
@@ -287,6 +288,14 @@ const radii = ['small', 'button', 'option', 'step', 'record', 'panel'];
       <SectionHeading size="about">About heading</SectionHeading>
       <SectionHeading size="project">Project page heading</SectionHeading>
     </div>
+  </Example>
+
+  <Example title="Photo frame">
+    <PhotoFrame caption="Sample caption">
+      <Drawing width={320} height={400} viewBox="-190 -300 380 475">
+        <Kingfisher />
+      </Drawing>
+    </PhotoFrame>
   </Example>
 
   <section class="contact on-navy" id="contact">

@@ -1,0 +1,192 @@
+---
+import type { Candidate, Credential, Experience, SiteContent } from '../../content-source';
+import { formatPeriod } from '../../lib/format';
+import Button from '../Button.astro';
+import Drawing from '../illustrations/Drawing.astro';
+import Kingfisher from '../illustrations/Kingfisher.astro';
+import RecordCard from '../RecordCard.astro';
+import SectionHeading from '../SectionHeading.astro';
+import HomeSection from './HomeSection.astro';
+
+interface Props {
+  candidate: Candidate;
+  experience: readonly Experience[];
+  credentials: readonly Credential[];
+  tools: SiteContent['tools'];
+}
+
+const { candidate, experience, credentials, tools } = Astro.props;
+
+const certifications = credentials
+  .filter(({ type }) => type === 'Certification')
+  // The label of the field already says "Certified".
+  .map(({ name }) => name.replace(/^Certified /, ''));
+
+const facts = [
+  { label: 'Role', value: candidate.tagline },
+  { label: 'Looking for', value: candidate.lookingFor },
+  { label: 'Based in', value: candidate.location },
+  { label: 'Experience', value: candidate.experience },
+  { label: 'Certified', value: certifications.join(', ') },
+  ...tools.map((group) => ({ label: group.name, value: group.tools.join(', ') })),
+];
+const hasLinks = candidate.resumeUrl || candidate.linkedinUrl;
+---
+
+<HomeSection id="experience" space={[70, 130]}>
+  <div class="columns">
+    <div class="roles">
+      <SectionHeading>Experience</SectionHeading>
+      <ol>
+        {experience.map((entry) => (
+          <li class="role" data-enter="rise">
+            <p class="when">{formatPeriod(entry) ?? entry.type}</p>
+            <h3>{`${entry.title}, ${entry.organisation}`}</h3>
+            {entry.highlights.length > 0 && (
+              <ul>
+                {entry.highlights.map((highlight) => (
+                  <li>{highlight}</li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ol>
+    </div>
+    <div class="record">
+      <div class="perched">
+        <Drawing width={200} height={130}>
+          <g transform="translate(120 122) scale(.6)">
+            <Kingfisher />
+          </g>
+        </Drawing>
+      </div>
+      <div class="card" data-enter="rise">
+        <RecordCard object="Candidate__c" title={candidate.name} fields={facts}>
+          {hasLinks && (
+            <Fragment slot="actions">
+              {candidate.resumeUrl && <Button href={candidate.resumeUrl}>Download résumé</Button>}
+              {candidate.linkedinUrl && (
+                <Button href={candidate.linkedinUrl} variant="secondary">
+                  LinkedIn
+                </Button>
+              )}
+            </Fragment>
+          )}
+        </RecordCard>
+      </div>
+    </div>
+  </div>
+</HomeSection>
+
+<style>
+  .columns {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 56px var(--space-9);
+  }
+
+  .roles {
+    flex: 1 1 460px;
+    min-width: 0;
+  }
+
+  ol {
+    margin-top: var(--space-8);
+    padding: 0;
+    list-style: none;
+  }
+
+  .role {
+    position: relative;
+    padding: 0 0 44px 44px;
+  }
+
+  .role:last-child {
+    padding-bottom: 0;
+  }
+
+  /* The wire down the side, and a knot on it for each role. */
+  .role::before,
+  .role::after {
+    content: '';
+    position: absolute;
+  }
+
+  .role::before {
+    inset: 8px auto -8px 7px;
+    width: 3px;
+    background: var(--navy);
+  }
+
+  /* The wire ends at the last knot, unless that knot is the only one. */
+  .role:last-child:not(:first-child)::before {
+    display: none;
+  }
+
+  .role::after {
+    top: 6px;
+    left: 0;
+    width: 17px;
+    height: 22px;
+    border: 3px solid var(--navy);
+    border-radius: 5px;
+    background: var(--blue);
+  }
+
+  .role:first-child::after {
+    background: var(--orange);
+  }
+
+  .when {
+    color: var(--text-muted);
+    font-size: var(--size-small);
+  }
+
+  h3 {
+    margin-top: var(--space-1);
+    font-family: var(--font-heading);
+    font-size: 2.125rem;
+    font-weight: 400;
+    letter-spacing: var(--tracking-card);
+    line-height: 1.15;
+  }
+
+  ul {
+    display: grid;
+    gap: 10px;
+    margin-top: var(--space-4);
+    padding-left: var(--space-5);
+    color: var(--text-body);
+    list-style: disc;
+  }
+
+  .record {
+    position: relative;
+    flex: 0 1 500px;
+    min-width: 0;
+    margin-top: 74px;
+  }
+
+  .perched {
+    position: absolute;
+    top: -122px;
+    right: 26px;
+    width: 200px;
+  }
+
+  /* In front of the kingfisher, which sits behind its top edge. */
+  .card {
+    position: relative;
+  }
+
+  /* The card moves below the roles here, so the kingfisher needs its own space above it. */
+  @media (max-width: 1090px) {
+    .record {
+      flex: 1 1 100%;
+      margin-top: 120px;
+    }
+  }
+</style>

@@ -1,0 +1,243 @@
+---
+import type { Candidate, Credential } from '../../content-source';
+import { badgeImages } from '../../lib/badges';
+import Button from '../Button.astro';
+import TextLink from '../TextLink.astro';
+import HeroScene from './HeroScene.astro';
+
+interface Props {
+  candidate: Candidate;
+  credentials: readonly Credential[];
+}
+
+const { candidate, credentials } = Astro.props;
+
+/** The word of the headline that is underlined. A headline without it has no underline. */
+const accent = 'connect';
+const words = candidate.headline.split(/\s+/);
+
+const certification = credentials.find(({ type }) => type === 'Certification');
+const status = credentials.find(({ type }) => type === 'Status');
+const badge = certification?.imageKey && badgeImages[certification.imageKey];
+---
+
+<div class="hero" data-scene>
+  <div class="text">
+    <h1>
+      {words.map((word, index) => (
+        <>
+          <span class:list={['word', { accent: word === accent }]} style={`--word: ${index}`}>
+            {word}
+          </span>{' '}
+        </>
+      ))}
+    </h1>
+    <div class="intro">
+      <p>{candidate.intro}</p>
+      <div class="actions">
+        <Button href="#projects">See my projects</Button>
+        <Button href="#contact" variant="secondary">
+          Get in touch
+        </Button>
+      </div>
+      {(candidate.resumeUrl || candidate.linkedinUrl) && (
+        <div class="links">
+          {candidate.resumeUrl && <TextLink href={candidate.resumeUrl}>Résumé (PDF)</TextLink>}
+          {candidate.linkedinUrl && <TextLink href={candidate.linkedinUrl}>LinkedIn</TextLink>}
+        </div>
+      )}
+      {certification && (
+        <div class="credential">
+          {badge && (
+            <img
+              src={badge.src}
+              width={badge.width}
+              height={badge.height}
+              alt={`${certification.name} badge`}
+            />
+          )}
+          <p>
+            <strong>{certification.name}</strong>
+            {status && <span>{status.name}</span>}
+          </p>
+        </div>
+      )}
+    </div>
+  </div>
+  <HeroScene />
+</div>
+
+<script>
+  import { setUpOpening } from '../../scripts/opening';
+
+  const hero = document.querySelector<HTMLElement>('.hero');
+  if (hero) setUpOpening(hero);
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: calc(900px - var(--header-height));
+    overflow: hidden;
+    container-type: inline-size;
+  }
+
+  .text {
+    position: relative;
+    z-index: var(--layer-content);
+    max-width: var(--page);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+  }
+
+  h1 {
+    padding-top: 24px;
+    font-size: var(--size-display);
+    letter-spacing: var(--tracking-display);
+    line-height: 1.01;
+  }
+
+  .word {
+    display: inline-block;
+  }
+
+  .accent {
+    position: relative;
+  }
+
+  .accent::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0.015em;
+    height: 0.047em;
+    border-radius: 1em;
+    background: var(--orange);
+  }
+
+  .intro {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 430px;
+    padding: 36px 0 12px;
+  }
+
+  .intro > p {
+    color: var(--text-body);
+  }
+
+  .actions,
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .links {
+    column-gap: var(--space-6);
+    min-height: 44px;
+    font-size: var(--size-text);
+  }
+
+  .credential {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--text-body);
+    font-size: var(--size-label);
+    line-height: 1.4;
+  }
+
+  .credential img {
+    flex: none;
+    width: auto;
+    height: 70px;
+  }
+
+  .credential p {
+    display: grid;
+  }
+
+  strong {
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  /*
+   * The words settle into place one after another, but they can be read from the first frame.
+   * Nothing here starts hidden, because a recruiter should never wait for the main text.
+   */
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .word {
+      animation: settle 0.9s var(--ease-arrive) calc(var(--word) * 0.06s) backwards;
+    }
+
+    .accent::after {
+      transform-origin: 0 50%;
+      animation: underline 0.5s var(--ease-travel) 0.95s backwards;
+    }
+
+    .intro > * {
+      animation: settle 0.7s var(--ease-arrive) 0.2s backwards;
+    }
+  }
+
+  @keyframes settle {
+    from {
+      transform: translateY(18px);
+    }
+  }
+
+  @keyframes underline {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  @media (min-width: 1241px) and (max-width: 1439px) {
+    .hero {
+      min-height: 56.875vw;
+    }
+
+    h1 {
+      padding-top: 1.67vw;
+    }
+
+    .intro {
+      gap: var(--space-3);
+      max-width: 400px;
+      padding-top: 2vw;
+    }
+
+    .intro > p {
+      font-size: var(--size-text);
+      line-height: 1.45;
+    }
+
+    /* Narrower buttons, so that they stay clear of the first sign. */
+    .actions :global(.button) {
+      padding-inline: 18px;
+      font-size: var(--size-small);
+    }
+  }
+
+  /* Room for the scene below the text. */
+  @media (max-width: 1240px) {
+    .hero {
+      padding-bottom: 480px;
+    }
+  }
+
+  @media (min-width: 1001px) and (max-width: 1240px) {
+    .intro {
+      min-height: 326px;
+      align-content: start;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .hero {
+      padding-bottom: 290px;
+    }
+  }
+</style>

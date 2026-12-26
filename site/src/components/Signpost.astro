@@ -11,7 +11,7 @@ const planks = ['M8 6L250 2L276 28L252 56L6 52Z', 'M28 4L272 6L274 54L30 56L2 30
 
 <dl class="signpost">
   {signs.map(({ label, value }, index) => (
-    <div class="plank">
+    <div class="plank" data-enter="plank">
       <svg aria-hidden="true" viewBox="0 0 278 58" fill="none">
         <path
           d={planks[index % planks.length]}
@@ -22,7 +22,7 @@ const planks = ['M8 6L250 2L276 28L252 56L6 52Z', 'M28 4L272 6L274 54L30 56L2 30
         />
       </svg>
       <dt>{label}</dt>
-      <dd>{value}</dd>
+      <dd data-enter="count">{value}</dd>
     </div>
   ))}
 </dl>

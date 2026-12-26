@@ -1,0 +1,67 @@
+---
+/** A framed picture that hangs from two clips. The picture goes in the slot. */
+interface Props {
+  caption: string;
+}
+
+const { caption } = Astro.props;
+---
+
+<figure class="photo" data-enter="swing">
+  <svg class="clips" aria-hidden="true" viewBox="0 0 440 50" fill="none">
+    <path
+      d="M79 6L93 5L94 44L80 45ZM331 8L345 7L346 46L332 47Z"
+      fill="var(--orange)"
+      stroke="var(--navy)"
+      stroke-width="3"
+      stroke-linejoin="round"
+    ></path>
+  </svg>
+  <div class="picture">
+    <slot />
+  </div>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  .photo {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    padding: 16px 16px 18px;
+    border: var(--border-card);
+    border-radius: 6px;
+    background: var(--white);
+    rotate: -2deg;
+    /* It hangs from the clips, so it also swings from there. */
+    transform-origin: 50% -10px;
+  }
+
+  .clips {
+    position: absolute;
+    top: -28px;
+    left: 0;
+    width: 100%;
+    overflow: visible;
+  }
+
+  .picture {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: var(--pale);
+  }
+
+  .picture > :global(*) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  figcaption {
+    margin-top: var(--space-3);
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-style: italic;
+    line-height: 1.25;
+  }
+</style>

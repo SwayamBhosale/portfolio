@@ -1,14 +1,69 @@
 ---
-import PageMessage from '../components/PageMessage.astro';
-import Base from '../layouts/Base.astro';
+import About from '../components/home/About.astro';
+import Certifications from '../components/home/Certifications.astro';
+import Contact from '../components/home/Contact.astro';
+import Experience from '../components/home/Experience.astro';
+import Hero from '../components/home/Hero.astro';
+import PageWire from '../components/home/PageWire.astro';
+import Projects from '../components/home/Projects.astro';
+import Skills from '../components/home/Skills.astro';
 import { getContent } from '../content-source';
+import Base from '../layouts/Base.astro';
+import { badgeNotice } from '../lib/badges';
+import { homeSections } from '../lib/navigation';
 
-const { candidate } = await getContent();
+const { candidate, credentials, experience, projects, strengths, tools } = await getContent();
 ---
 
-<Base>
-  <PageMessage>
-    <h1>{candidate.name}</h1>
-    <p>{candidate.role}</p>
-  </PageMessage>
+<Base sections={homeSections} notice={badgeNotice} footerLinks={false}>
+  <div class="home">
+    <Hero candidate={candidate} credentials={credentials} />
+    <Projects projects={projects} />
+    <Experience
+      candidate={candidate}
+      experience={experience}
+      credentials={credentials}
+      tools={tools}
+    />
+    <Certifications candidate={candidate} credentials={credentials} />
+    <Skills strengths={strengths} />
+    <About candidate={candidate} />
+    <Contact candidate={candidate} />
+    <PageWire />
+  </div>
 </Base>
+
+<script>
+  import { setUpDelivery, setUpEntrances, setUpScenes, setUpWalker } from '../scripts/home-motion';
+  import { setUpPageWire } from '../scripts/page-wire';
+  import { setUpCardLabel, setUpLean } from '../scripts/pointer';
+
+  const home = document.querySelector<HTMLElement>('.home');
+  if (home) {
+    setUpEntrances(home);
+    setUpScenes(home);
+    setUpLean(home.querySelectorAll<HTMLElement>('.button'));
+
+    const wire = home.querySelector<HTMLElement>('.page-wire');
+    if (wire) setUpPageWire(wire);
+
+    const walker = home.querySelector<SVGGElement>('.walker');
+    const trail = home.querySelector<HTMLElement>('.trail');
+    if (walker && trail) setUpWalker(walker, trail);
+
+    const postbox = home.querySelector('.postbox');
+    if (postbox) setUpDelivery(postbox);
+
+    const cards = home.querySelector<HTMLElement>('#projects .cards');
+    const label = home.querySelector<HTMLElement>('.open-label');
+    if (cards && label) setUpCardLabel(cards, label);
+  }
+</script>
+
+<style>
+  .home {
+    position: relative;
+    /* Drawings may reach past the edge of the page. They must not make it scroll sideways. */
+    overflow-x: clip;
+  }
+</style>

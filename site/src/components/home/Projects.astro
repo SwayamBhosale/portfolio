@@ -1,0 +1,62 @@
+---
+import type { ProjectWithDetails } from '../../content-source';
+import { projectPath, projectTone } from '../../lib/projects';
+import ProjectCard from '../ProjectCard.astro';
+import ProjectCards from '../ProjectCards.astro';
+import SectionHeading from '../SectionHeading.astro';
+import HomeSection from './HomeSection.astro';
+
+interface Props {
+  projects: readonly ProjectWithDetails[];
+}
+
+const { projects } = Astro.props;
+---
+
+<HomeSection id="projects" space={[72, 110]}>
+  <SectionHeading>What I've connected so far</SectionHeading>
+  <div class="cards">
+    <ProjectCards>
+      {projects.map(({ slug, title, summary, imageKey, tools, result, role, decisions }, index) => (
+        <ProjectCard
+          title={title}
+          summary={summary}
+          art={imageKey}
+          tone={projectTone(index)}
+          tools={tools}
+          href={projectPath(slug)}
+          result={result}
+          role={role}
+          decision={decisions[0]?.choice}
+        />
+      ))}
+    </ProjectCards>
+    <span class="open-label" aria-hidden="true">
+      Open
+    </span>
+  </div>
+</HomeSection>
+
+<style>
+  .cards {
+    position: relative;
+    margin-top: var(--space-7);
+  }
+
+  .open-label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 3;
+    padding: 10px 16px;
+    border: 2.5px solid var(--navy);
+    border-radius: var(--radius-small);
+    background: var(--orange);
+    font-size: var(--size-small);
+    font-weight: 600;
+    line-height: 1.2;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms;
+  }
+</style>

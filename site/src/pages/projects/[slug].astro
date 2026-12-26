@@ -1,0 +1,61 @@
+---
+import type { GetStaticPaths } from 'astro';
+import RecordCard from '../../components/RecordCard.astro';
+import TextLink from '../../components/TextLink.astro';
+import { getContent, type ProjectWithDetails } from '../../content-source';
+import Base from '../../layouts/Base.astro';
+import { homeSections } from '../../lib/navigation';
+
+export const getStaticPaths = (async () => {
+  const { projects } = await getContent();
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  project: ProjectWithDetails;
+}
+
+const { project } = Astro.props;
+---
+
+<Base page={project.title} sections={homeSections} parent="projects">
+  <article class="project">
+    <h1>{project.title}</h1>
+    <p class="summary">{project.summary}</p>
+    <RecordCard
+      object="Project__c"
+      layout="row"
+      fields={[
+        { label: 'Domain', value: project.domain },
+        { label: 'My role', value: project.role },
+        { label: 'Team', value: project.team },
+        { label: 'Timeline', value: project.timeline },
+        { label: 'Built with', value: project.tools.join(', ') },
+      ]}
+    />
+    <p>
+      <TextLink href="/#projects">Back to all projects</TextLink>
+    </p>
+  </article>
+</Base>
+
+<style>
+  .project {
+    display: grid;
+    gap: var(--space-7);
+    width: 100%;
+    max-width: var(--page);
+    margin: 0 auto;
+    padding: var(--space-9) var(--gutter);
+  }
+
+  h1 {
+    font-size: var(--size-heading);
+  }
+
+  .summary {
+    max-width: 40ch;
+    color: var(--text-body);
+    font-size: var(--size-lead);
+  }
+</style>

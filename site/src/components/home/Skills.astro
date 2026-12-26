@@ -1,0 +1,116 @@
+---
+import type { SiteContent } from '../../content-source';
+import SkillArt from '../illustrations/SkillArt.astro';
+import SectionHeading from '../SectionHeading.astro';
+import HomeSection from './HomeSection.astro';
+
+interface Props {
+  strengths: SiteContent['strengths'];
+}
+
+const { strengths } = Astro.props;
+---
+
+<HomeSection id="skills" space={[120, 60]}>
+  <SectionHeading>What I bring to a team</SectionHeading>
+  <ul>
+    {strengths.map(({ name, description, iconKey }) => (
+      <li class="strength" data-enter="rise">
+        <div class="name">
+          <h3>{name}</h3>
+          <div class="art">
+            <SkillArt kind={iconKey} />
+          </div>
+        </div>
+        <p>{description}</p>
+      </li>
+    ))}
+  </ul>
+</HomeSection>
+
+<style>
+  ul {
+    margin-top: var(--space-8);
+    padding: 0;
+    border-top: var(--border-line);
+    list-style: none;
+  }
+
+  .strength {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 40px;
+    padding: 26px 0;
+    border-bottom: var(--border-line);
+  }
+
+  .name {
+    display: flex;
+    flex: 1 1 420px;
+    align-items: center;
+    gap: 24px;
+  }
+
+  h3 {
+    font-family: var(--font-heading);
+    font-size: var(--size-row);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .art {
+    flex: none;
+    width: 80px;
+  }
+
+  p {
+    flex: 0 1 440px;
+    color: var(--text-body);
+  }
+
+  .name,
+  .art {
+    transition: transform 450ms var(--ease-arrive);
+  }
+
+  .strength::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -4px;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--orange);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 600ms var(--ease-travel);
+  }
+
+  /* Only on a desktop with a mouse. */
+  @media (hover: hover) and (min-width: 1181px) {
+    .strength:hover::after {
+      transform: none;
+    }
+
+    .strength:hover .name {
+      transform: translateX(24px);
+    }
+
+    .strength:hover .art {
+      transform: rotate(-8deg) scale(1.2);
+    }
+  }
+
+  @media (max-width: 700px) {
+    .name {
+      flex-basis: 100%;
+    }
+
+    p {
+      flex-basis: auto;
+    }
+  }
+</style>

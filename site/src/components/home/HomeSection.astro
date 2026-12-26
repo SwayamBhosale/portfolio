@@ -1,0 +1,41 @@
+---
+import Knot from './Knot.astro';
+
+/** The frame of every home page section: its link target, page width and vertical space. */
+interface Props {
+  id: string;
+  /** Space above and below in pixels, on screens wider than a phone. */
+  space: readonly [top: number, bottom: number];
+}
+
+const {
+  id,
+  space: [top, bottom],
+} = Astro.props;
+---
+
+<section class="section" id={id} style={`--top: ${top}px; --bottom: ${bottom}px`}>
+  <Knot />
+  <div class="inner">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .section {
+    position: relative;
+  }
+
+  .inner {
+    position: relative;
+    max-width: var(--page);
+    margin: 0 auto;
+    padding: var(--top) var(--gutter-end) var(--bottom) var(--gutter);
+  }
+
+  @media (max-width: 700px) {
+    .inner {
+      padding-block: 64px;
+    }
+  }
+</style>

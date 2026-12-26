@@ -16,6 +16,11 @@ The browser tests use two builds: the production site, and the same site with th
 
 - **Pages** are tested at 1440 px and 360 px. On every page the tests check the status code, title, main heading, WCAG 2.2 AA rules, sideways scrolling and the request not to index the site. They also check keyboard use of the 404 page and the home page without JavaScript.
 - **Components** are tested in the styleguide at 1440, 1024, 390 and 360 px, for WCAG 2.2 AA rules and sideways scrolling. The tests also check that empty fields are hidden, that badge images and fonts load, and that quick look works with a keyboard.
+- **Home page** tests cover:
+  - Content: no placeholder, no dead link, and badges that are not stretched.
+  - Layout: WCAG 2.2 AA rules and sideways scrolling on both sides of every breakpoint, from 360 to 1920 px.
+  - Behaviour: the plus buttons with a keyboard, the length of the opening, and the wire.
+  - Still states: reduced motion shows everything and moves nothing, and so does the page without JavaScript. No frames are drawn while nothing moves.
 - **Navigation** tests cover the current section in the header, and the phone menu: focus stays out of the page behind it, Escape and the button close it, focus returns, and links work. They also cover the header without JavaScript.
 
 An automatic accessibility check finds only some problems. Keyboard, zoom and screen reader checks are also done by hand on Day 7.

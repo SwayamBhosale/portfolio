@@ -1,4 +1,5 @@
 import { currentSection } from '../lib/navigation';
+import { runOnScroll } from './frame-loop';
 
 /**
  * How far down the screen, in pixels, a section counts as being read. It is just below the place
@@ -17,10 +18,7 @@ export function trackActiveSection(header: HTMLElement): void {
   );
   if (entries.length === 0) return;
 
-  let frame = 0;
-
-  const update = () => {
-    frame = 0;
+  runOnScroll(() => {
     const page = document.documentElement;
     const current = currentSection(
       entries.map(({ id, section }) => ({ id, top: section.getBoundingClientRect().top })),
@@ -31,14 +29,6 @@ export function trackActiveSection(header: HTMLElement): void {
       if (id === current) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     }
-  };
-
-  // Scroll events can arrive many times per frame. One update per frame is enough.
-  const queue = () => {
-    frame ||= requestAnimationFrame(update);
-  };
-
-  document.addEventListener('scroll', queue, { passive: true });
-  window.addEventListener('resize', queue);
-  update();
+    return false;
+  });
 }

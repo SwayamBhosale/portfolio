@@ -11,3 +11,21 @@ export function formatDate(date: string): string {
 }
 
 export const formatCount = (count: number): string => count.toLocaleString('en-US');
+
+interface Period {
+  startDate?: string | undefined;
+  endDate?: string | undefined;
+  isCurrent: boolean;
+}
+
+/** Writes "2025 to present". Shows only the dates that are known. */
+export function formatPeriod({ startDate, endDate, isCurrent }: Period): string | undefined {
+  if (!startDate) return endDate && formatDate(endDate);
+  const end = isCurrent ? 'present' : endDate && formatDate(endDate);
+  return end ? `${formatDate(startDate)} to ${end}` : formatDate(startDate);
+}
+
+const words = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];
+
+/** Writes a small number as a word, to start a sentence with. */
+export const formatWord = (count: number): string => words[count] ?? formatCount(count);

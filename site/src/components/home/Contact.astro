@@ -1,0 +1,125 @@
+---
+import type { Candidate } from '../../content-source';
+import { profileLinks } from '../../lib/profiles';
+import Button from '../Button.astro';
+import Postbox from '../illustrations/Postbox.astro';
+import NavLink from '../NavLink.astro';
+import SectionHeading from '../SectionHeading.astro';
+import Knot from './Knot.astro';
+
+interface Props {
+  candidate: Candidate;
+}
+
+const { candidate } = Astro.props;
+const profiles = profileLinks(candidate);
+---
+
+<section class="contact on-navy" id="contact">
+  <Knot />
+  <div class="inner">
+    <div class="text">
+      <SectionHeading size="contact">{candidate.contactHeading}</SectionHeading>
+      <p class="lead" data-enter="rise">
+        {candidate.contactText}
+      </p>
+      <div class="actions" data-enter="rise">
+        <Button href={`mailto:${candidate.email}`} variant="accent" size="large">
+          {candidate.email}
+        </Button>
+        {candidate.resumeUrl && (
+          <Button href={candidate.resumeUrl} variant="secondary" size="large">
+            Download résumé
+          </Button>
+        )}
+      </div>
+      {profiles.length > 0 && (
+        <ul data-enter="rise">
+          {profiles.map(({ label, href }) => (
+            <li>
+              <NavLink href={href} rel="me">
+                {label}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p class="location">{candidate.location}</p>
+    </div>
+    <div class="postbox">
+      <Postbox />
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px 24px;
+    max-width: var(--page);
+    margin: 0 auto;
+    padding: var(--space-10) var(--gutter-end) 0 var(--gutter);
+  }
+
+  .text {
+    flex: 1 1 560px;
+    min-width: 0;
+    padding-bottom: 90px;
+  }
+
+  .lead {
+    max-width: 540px;
+    margin-top: 32px;
+    color: var(--text-on-navy);
+    font-size: var(--size-lead);
+    line-height: 1.55;
+    text-wrap: balance;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: var(--space-7);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 32px;
+    margin-top: var(--space-4);
+    padding: 0;
+    list-style: none;
+  }
+
+  .location {
+    margin-top: 40px;
+    color: var(--text-on-navy-muted);
+    font-size: var(--size-small);
+  }
+
+  .postbox {
+    flex: none;
+    width: 380px;
+  }
+
+  @media (max-width: 760px) {
+    .postbox {
+      width: 304px;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .inner {
+      padding-top: 80px;
+    }
+  }
+</style>

@@ -1,0 +1,279 @@
+import { expect, test, type Page } from '@playwright/test';
+import { expectNoSidewaysScroll, expectNoViolations } from './accessibility';
+
+const wide = { width: 1440, height: 900 };
+
+/** Visits the whole page, so that everything that plays on entry has been on screen. */
+async function scrollThrough(page: Page, visit?: () => Promise<void>): Promise<void> {
+  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  for (let top = 0; top < height; top += 600) {
+    await page.evaluate((y) => {
+      window.scrollTo({ top: y, behavior: 'instant' });
+    }, top);
+    await visit?.();
+  }
+}
+
+test.describe('content', () => {
+  test('has no placeholder and no link that leads nowhere', async ({ page, request }) => {
+    await page.goto('/');
+
+    await expect(page.locator('body')).not.toContainText(/\[|SKIP|FILL|TODO|undefined/);
+    const links = await page
+      .locator('a')
+      .evaluateAll((all) => all.map((link) => link.getAttribute('href') ?? ''));
+    expect(links).not.toContain('');
+    for (const link of new Set(links)) {
+      if (link.startsWith('/#') || link.startsWith('#')) {
+        await expect(page.locator(link.slice(link.indexOf('#')))).toHaveCount(1);
+      } else if (link.startsWith('/')) {
+        expect((await request.get(link)).status(), link).toBe(200);
+      } else {
+        expect(link).toMatch(/^(https|mailto):/);
+      }
+    }
+  });
+
+  test('shows the sections in the order of the header links', async ({ page }) => {
+    await page.goto('/');
+
+    const sections = await page
+      .locator('main section[id]')
+      .evaluateAll((all) => all.map(({ id }) => id));
+    expect(sections).toEqual([
+      'projects',
+      'experience',
+      'certifications',
+      'skills',
+      'about',
+      'contact',
+    ]);
+  });
+
+  test('dates the Trailhead figures and links to the profile', async ({ page }) => {
+    await page.goto('/');
+    const trail = page.locator('#certifications');
+
+    await expect(trail).toContainText(
+      /Figures from my Trailblazer profile, \d{1,2} [A-Z][a-z]+ \d{4}\./,
+    );
+    await expect(trail.getByRole('link', { name: 'See the profile' })).toBeVisible();
+    await expect(page.getByRole('contentinfo')).toContainText('not affiliated with or endorsed');
+  });
+
+  for (const width of [1440, 390, 360]) {
+    // Salesforce allows its badges only unaltered.
+    test(`does not stretch a badge at ${width} px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto('/');
+      const badges = page.getByRole('img', { name: /badge$/ });
+
+      await expect(badges).toHaveCount(5);
+      for (const badge of await badges.all()) {
+        await badge.scrollIntoViewIfNeeded();
+        await expect(badge).toHaveJSProperty('complete', true);
+        const stretch = await badge.evaluate((image: HTMLImageElement) => {
+          const shown = image.clientWidth / image.clientHeight;
+          return Math.abs(shown / (image.naturalWidth / image.naturalHeight) - 1);
+        });
+        const fit = await badge.evaluate((image) => getComputedStyle(image).objectFit);
+        expect(stretch < 0.02 || fit === 'contain').toBe(true);
+      }
+    });
+  }
+});
+
+test.describe('layout', () => {
+  test.use({ contextOptions: { reducedMotion: 'reduce' } });
+
+  // One width on each side of every layout change, and the sizes that the design was checked at.
+  for (const width of [1920, 1440, 1300, 1241, 1181, 1180, 1024, 760, 390, 360]) {
+    test(`is accessible and fits at ${width} px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto('/');
+
+      await expectNoSidewaysScroll(page);
+      await expectNoViolations(page);
+    });
+  }
+});
+
+test.describe('project cards', () => {
+  test.use({ viewport: wide });
+
+  test('open one at a time with the keyboard, and lead to the project', async ({ page }) => {
+    await page.goto('/');
+    const first = page.getByRole('button', { name: 'Quick look: Salesforce and Zendesk' });
+    const second = page.getByRole('button', { name: 'Quick look: Automated government' });
+    const card = page.getByRole('article').filter({ has: first });
+    const closedWidth = (await card.boundingBox())?.width ?? 0;
+
+    await first.press('Enter');
+    await expect(first).toHaveAttribute('aria-expanded', 'true');
+    await expect(card.getByText('Flow, Apex, Batch Apex, Platform Events, APIs')).toBeVisible();
+    await expect
+      .poll(async () => (await card.boundingBox())?.width)
+      .toBeGreaterThan(closedWidth * 1.4);
+
+    await second.press('Space');
+    await expect(first).toHaveAttribute('aria-expanded', 'false');
+    await expect(second).toHaveAttribute('aria-expanded', 'true');
+
+    await page.getByRole('link', { name: 'Salesforce and Zendesk integration' }).press('Enter');
+    await expect(page).toHaveURL('/projects/salesforce-zendesk-integration');
+    await page.getByRole('link', { name: 'Back to all projects' }).press('Enter');
+    await expect(page.locator('#projects')).toBeInViewport();
+  });
+});
+
+test.describe('opening', () => {
+  test.use({ viewport: wide });
+
+  /** The time from the start of the page until the last step of the opening has finished. */
+  const openingTime = (page: Page) =>
+    page.evaluate(async () => {
+      const steps = document.querySelector('.hero')?.getAnimations({ subtree: true }) ?? [];
+      const isStep = (animation: Animation) =>
+        Number(animation.effect?.getComputedTiming().duration) < 5000;
+      await Promise.all(steps.filter(isStep).map(({ finished }) => finished));
+      return performance.now();
+    });
+
+  test('shows the main text from the first frame', async ({ page }) => {
+    await page.goto('/');
+
+    // Put every animation back to its first frame.
+    const hidden = await page.evaluate(() => {
+      const hero = document.querySelector('.hero');
+      for (const animation of hero?.getAnimations({ subtree: true }) ?? []) {
+        animation.pause();
+        animation.currentTime = 0;
+      }
+      return [...(hero?.querySelectorAll('.word, .intro > *') ?? [])].filter(
+        (element) => !element.checkVisibility({ opacityProperty: true }),
+      ).length;
+    });
+
+    expect(hidden).toBe(0);
+  });
+
+  test('is full on a first visit and short on the next', async ({ page }) => {
+    await page.goto('/');
+    expect(await openingTime(page)).toBeGreaterThan(3000);
+
+    await page.reload();
+    expect(await openingTime(page)).toBeLessThan(2500);
+  });
+
+  test('is skipped by scrolling', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'A phone has no mouse wheel');
+    await page.goto('/');
+
+    await page.mouse.wheel(0, 100);
+
+    expect(await openingTime(page)).toBeLessThan(2500);
+  });
+});
+
+test.describe('motion', () => {
+  test.use({ viewport: wide });
+
+  test('leaves headings and figures exactly as they were', async ({ page }) => {
+    await page.goto('/');
+    const read = () => page.locator('h2, .signpost dd').allTextContents();
+    const before = await read();
+
+    await scrollThrough(page, () => page.waitForTimeout(150));
+
+    await expect.poll(read).toEqual(before);
+    await expect(page.locator('.word-mask')).toHaveCount(0);
+  });
+
+  test('lights the wire up to the section being read', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('.knot.lit')).toHaveCount(0);
+
+    await page.locator('#skills').evaluate((section) => {
+      section.scrollIntoView({ behavior: 'instant' });
+    });
+
+    await expect(page.locator('#skills .knot')).toHaveClass(/lit/);
+    await expect(page.locator('#contact .knot')).not.toHaveClass(/lit/);
+  });
+
+  test('has no wire on a tablet', async ({ page }) => {
+    await page.setViewportSize({ width: 1180, height: 800 });
+    await page.goto('/');
+
+    await expect(page.locator('.page-wire')).toBeHidden();
+  });
+
+  test('does no work when nothing moves on screen', async ({ page }) => {
+    await page.addInitScript(() => {
+      const request = window.requestAnimationFrame.bind(window);
+      window.requestAnimationFrame = (callback) => {
+        document.documentElement.dataset['frames'] = String(
+          Number(document.documentElement.dataset['frames'] ?? 0) + 1,
+        );
+        return request(callback);
+      };
+    });
+    await page.goto('/');
+    await page.locator('#skills').evaluate((section) => {
+      section.scrollIntoView({ behavior: 'instant' });
+    });
+    const running = () =>
+      page.evaluate(
+        () => document.getAnimations().filter(({ playState }) => playState === 'running').length,
+      );
+    await expect.poll(running).toBe(0);
+
+    const frames = () => page.evaluate(() => document.documentElement.dataset['frames']);
+    const before = await frames();
+    await page.waitForTimeout(500);
+
+    expect(await frames()).toBe(before);
+  });
+});
+
+test.describe('with reduced motion', () => {
+  test.use({ contextOptions: { reducedMotion: 'reduce' } });
+
+  test('nothing moves and nothing is hidden', async ({ page }) => {
+    await page.goto('/');
+
+    await scrollThrough(page, async () => {
+      expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+    });
+
+    const hidden = await page.locator('main :is(h1, h2, h3, p, li, dt, a)').evaluateAll((all) =>
+      all
+        // The details of a closed card are opened with its plus button.
+        .filter((element) => !element.closest('[aria-hidden], .details'))
+        .filter((element) => !element.checkVisibility({ opacityProperty: true }))
+        .map(({ textContent }) => textContent),
+    );
+    expect(hidden).toEqual([]);
+  });
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  for (const width of [1440, 360]) {
+    test(`shows every section and every project detail at ${width} px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto('/');
+
+      for (const heading of await page.getByRole('heading', { level: 2 }).all()) {
+        await expect(heading).toBeVisible();
+      }
+      await expect(page.getByRole('heading', { level: 2 })).toHaveCount(6);
+      await expect(page.getByText('Built with')).toHaveCount(3);
+      for (const details of await page.getByText('Built with').all()) {
+        await expect(details).toBeVisible();
+      }
+      await expect(page.getByRole('button', { name: /Quick look/ })).toHaveCount(0);
+    });
+  }
+});

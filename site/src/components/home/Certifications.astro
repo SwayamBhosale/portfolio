@@ -1,0 +1,341 @@
+---
+import type { Candidate, Credential } from '../../content-source';
+import { formatCount, formatDate, formatWord } from '../../lib/format';
+import Badge from '../Badge.astro';
+import Drawing from '../illustrations/Drawing.astro';
+import Kingfisher from '../illustrations/Kingfisher.astro';
+import TrailHills from '../illustrations/TrailHills.astro';
+import SectionHeading from '../SectionHeading.astro';
+import Signpost from '../Signpost.astro';
+import TextLink from '../TextLink.astro';
+import Knot from './Knot.astro';
+
+/**
+ * The trail, drawn at 1440 by 900. On a wide screen each part has a fixed place on the drawing.
+ * Below 1181 px the drawing is left out and the parts become a grid.
+ */
+interface Props {
+  candidate: Candidate;
+  credentials: readonly Credential[];
+}
+
+const { candidate, credentials } = Astro.props;
+
+/** The trail has three places for superbadges, so it shows the newest three, oldest first. */
+const superbadges = credentials
+  .filter(({ type }) => type === 'Superbadge')
+  .sort((a, b) => (a.issuedDate ?? '').localeCompare(b.issuedDate ?? ''))
+  .slice(-3);
+const certification = credentials.find(({ type }) => type === 'Certification');
+const status = credentials.find(({ type }) => type === 'Status');
+
+const total = candidate.superbadges;
+const shown =
+  superbadges.length < total
+    ? `${formatWord(superbadges.length)} of my ${formatWord(total).toLowerCase()} superbadges are shown.`
+    : '';
+---
+
+<section class="trail" id="certifications">
+  <Knot />
+  <div class="stage">
+    <div class="land">
+      <Drawing width={1440} height={900}>
+        <TrailHills />
+      </Drawing>
+    </div>
+    <div class="intro">
+      <SectionHeading>The trail so far</SectionHeading>
+      <p data-enter="rise">
+        Certified, and still climbing. {shown} Figures from my Trailblazer profile,{' '}
+        {formatDate(candidate.statsDate)}.{' '}
+        {candidate.trailblazerUrl && (
+          <TextLink href={candidate.trailblazerUrl}>See the profile</TextLink>
+        )}
+      </p>
+    </div>
+    <div class="figures">
+      <Signpost
+        signs={[
+          { label: 'Badges', value: formatCount(candidate.badges) },
+          { label: 'Points', value: formatCount(candidate.points) },
+          { label: 'Superbadges', value: formatCount(candidate.superbadges) },
+          { label: 'Trails', value: formatCount(candidate.trails) },
+        ]}
+      />
+    </div>
+    {status && (
+      <div class="status" data-enter="rise">
+        <div class="board">
+          <h3>{status.name}</h3>
+          <p>Trailhead status{status.issuedDate && `, ${formatDate(status.issuedDate)}`}</p>
+        </div>
+      </div>
+    )}
+    {superbadges.map(({ name, issuedDate, imageKey, verifyUrl }, index) => (
+      <div class={`milestone place-${index + 1}`} data-enter="rise">
+        <Badge
+          name={name}
+          detail={issuedDate && formatDate(issuedDate)}
+          image={imageKey}
+          verifyUrl={verifyUrl}
+        />
+      </div>
+    ))}
+    {certification && (
+      <div class="milestone summit" data-enter="rise">
+        <Badge
+          name={certification.name}
+          detail={certification.issuedDate && `Issued ${formatDate(certification.issuedDate)}`}
+          image={certification.imageKey}
+          verifyUrl={certification.verifyUrl}
+          size="large"
+        />
+      </div>
+    )}
+    {candidate.rank && (
+      <p class="rank" data-enter="rise">
+        <strong>{candidate.rank} rank</strong>
+        <span>Trailhead</span>
+      </p>
+    )}
+    {/* After the board, so that the kingfisher walks in front of its posts. */}
+    <div class="land">
+      <Drawing width={1440} height={900}>
+        <g transform="translate(490 842)">
+          <g class="walker">
+            {/* Mirrored, so that it walks up the trail. */}
+            <g transform="scale(-.52 .52)">
+              <Kingfisher />
+            </g>
+          </g>
+        </g>
+      </Drawing>
+    </div>
+  </div>
+</section>
+
+<style>
+  .trail {
+    position: relative;
+    height: 900px;
+    overflow: hidden;
+    background: var(--pale);
+    container-type: inline-size;
+  }
+
+  .stage {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 1440px;
+    height: 900px;
+    margin-left: -720px;
+  }
+
+  .stage > * {
+    position: absolute;
+  }
+
+  .land {
+    inset: 0;
+  }
+
+  .intro {
+    top: 96px;
+    left: 64px;
+    width: 760px;
+  }
+
+  .intro p {
+    max-width: 480px;
+    margin-top: var(--space-5);
+    color: var(--text-on-sky);
+  }
+
+  .figures {
+    top: 378px;
+    left: 84px;
+  }
+
+  .figures :global(.signpost) {
+    align-content: start;
+    height: 420px;
+  }
+
+  .status {
+    top: 366px;
+    left: 384px;
+    width: 340px;
+  }
+
+  /* The two posts under the board. */
+  .status::before,
+  .status::after {
+    content: '';
+    position: absolute;
+    top: 60px;
+    left: 60px;
+    width: 13px;
+    height: 354px;
+    background: var(--navy);
+  }
+
+  .status::after {
+    left: 214px;
+    height: 344px;
+  }
+
+  .board {
+    position: relative;
+    z-index: 1;
+    padding: 18px 22px 20px;
+    border: var(--border-card);
+    border-radius: 16px;
+    background: var(--white);
+    rotate: -1deg;
+  }
+
+  h3 {
+    font-family: var(--font-heading);
+    font-size: var(--size-card);
+    font-weight: 400;
+    letter-spacing: var(--tracking-card);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  .board p {
+    margin-top: 6px;
+    color: var(--text-body);
+    font-size: var(--size-small);
+    line-height: 1.4;
+  }
+
+  .milestone {
+    top: var(--y);
+    left: var(--x);
+  }
+
+  .place-1 {
+    --x: 640px;
+    --y: 646px;
+    --label-x: -22px;
+    --label-width: 210px;
+  }
+
+  .place-2 {
+    --x: 866px;
+    --y: 556px;
+    --label-x: -34px;
+    --label-width: 170px;
+  }
+
+  .place-3 {
+    --x: 1010px;
+    --y: 452px;
+    --label-x: -24px;
+    --label-width: 160px;
+  }
+
+  .summit {
+    --x: 1172px;
+    --y: 312px;
+    --label-x: -30px;
+    --label-width: 246px;
+  }
+
+  @media (min-width: 1181px) {
+    /* The label goes above its badge, because the trail runs below it. */
+    .milestone :global(.badge p) {
+      position: absolute;
+      bottom: calc(100% + 6px);
+      left: var(--label-x);
+      width: var(--label-width);
+    }
+  }
+
+  .rank {
+    top: 124px;
+    left: 1180px;
+    display: grid;
+    padding: 14px 22px 16px;
+    border: var(--border-card);
+    border-radius: 16px;
+    background: var(--white);
+    font-size: var(--size-label);
+    line-height: 1.3;
+    white-space: nowrap;
+    rotate: 1.5deg;
+  }
+
+  .rank strong {
+    font-size: var(--size-body);
+    font-weight: 600;
+  }
+
+  /* Between the narrowest desktop and the full page width, the whole stage shrinks to fit. */
+  @media (min-width: 1181px) and (max-width: 1439px) {
+    .trail {
+      height: 62.5vw;
+    }
+
+    .stage {
+      left: 0;
+      margin-left: 0;
+      transform: scale(tan(atan2(100cqw, 1440px)));
+      transform-origin: 0 0;
+    }
+  }
+
+  @media (max-width: 1180px) {
+    .trail {
+      height: auto;
+    }
+
+    .stage {
+      position: static;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: 36px 16px;
+      align-items: start;
+      width: auto;
+      height: auto;
+      margin: 0;
+      padding: 80px 20px 60px;
+    }
+
+    .stage > * {
+      position: relative;
+      inset: auto;
+      width: auto;
+    }
+
+    .stage > .land {
+      display: none;
+    }
+
+    .intro,
+    .figures,
+    .status {
+      grid-column: 1 / -1;
+    }
+
+    .figures :global(.signpost) {
+      height: auto;
+    }
+
+    .status {
+      max-width: 436px;
+    }
+
+    .status::before,
+    .status::after {
+      display: none;
+    }
+
+    .rank {
+      justify-self: start;
+    }
+  }
+</style>
