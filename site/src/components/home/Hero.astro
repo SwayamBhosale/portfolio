@@ -67,6 +67,13 @@ const badge = certification?.imageKey && badgeImages[certification.imageKey];
   <HeroScene />
 </div>
 
+<script>
+  import { setUpOpening } from '../../scripts/opening';
+
+  const hero = document.querySelector<HTMLElement>('.hero');
+  if (hero) setUpOpening(hero);
+</script>
+
 <style>
   .hero {
     position: relative;
@@ -154,6 +161,37 @@ const badge = certification?.imageKey && badgeImages[certification.imageKey];
   strong {
     color: var(--navy);
     font-weight: 600;
+  }
+
+  /*
+   * The words settle into place one after another, but they can be read from the first frame.
+   * Nothing here starts hidden, because a recruiter should never wait for the main text.
+   */
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .word {
+      animation: settle 0.9s var(--ease-arrive) calc(var(--word) * 0.06s) backwards;
+    }
+
+    .accent::after {
+      transform-origin: 0 50%;
+      animation: underline 0.5s var(--ease-travel) 0.95s backwards;
+    }
+
+    .intro > * {
+      animation: settle 0.7s var(--ease-arrive) 0.2s backwards;
+    }
+  }
+
+  @keyframes settle {
+    from {
+      transform: translateY(18px);
+    }
+  }
+
+  @keyframes underline {
+    from {
+      transform: scaleX(0);
+    }
   }
 
   @media (min-width: 1241px) and (max-width: 1439px) {

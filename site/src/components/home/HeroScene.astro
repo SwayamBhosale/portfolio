@@ -51,8 +51,8 @@ const signs = [
     </g>
   </Drawing>
   <p class="caption wired">Platform event, coming&nbsp;through.</p>
-  {signs.map((sign) => (
-    <div class={`place ${sign.kind}`}>
+  {signs.map((sign, index) => (
+    <div class={`place ${sign.kind}`} style={`--sign: ${index + 1}`}>
       <Sign {...sign} />
     </div>
   ))}
@@ -124,6 +124,215 @@ const signs = [
     left: 1126px;
   }
 
+  .hopping :global(.kingfisher-wing) {
+    transform-origin: 10px -106px;
+  }
+
+  .hopping :global(.kingfisher-eye) {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .scene :global(.wire path) {
+    stroke-dasharray: 1 1;
+  }
+
+  .place {
+    transform-origin: 50% 130%;
+  }
+
+  /*
+   * Opening A, in the order of the motion sheet. It runs from page load, without waiting for a
+   * script. scripts/opening.ts then shortens it for a returning visitor and skips it on scroll.
+   */
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .scene :global(.hills-far) {
+      animation: come-up 1s var(--ease-arrive) 0.35s backwards;
+    }
+
+    .scene :global(.hills-near) {
+      animation: come-up 0.9s var(--ease-arrive) 0.5s backwards;
+    }
+
+    .scene :global(.pole) {
+      animation: come-up 0.7s var(--ease-arrive) 0.7s backwards;
+    }
+
+    .scene :global(.cloud-row) {
+      --from: -70px;
+
+      animation: stack 0.55s var(--ease-arrive) calc(1s + var(--row) * 0.07s) backwards;
+    }
+
+    .scene :global(.cloud-row:nth-child(even)) {
+      --from: 70px;
+    }
+
+    .scene :global(.wire-main) {
+      animation:
+        draw 1.1s cubic-bezier(0.6, 0, 0.3, 1) 1.3s backwards,
+        sag 0.9s var(--ease-spring) 2.25s backwards;
+    }
+
+    .scene :global(.wire-lead) {
+      animation: draw 0.5s ease-out 2.2s backwards;
+    }
+
+    .landing {
+      animation: land 1.05s cubic-bezier(0.3, 0.7, 0.3, 1) 1.5s backwards;
+    }
+
+    .landing :global(.kingfisher-wing) {
+      animation: flap 0.24s ease-in-out 1.5s 5 alternate backwards;
+    }
+
+    .scene :global(.sign-posts) {
+      animation: appear 0.4s ease-out 1.5s backwards;
+    }
+
+    .place {
+      animation: spring-up 0.6s var(--ease-spring) calc(1.6s + var(--sign) * 0.1s) backwards;
+    }
+
+    .caption {
+      animation: appear 0.6s ease-out 2.6s backwards;
+    }
+
+    .packet-ride :global(.packet) {
+      animation: appear 0.3s ease-out 3.1s backwards;
+    }
+
+    /* After the opening: two trips along the wire, then the packet rests at the support desk. */
+    .packet-ride {
+      animation: ride 11s linear 3.2s 2 both;
+    }
+
+    .packet-trail {
+      animation: trail 11s linear 3.2s 2 both;
+    }
+
+    .hopping {
+      animation: hop 11s linear 3.2s 2;
+    }
+
+    .hopping :global(.kingfisher-eye) {
+      animation: blink 5.5s linear 5;
+    }
+  }
+
+  @keyframes come-up {
+    from {
+      transform: translateY(700px);
+    }
+  }
+
+  @keyframes stack {
+    from {
+      opacity: 0;
+      transform: translateX(var(--from));
+    }
+  }
+
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+
+  /* The wire is straight until the bird's weight pulls it down. Safari cannot animate the shape
+     of a path, so there the wire is drawn in its final shape. */
+  @keyframes sag {
+    from {
+      d: path(
+        'M262 229H1020C1110 229 1150 238 1244 238C1310 238 1345 246 1383 244C1378 420 1350 610 1296 716'
+      );
+    }
+  }
+
+  @keyframes land {
+    0% {
+      transform: translate(330px, -380px) rotate(18deg);
+    }
+
+    72% {
+      transform: translate(-4px, -92px) rotate(-6deg);
+    }
+
+    86% {
+      transform: translate(0, 10px);
+    }
+  }
+
+  @keyframes flap {
+    from {
+      transform: rotate(-96deg);
+    }
+
+    to {
+      transform: rotate(-20deg);
+    }
+  }
+
+  @keyframes spring-up {
+    from {
+      opacity: 0;
+      scale: 0.2;
+      rotate: -14deg;
+    }
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes ride {
+    from {
+      offset-distance: 0%;
+    }
+
+    to {
+      offset-distance: 100%;
+    }
+  }
+
+  @keyframes trail {
+    from {
+      stroke-dashoffset: 5;
+    }
+
+    to {
+      stroke-dashoffset: -95;
+    }
+  }
+
+  /* The bird jumps as the packet passes under its feet. */
+  @keyframes hop {
+    0%,
+    40.5%,
+    45.7%,
+    100% {
+      transform: none;
+    }
+
+    43.1% {
+      transform: translateY(-22px) rotate(-3deg);
+    }
+  }
+
+  @keyframes blink {
+    0%,
+    94%,
+    100% {
+      transform: none;
+    }
+
+    97% {
+      transform: scaleY(0.1);
+    }
+  }
+
   /* Between the narrowest desktop and the full page width, the whole scene shrinks to fit. */
   @media (min-width: 1241px) and (max-width: 1439px) {
     .scene {
@@ -143,6 +352,13 @@ const signs = [
 
     .perch {
       transform: translate(868px, 552px) scale(0.62);
+    }
+
+    /* There is no wire here, so the bird is already waiting and has nothing to jump over. */
+    .hopping,
+    .landing,
+    .landing :global(.kingfisher-wing) {
+      animation: none;
     }
   }
 
