@@ -1,14 +1,21 @@
 ---
+import Experience from '../components/home/Experience.astro';
 import Hero from '../components/home/Hero.astro';
 import Projects from '../components/home/Projects.astro';
 import { getContent } from '../content-source';
 import Base from '../layouts/Base.astro';
 import { badgeNotice } from '../lib/badges';
 
-const { candidate, credentials, projects } = await getContent();
+const { candidate, credentials, experience, projects, tools } = await getContent();
 ---
 
 <Base notice={badgeNotice}>
   <Hero candidate={candidate} credentials={credentials} />
   <Projects projects={projects} />
+  <Experience
+    candidate={candidate}
+    experience={experience}
+    credentials={credentials}
+    tools={tools}
+  />
 </Base>
