@@ -129,14 +129,26 @@ test.describe('project cards', () => {
 test.describe('opening', () => {
   test.use({ viewport: wide });
 
-  /** The time from the start of the page until the last step of the opening has finished. */
+  /** Holds the opening on its first frame, so the time the page needs to load does not count. */
+  const holdOpening = (page: Page) =>
+    page.addInitScript(() => {
+      const held = new CSSStyleSheet();
+      held.replaceSync(
+        '.hero, .hero *, .hero *::before, .hero *::after { animation-play-state: paused !important }',
+      );
+      document.adoptedStyleSheets = [held];
+    });
+
+  /** Lets the opening go and returns how long it takes at its present speed. */
   const openingTime = (page: Page) =>
     page.evaluate(async () => {
-      const steps = document.querySelector('.hero')?.getAnimations({ subtree: true }) ?? [];
-      const isStep = (animation: Animation) =>
-        Number(animation.effect?.getComputedTiming().duration) < 5000;
-      await Promise.all(steps.filter(isStep).map(({ finished }) => finished));
-      return performance.now();
+      const start = performance.now();
+      document.adoptedStyleSheets = [];
+      const steps = (
+        document.querySelector('.hero')?.getAnimations({ subtree: true }) ?? []
+      ).filter(({ effect }) => Number(effect?.getComputedTiming().duration) < 5000);
+      await Promise.all(steps.map(({ finished }) => finished));
+      return performance.now() - start;
     });
 
   test('shows the main text from the first frame', async ({ page }) => {
@@ -158,20 +170,22 @@ test.describe('opening', () => {
   });
 
   test('is full on a first visit and short on the next', async ({ page }) => {
+    await holdOpening(page);
     await page.goto('/');
     expect(await openingTime(page)).toBeGreaterThan(3000);
 
     await page.reload();
-    expect(await openingTime(page)).toBeLessThan(2500);
+    expect(await openingTime(page)).toBeLessThan(2000);
   });
 
   test('is skipped by scrolling', async ({ page, isMobile }) => {
     test.skip(isMobile, 'A phone has no mouse wheel');
+    await holdOpening(page);
     await page.goto('/');
 
     await page.mouse.wheel(0, 100);
 
-    expect(await openingTime(page)).toBeLessThan(2500);
+    expect(await openingTime(page)).toBeLessThan(2000);
   });
 });
 

@@ -24,7 +24,10 @@ const contentTypes: Record<string, string> = {
   '.woff2': 'font/woff2',
   '.xml': 'application/xml',
 };
-const compressed = /text|javascript|svg|xml/;
+const compressible = /text|javascript|svg|xml/;
+
+/** Each file is compressed once. Doing it for every request would slow the tests down. */
+const compressed = new Map<string, Buffer>();
 
 async function findFile(path: string) {
   // A path that climbs out of the folder is normalised to one inside it.
@@ -63,9 +66,11 @@ createServer((request, response) => {
       for (const { key, value } of headers) response.setHeader(key, value);
     }
 
-    if (compressed.test(type) && request.headers['accept-encoding']?.includes('br')) {
+    if (compressible.test(type) && request.headers['accept-encoding']?.includes('br')) {
       response.setHeader('Content-Encoding', 'br');
-      response.end(brotliCompressSync(body));
+      const smaller = compressed.get(file) ?? brotliCompressSync(body);
+      compressed.set(file, smaller);
+      response.end(smaller);
     } else {
       response.end(body);
     }
