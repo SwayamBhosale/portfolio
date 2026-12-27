@@ -4,13 +4,19 @@ import bodyFont from '../assets/fonts/libre-franklin-latin.woff2?url';
 import headingFont from '../assets/fonts/source-serif-4-latin.woff2?url';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import SearchTags from '../components/SearchTags.astro';
 import { getContent, type Candidate } from '../content-source';
 import type { Section } from '../lib/navigation';
 import { pageTitle } from '../lib/page-title';
+import { toScriptJson } from '../lib/structured-data';
 
 interface Props {
   /** Leave out on the home page. */
   page?: string;
+  /** For search results and sharing previews. Without it the page asks not to be indexed. */
+  description?: string | undefined;
+  /** Facts for search engines, in the schema.org format. */
+  structuredData?: Record<string, unknown>;
   /** Links in the header. Leave out while the sections they point to do not exist. */
   sections?: readonly Section[];
   homePath?: string;
@@ -24,6 +30,8 @@ interface Props {
 
 const {
   page,
+  description,
+  structuredData,
   sections = [],
   homePath = '/',
   parent,
@@ -31,6 +39,7 @@ const {
   footerLinks = true,
   candidate = (await getContent()).candidate,
 } = Astro.props;
+const title = pageTitle(candidate, page);
 ---
 
 <!doctype html>
@@ -39,12 +48,21 @@ const {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#FBFDFF" />
-    {/* Removed at launch, together with the X-Robots-Tag header in vercel.json. */}
-    <meta name="robots" content="noindex" />
     {[headingFont, bodyFont].map((href) => (
       <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
     ))}
-    <title>{pageTitle(candidate, page)}</title>
+    <title>{title}</title>
+    {description ? (
+      <SearchTags title={title} description={description} siteName={candidate.name} />
+    ) : (
+      <meta name="robots" content="noindex" />
+    )}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {structuredData && (
+      <script is:inline type="application/ld+json" set:html={toScriptJson(structuredData)} />
+    )}
   </head>
   <body>
     <a class="skip" href="#content">

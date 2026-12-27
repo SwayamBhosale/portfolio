@@ -106,6 +106,24 @@ The browser never receives the Salesforce token or the real session ID.
 | Visitor text to the agent | Text that may try to change its instructions | One read-only action, so there is nothing harmful to trigger |
 | Contributor to `main` | Code | Pull request, automatic checks, no force-push |
 
+### Headers
+
+`site/vercel.json` sets these on every response, and the browser tests load the pages through a server that reads the same file.
+
+| Header | Reason |
+| --- | --- |
+| `Content-Security-Policy` | Only files from this site may run or load. Text from Salesforce that somehow contained a script could not run it |
+| `X-Content-Type-Options` | A browser never guesses that a file is a script |
+| `X-Frame-Options` and `frame-ancestors` | Other sites cannot show this one in a frame and trick a visitor into clicking |
+| `Referrer-Policy` | Other sites see where a visitor came from, but not the exact page |
+| `Permissions-Policy` | No page can ask for the camera, microphone or location |
+| `Cross-Origin-Opener-Policy` | A page opened from another site has no link back to that window |
+
+- Scripts and styles are never put inside the HTML, so the policy needs no exception for them. The one exception is `style-src-attr`, for small values such as the place of a word in a headline. An attribute like that cannot run code.
+- The résumé has no content policy, because browsers show a PDF inside a page of their own that the policy could block.
+- Vercel adds `Strict-Transport-Security` itself.
+- The toolbar that Vercel puts on preview deployments is blocked by the policy. This is expected.
+
 Secrets are kept in Vercel environment variables, Salesforce Setup and a local `.env` file that git ignores.
 
 ## When a part fails

@@ -3,6 +3,8 @@ import { defineConfig, devices } from '@playwright/test';
 const port = 4329;
 const styleguidePort = 4330;
 export const styleguideUrl = `http://localhost:${styleguidePort}/styleguide`;
+/** A sample project with every section, which real projects do not have yet. */
+export const sampleProjectUrl = `${styleguideUrl}/project`;
 
 export default defineConfig({
   testDir: 'e2e',
@@ -21,17 +23,16 @@ export default defineConfig({
     // 360 px is the narrowest width the site supports.
     { name: 'phone', use: { ...devices['Pixel 7'], viewport: { width: 360, height: 740 } } },
   ],
-  // Both build first, so the tests never run against an old build. --ignore-lock keeps each
-  // server in the foreground and separate from any preview that is already running.
+  // Both build first, so the tests never run against an old build.
   webServer: [
     {
-      command: `npm run build && npm run preview -- --port ${port} --ignore-lock`,
+      command: `npm run build && node e2e/server.ts dist ${port}`,
       port,
       reuseExistingServer: false,
     },
     {
       // The same site with the internal styleguide, which a production build leaves out.
-      command: `npm run build -- --outDir dist-styleguide && npm run preview -- --outDir dist-styleguide --port ${styleguidePort} --ignore-lock`,
+      command: `npm run build -- --outDir dist-styleguide && node e2e/server.ts dist-styleguide ${styleguidePort}`,
       env: { STYLEGUIDE: 'true' },
       port: styleguidePort,
       reuseExistingServer: false,

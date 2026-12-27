@@ -116,6 +116,22 @@ describe('validation', () => {
       parse({ projectItems: [{ project: 'first', type: 'Screen', text: 'The form' }] }),
     ).toThrow('is needed for a screen');
   });
+
+  it('rejects half of a before and after comparison', () => {
+    const before = { project: 'first', type: 'Before screen', text: 'Old', imageKey: 'old' };
+    const after = { ...before, type: 'After screen' };
+    expect(() => parse({ projectItems: [before] })).toThrow('or neither');
+    expect(() => parse({ projectItems: [before, { ...after, showOnSite: false }] })).toThrow(
+      'or neither',
+    );
+    expect(() => parse({ projectItems: [before, after] })).not.toThrow();
+  });
+
+  it('rejects a drawing that does not exist for a step', () => {
+    const step = { project: 'first', type: 'Step', text: 'Start' };
+    expect(() => parse({ projectItems: [{ ...step, imageKey: 'rocket' }] })).toThrow('website');
+    expect(() => parse({ projectItems: [step] })).not.toThrow();
+  });
 });
 
 describe('preparing content for pages', () => {

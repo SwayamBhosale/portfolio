@@ -1,0 +1,69 @@
+---
+import type { StepKey } from '../../lib/steps';
+import Cloud from './Cloud.astro';
+import Drawing from './Drawing.astro';
+
+interface Props {
+  kind: StepKey;
+}
+
+const { kind } = Astro.props;
+---
+
+<Drawing width={190} height={140}>
+  {kind === 'website' && (
+    <g transform="translate(4 6)" stroke-linecap="round" stroke-linejoin="round">
+      <path
+        d="M0 12Q0 0 12 0L168 -4Q180 -4 180 8L182 118Q182 130 170 130L14 134Q2 134 2 122Z"
+        fill="var(--paper)"
+        stroke="var(--navy)"
+        stroke-width="5"
+      />
+      <path
+        d="M1 30L0 12Q0 0 12 0L168 -4Q180 -4 180 8L181 26Z"
+        fill="var(--blue)"
+        stroke="var(--navy)"
+        stroke-width="5"
+      />
+      <path d="M18 15h.1M32 14.5h.1M46 14h.1" stroke="var(--navy)" stroke-width="8" />
+      <path d="M22 56L120 53" stroke="var(--navy)" stroke-width="9" />
+      <path d="M22 84L150 80" stroke="var(--sky)" stroke-width="9" />
+    </g>
+  )}
+  {kind === 'check' && (
+    <>
+      <path
+        d="M70 2L140 70L70 138L2 72Z"
+        fill="var(--paper)"
+        stroke="var(--navy)"
+        stroke-width="6"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M44 72L64 92L100 48"
+        stroke="var(--orange)"
+        stroke-width="11"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </>
+  )}
+  {kind === 'salesforce' && (
+    <g transform="translate(-4 -4) scale(0.62) translate(-720 -553)">
+      <Cloud />
+    </g>
+  )}
+  {kind === 'document' && (
+    <g transform="translate(2 2) scale(0.84)" stroke-linecap="round" stroke-linejoin="round">
+      <path
+        d="M0 4L96 0L122 24L126 158L4 162Z"
+        fill="var(--paper)"
+        stroke="var(--navy)"
+        stroke-width="5"
+      />
+      <path d="M96 0L98 26L122 24Z" fill="var(--sky)" stroke="var(--navy)" stroke-width="5" />
+      <path d="M22 46L76 44" stroke="var(--navy)" stroke-width="8" />
+      <path d="M46 112L62 128L98 90" stroke="var(--orange)" stroke-width="11" />
+    </g>
+  )}
+</Drawing>

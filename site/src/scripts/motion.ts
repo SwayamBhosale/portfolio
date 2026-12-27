@@ -1,4 +1,5 @@
 import { runTask } from './frame-loop';
+import { onFirstEntry } from './on-screen';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -96,7 +97,7 @@ function order(element: HTMLElement): number {
 }
 
 /** Plays the entrance named in data-enter. The element is already visible without it. */
-export function enter(element: HTMLElement): void {
+function enter(element: HTMLElement): void {
   if (!canMove()) return;
   const name = element.dataset['enter'] as Entrance;
   if (name === 'words') raiseWords(element);
@@ -108,6 +109,15 @@ export function enter(element: HTMLElement): void {
       easing,
       delay: 80 + order(element) * 90,
       fill: 'backwards',
+    });
+  }
+}
+
+/** Everything with data-enter plays its entrance once, when it first comes on screen. */
+export function setUpEntrances(root: ParentNode): void {
+  for (const element of root.querySelectorAll<HTMLElement>('[data-enter]')) {
+    onFirstEntry(element, () => {
+      enter(element);
     });
   }
 }

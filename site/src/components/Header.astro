@@ -63,6 +63,8 @@ const { candidate, sections, homePath, parent } = Astro.props;
     z-index: var(--layer-header);
     padding: 0 var(--gutter);
     background: var(--paper);
+    /* Keeps the header still, and above a project card that grows into its page. */
+    view-transition-name: header;
   }
 
   .bar {

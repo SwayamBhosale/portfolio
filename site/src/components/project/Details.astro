@@ -1,0 +1,78 @@
+---
+import Icon from '../Icon.astro';
+
+/** Questions that open to show the answer. One without an answer is left out. */
+interface Props {
+  entries: readonly { question: string; answer?: string | undefined }[];
+}
+
+const entries = Astro.props.entries.filter(({ answer }) => answer);
+---
+
+{entries.length > 0 && (
+  <div class="list" data-enter="rise">
+    {entries.map(({ question, answer }, index) => (
+      <details open={index === 0}>
+        <summary>
+          <h3>{question}</h3>
+          <Icon name="plus" />
+        </summary>
+        <p>{answer}</p>
+      </details>
+    ))}
+  </div>
+)}
+
+<style>
+  .list {
+    border-top: var(--border-line);
+  }
+
+  details {
+    border-bottom: var(--border-line);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+    min-height: 64px;
+    padding: 12px 0;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  h3 {
+    font-family: var(--font-heading);
+    font-size: 1.5625rem;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  summary :global(.icon) {
+    transition: rotate var(--duration-spring) var(--ease-spring);
+  }
+
+  details[open] :global(.icon) {
+    rotate: 135deg;
+  }
+
+  p {
+    max-width: 62ch;
+    padding-bottom: 26px;
+    color: var(--text-body);
+    font-size: var(--size-text);
+  }
+
+  @media (hover: hover) {
+    summary:hover {
+      color: var(--deep-blue);
+    }
+  }
+</style>

@@ -1,0 +1,25 @@
+---
+import type { ImageMetadata } from 'astro';
+import ProjectPage from '../components/project/ProjectPage.astro';
+import { getContent } from '../content-source';
+import Base from '../layouts/Base.astro';
+import { homeSections } from '../lib/navigation';
+import { picturesByKey } from '../lib/screens';
+import { fullProject } from './sample-content';
+
+const { candidate, projects } = await getContent();
+const pictures = picturesByKey(
+  import.meta.glob<ImageMetadata>('./assets/*.png', { eager: true, import: 'default' }),
+);
+---
+
+<Base page={fullProject.title} sections={homeSections} parent="projects">
+  <ProjectPage
+    candidate={candidate}
+    project={fullProject}
+    tone="navy"
+    pictures={pictures}
+    next={projects[0]}
+    previous={projects[1]}
+  />
+</Base>

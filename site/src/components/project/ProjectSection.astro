@@ -1,0 +1,26 @@
+---
+import SectionHeading from '../SectionHeading.astro';
+
+/** One section of a project page. The id is where the section navigation finds it. */
+interface Props {
+  id: string;
+  heading: string;
+}
+
+const { id, heading } = Astro.props;
+---
+
+<section class="section" id={id}>
+  <SectionHeading size="project">{heading}</SectionHeading>
+  <slot />
+</section>
+
+<style>
+  .section {
+    display: grid;
+    /* Without this, a wide picture could make the column wider than the page. */
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+    scroll-margin-top: 31px;
+  }
+</style>

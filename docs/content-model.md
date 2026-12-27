@@ -31,13 +31,39 @@ Each list matches one planned Salesforce object, and field names match in a diff
 | `skills` | `Skill__c` | type and name, then description and iconKey for a Strength, or tools for a Tools row | |
 | `projects` | `Project__c` | slug, title, summary, imageKey | Everything else on a project page |
 | `decisions` | `Decision__c` | project, question, choice, reason | options, cost, effect |
-| `projectItems` | `Project_Item__c` | project, type, text, and imageKey for a Screen | caption |
+| `projectItems` | `Project_Item__c` | project, type, text, then imageKey for a picture or caption for a Detail | caption, and imageKey for a Step |
 
 - **Children:** a decision or item names its project by `slug`. In Salesforce this is a master-detail or lookup field, with the slug as the external ID.
 - **Order:** the order in the document is the order on the page. In Salesforce this is `Sort_Order__c`.
 - **Dates:** `2025`, `2025-12` and `2025-11-24` are all valid, and the page shows only what is known. A Salesforce date field always needs a day, so these are text fields with a validation rule.
 - **Lists of text:** in Salesforce these are long text fields with one entry on each line.
 - **Image keys:** each key names a file in this repository, so a new image needs a commit.
+
+## Project pages
+
+One template builds every project page. A section with nothing real in it is left out, and so is its link in the section navigation.
+
+| Section | Shown when there is |
+| --- | --- |
+| In short | `problemSummary` or `result` |
+| The problem | `situation`, `audience`, `impact`, `challenge` or a Goal |
+| My part | an item of the type My work or Others' work |
+| Decisions | a decision |
+| How it works | a Step, a Detail, `failureHandling` or `testing` |
+| Screens | a Screen, or a Before screen with its After screen |
+| Results | both `resultBefore` and `resultAfter`, a Delivered item, or `limitation` |
+| What I learned | one of the three `lesson` fields |
+
+What the text of an item means depends on its type:
+
+| Type | `text` | `caption` | `imageKey` |
+| --- | --- | --- | --- |
+| Step | Name of the step | What happens there | A drawing: `website`, `check`, `salesforce` or `document` |
+| Detail | Heading | The text that opens below it, required | Not used |
+| Screen, Before screen, After screen | Description for people who cannot see the picture | Line below the picture | Required |
+| All others | The text | Not used | Not used |
+
+To add a screenshot, save it as `site/src/assets/projects/<image key>.png` and add an item with that key. A key without a file stops the build. A project has one Before screen and one After screen, or neither, and both should have the same size.
 
 ## Limits on the home page
 

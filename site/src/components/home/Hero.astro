@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import type { Candidate, Credential } from '../../content-source';
 import { badgeImages } from '../../lib/badges';
 import Button from '../Button.astro';
@@ -49,11 +50,14 @@ const badge = certification?.imageKey && badgeImages[certification.imageKey];
       {certification && (
         <div class="credential">
           {badge && (
-            <img
-              src={badge.src}
-              width={badge.width}
-              height={badge.height}
+            // Smaller copies of the same artwork. PNG has no loss, so nothing else changes.
+            <Image
+              src={badge}
               alt={`${certification.name} badge`}
+              format="png"
+              widths={[72, 144, 216]}
+              sizes="72px"
+              loading="eager"
             />
           )}
           <p>

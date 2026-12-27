@@ -1,0 +1,123 @@
+---
+import type { ProjectItem } from '../../content-source';
+import { isStepKey } from '../../lib/steps';
+import Packet from '../illustrations/Packet.astro';
+import StepArt from '../illustrations/StepArt.astro';
+
+/** The path of one record, as steps joined by a wire. */
+interface Props {
+  steps: readonly ProjectItem[];
+}
+
+const { steps } = Astro.props;
+/** More steps than this are too narrow side by side, so they go below each other. */
+const mostInRow = 4;
+---
+
+<div class="panel" data-enter="rise">
+  <ol class:list={{ row: steps.length <= mostInRow }}>
+    {steps.map(({ text, caption, imageKey }, index) => (
+      <li>
+        {index > 0 && (
+          <svg
+            class="wire"
+            aria-hidden="true"
+            width="40"
+            height="28"
+            viewBox="0 0 40 28"
+            fill="none"
+          >
+            <path d="M0 14H40" stroke="var(--navy)" stroke-width="4" />
+            {index === 1 && (
+              <g transform="translate(20 14) scale(.8)">
+                <Packet />
+              </g>
+            )}
+          </svg>
+        )}
+        {isStepKey(imageKey) && (
+          <div class="art">
+            <StepArt kind={imageKey} />
+          </div>
+        )}
+        <div>
+          <h3>{text}</h3>
+          {caption && <p>{caption}</p>}
+        </div>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .panel {
+    padding: clamp(20px, 3.4vw, 40px) clamp(18px, 2.6vw, 32px);
+    border-radius: var(--radius-panel);
+    background: var(--pale);
+  }
+
+  ol {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+    display: flex;
+    gap: 18px;
+    min-width: 0;
+    padding: 20px 18px 22px;
+    border: var(--border-card);
+    border-radius: var(--radius-step);
+    background: var(--white);
+  }
+
+  .art {
+    flex: none;
+    width: 84px;
+  }
+
+  /* In the gap before its step. The border of the step is part of the distance. */
+  .wire {
+    position: absolute;
+    top: -38px;
+    left: 38px;
+    overflow: visible;
+    rotate: 90deg;
+  }
+
+  h3 {
+    font-size: var(--size-body);
+    font-weight: 600;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  p {
+    margin-top: 6px;
+    color: var(--text-body);
+    font-size: var(--size-small);
+    line-height: 1.45;
+  }
+
+  @media (min-width: 761px) {
+    .row {
+      flex-direction: row;
+    }
+
+    .row li {
+      flex: 1 1 0;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .row .wire {
+      top: calc(50% - 14px);
+      left: -44px;
+      rotate: none;
+    }
+  }
+</style>

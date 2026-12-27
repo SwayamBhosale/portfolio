@@ -1,0 +1,191 @@
+---
+import type { ProjectWithDetails } from '../../content-source';
+import type { ProjectTone } from '../../lib/projects';
+import Button from '../Button.astro';
+import Icon from '../Icon.astro';
+import ProjectArt from '../illustrations/ProjectArt.astro';
+import RecordCard from '../RecordCard.astro';
+
+interface Props {
+  project: ProjectWithDetails;
+  tone: ProjectTone;
+}
+
+const { project, tone } = Astro.props;
+---
+
+<div class:list={['hero', tone, { 'on-navy': tone === 'navy' }]}>
+  <div class="colour"></div>
+  <div class="inner">
+    <p>
+      <a class="back" href="/#projects">
+        <Icon name="arrow-back" />
+        Back to all projects
+      </a>
+    </p>
+    <div class="columns">
+      <div class="text">
+        <h1>{project.title}</h1>
+        <p class="summary">{project.summary}</p>
+        {(project.demoUrl || project.repositoryUrl) && (
+          <p class="links">
+            {project.demoUrl && (
+              <Button href={project.demoUrl} variant="secondary">
+                Live demo
+              </Button>
+            )}
+            {project.repositoryUrl && (
+              <Button href={project.repositoryUrl} variant="secondary">
+                Code on GitHub
+              </Button>
+            )}
+          </p>
+        )}
+      </div>
+      <div class="art">
+        <ProjectArt kind={project.imageKey} />
+      </div>
+    </div>
+  </div>
+</div>
+<div class="record">
+  <RecordCard
+    object="Project__c"
+    layout="row"
+    fields={[
+      { label: 'Domain', value: project.domain },
+      { label: 'My role', value: project.role },
+      { label: 'Team', value: project.team },
+      { label: 'Timeline', value: project.timeline },
+      { label: 'Built with', value: project.tools.join(', ') },
+    ]}
+  />
+</div>
+
+<style>
+  .hero {
+    --hero-colour: var(--pale);
+    --hero-text: var(--text-body);
+
+    position: relative;
+  }
+
+  .navy {
+    --hero-colour: var(--navy);
+    --hero-text: var(--text-on-navy);
+
+    background: none;
+  }
+
+  .sky {
+    --hero-colour: var(--sky);
+    --hero-text: var(--text-on-sky);
+  }
+
+  /* On its own, so that the colour can grow without the text. See styles/global.css. */
+  .colour {
+    position: absolute;
+    inset: 0;
+    background: var(--hero-colour);
+    view-transition-name: project-colour;
+  }
+
+  .inner,
+  .record {
+    max-width: var(--page);
+    margin: 0 auto;
+    padding: 0 var(--gutter-end) 0 var(--gutter);
+  }
+
+  /* The record card covers the lower part of the colour. */
+  .inner {
+    position: relative;
+    padding-top: 40px;
+    padding-bottom: 150px;
+    view-transition-name: project-content;
+  }
+
+  .record {
+    position: relative;
+    margin-top: -92px;
+    view-transition-name: project-record;
+  }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 48px;
+    color: inherit;
+    font-size: var(--size-text);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .back :global(.icon) {
+    transition: transform var(--duration-underline) var(--ease-arrive);
+  }
+
+  .columns {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px 64px;
+    margin-top: var(--space-5);
+  }
+
+  .text {
+    flex: 1 1 520px;
+    min-width: 0;
+  }
+
+  h1 {
+    font-size: var(--size-heading);
+  }
+
+  .summary {
+    max-width: 580px;
+    margin-top: var(--space-6);
+    color: var(--hero-text);
+    font-size: 1.3125rem;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+
+  .art {
+    flex: none;
+    width: 380px;
+    max-width: 100%;
+  }
+
+  @media (hover: hover) {
+    .back:hover :global(.icon) {
+      transform: translateX(-6px);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .inner {
+      padding-top: var(--space-6);
+    }
+
+    /* A flex basis is a width here, so the text would not shrink to the screen. */
+    .text {
+      flex-basis: 100%;
+    }
+
+    .summary {
+      font-size: var(--size-lead);
+    }
+
+    .art {
+      width: 260px;
+    }
+  }
+</style>

@@ -1,0 +1,74 @@
+---
+import '../styles/global.css';
+import Cloud from '../components/illustrations/Cloud.astro';
+import Drawing from '../components/illustrations/Drawing.astro';
+import Hills from '../components/illustrations/Hills.astro';
+import Kingfisher from '../components/illustrations/Kingfisher.astro';
+import Packet from '../components/illustrations/Packet.astro';
+import Pole from '../components/illustrations/Pole.astro';
+import Wire from '../components/illustrations/Wire.astro';
+import { getContent } from '../content-source';
+
+/** The sharing image and the icon. scripts/share-images.ts takes pictures of them. */
+const { candidate } = await getContent();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Sharing image and icon</title>
+  </head>
+  <body>
+    <main>
+      <div id="share">
+        <Drawing width={1200} height={630} viewBox="0 112 1440 756">
+          <Hills />
+          <Pole />
+          <Wire />
+          <Cloud />
+          <g transform="translate(620 229)">
+            <Packet glow />
+          </g>
+          <g transform="translate(1244 326) scale(.96)">
+            <Kingfisher />
+          </g>
+        </Drawing>
+        <h1>{candidate.name}</h1>
+        <p>{candidate.tagline}</p>
+      </div>
+      <svg id="icon" aria-hidden="true" width="180" height="180" viewBox="-184 -238 260 260">
+        <rect x="-184" y="-238" width="260" height="260" fill="var(--pale)"></rect>
+        <Kingfisher />
+      </svg>
+    </main>
+  </body>
+</html>
+
+<style>
+  #share {
+    position: relative;
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    background: var(--paper);
+  }
+
+  h1,
+  p {
+    position: absolute;
+    left: 56px;
+  }
+
+  h1 {
+    top: 122px;
+    font-size: 104px;
+  }
+
+  p {
+    top: 246px;
+    font-size: 34px;
+    font-weight: 500;
+  }
+</style>

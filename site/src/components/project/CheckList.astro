@@ -1,0 +1,38 @@
+---
+import type { ProjectItem } from '../../content-source';
+import Icon from '../Icon.astro';
+
+interface Props {
+  items: readonly ProjectItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul>
+  {items.map(({ text }) => (
+    <li>
+      <Icon name="check" />
+      <span>{text}</span>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    display: grid;
+    gap: 14px;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    gap: var(--space-3);
+    max-width: 62ch;
+  }
+
+  li :global(.icon) {
+    margin-top: 2px;
+  }
+</style>

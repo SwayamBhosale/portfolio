@@ -1,5 +1,6 @@
 import { z } from 'astro/zod';
 import { badgeKeys } from '../lib/badges';
+import { stepKeys } from '../lib/steps';
 
 /**
  * The shape of the content document. Each object matches one Salesforce object, and
@@ -133,6 +134,7 @@ const project = z.strictObject({
   tools: textList,
   demoUrl: optional(link),
   repositoryUrl: optional(link),
+  problemSummary: optional(text),
   result: optional(text),
   situation: optional(text),
   audience: optional(text),
@@ -161,19 +163,41 @@ const decision = z.strictObject({
   showOnSite,
 });
 
+/** Items that show a picture. The two halves of a comparison are separate items. */
+const pictureTypes: readonly string[] = ['Screen', 'Before screen', 'After screen'];
+
 const projectItem = z
   .strictObject({
     project: slug,
-    type: z.enum(['Goal', 'My work', "Others' work", 'Step', 'Delivered', 'Screen']),
+    type: z.enum([
+      'Goal',
+      'My work',
+      "Others' work",
+      'Step',
+      'Detail',
+      'Before screen',
+      'After screen',
+      'Screen',
+      'Delivered',
+    ]),
     text,
     imageKey: optional(slug),
     caption: optional(text),
     showOnSite,
   })
-  .refine((item) => item.type !== 'Screen' || item.imageKey, {
+  .refine((item) => !pictureTypes.includes(item.type) || item.imageKey, {
     path: ['imageKey'],
     message: 'is needed for a screen',
-  });
+  })
+  .refine((item) => item.type !== 'Detail' || item.caption, {
+    path: ['caption'],
+    message: 'is needed for a detail, because the text is only its heading',
+  })
+  .refine(
+    ({ type, imageKey }) =>
+      type !== 'Step' || !imageKey || (stepKeys as readonly string[]).includes(imageKey),
+    { path: ['imageKey'], message: `must be one of these for a step: ${stepKeys.join(', ')}` },
+  );
 
 export const contentSchema = z
   .strictObject({
@@ -205,6 +229,19 @@ export const contentSchema = z
           path: [list, index, 'project'],
           message: `"${entry.project}" is not the slug of a project`,
         });
+      });
+    }
+    for (const project of slugs) {
+      const count = (type: ProjectItem['type']) =>
+        content.projectItems.filter(
+          (item) => item.showOnSite && item.project === project && item.type === type,
+        ).length;
+      const before = count('Before screen');
+      if (before <= 1 && before === count('After screen')) continue;
+      context.addIssue({
+        code: 'custom',
+        path: ['projectItems'],
+        message: `"${project}" needs exactly one "Before screen" and one "After screen", or neither`,
       });
     }
   });

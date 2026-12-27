@@ -1,0 +1,63 @@
+---
+import type { Decision } from '../../content-source';
+import RecordCard from '../RecordCard.astro';
+
+interface Props {
+  decision: Decision;
+}
+
+const { question, options, choice, reason, cost, effect } = Astro.props.decision;
+---
+
+<div data-enter="rise">
+  <RecordCard
+    object="Decision__c"
+    title={question}
+    tone="sky"
+    fields={[
+      { label: 'What I chose', value: choice },
+      { label: 'Why', value: reason },
+      { label: 'What it cost', value: cost },
+      { label: 'What it changed', value: effect },
+    ]}
+  >
+    {options.length > 0 && (
+      <ul class="options">
+        {options.map(({ name, forAndAgainst }) => (
+          <li>
+            <h4>{name}</h4>
+            {forAndAgainst && <p>{forAndAgainst}</p>}
+          </li>
+        ))}
+      </ul>
+    )}
+  </RecordCard>
+</div>
+
+<style>
+  .options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: 18px;
+    margin-bottom: 10px;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    padding: 16px 18px;
+    border-radius: var(--radius-option);
+    background: var(--wash);
+    font-size: var(--size-small);
+  }
+
+  h4 {
+    font-size: var(--size-text);
+    font-weight: 600;
+  }
+
+  p {
+    margin-top: 6px;
+    color: var(--text-body);
+  }
+</style>
