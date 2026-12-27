@@ -30,7 +30,7 @@ npm install
 npm run dev
 ```
 
-Content comes from `site/content/portfolio.json`. All components can be seen at `/styleguide` while the site runs locally.
+Content comes from `site/content/portfolio.json`. While the site runs locally, all components can be seen at `/styleguide` and a sample project with every section at `/styleguide/project`.
 
 `npm run check` runs every check that a pull request must pass. See [docs/testing.md](docs/testing.md).
 
@@ -38,4 +38,4 @@ More detail: [design system](docs/design-system.md) and [content model](docs/con
 
 ## Status
 
-In progress. The site is built over seven days, one branch and one pull request per day.
+Version 1 has the complete site with content from a file in this repository. Next, the content moves to Salesforce.

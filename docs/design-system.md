@@ -13,6 +13,7 @@ The styleguide is internal. It lives outside `src/pages` and is added only in de
 | `components/` | Shared interface parts |
 | `components/illustrations/` | The drawings |
 | `components/home/` | The sections of the home page |
+| `components/project/` | The project page and its parts |
 | `scripts/` | Small browser modules: menu, header, quick look, opening and motion |
 | `styleguide/` | The internal page and its sample text |
 
@@ -67,14 +68,35 @@ Everything is visible in the HTML. Motion plays on top of it, so a script that f
 - A visitor who has seen the opening is remembered in `localStorage` under `opening-seen`. It holds no personal data.
 - With reduced motion nothing plays. Numbers show their final value and the packet jumps to its place.
 
+## Project page
+
+- **Section navigation:** links on a wire at the left edge. The packet moves from one knot to the next as the reader does. At 1260 px and below there is no room, so a line under the header shows the progress instead.
+- **Screenshot viewer:** a modal `<dialog>`. The pictures sit in a strip that snaps to each one, so a swipe is the browser's own scrolling. The arrow keys, the buttons and Escape work too, and focus returns to the picture that was opened. Without JavaScript each picture is a link to its large version.
+- **Comparison:** a range input lies over the two pictures, so mouse, touch and keyboard work without extra code. Without JavaScript both pictures are shown.
+- To see every section, open `/styleguide/project`. It is a sample project and, like the styleguide, it is not in a production build.
+
+## Page transition
+
+The colour of a project card grows into the top of its page. The browser moves between two normal pages, so there is no client router.
+
+- One CSS rule in `global.css` turns transitions on. The colour, the text and the record card of a project page each have a `view-transition-name`, so the text can wait until the colour is large enough to hold it.
+- `scripts/card-transition.ts` gives the card that was opened the same name as the colour, just before the browser leaves the home page. The other cards take no part.
+- A browser without support opens the page as usual. Reduced motion turns the transition off.
+
+The browser decides when the new page first appears, so the stylesheet with that rule must have arrived by then. On Vercel it is already in the browser's cache, because files with a hash in their name are cached for a year. `astro preview` does not cache, so the transition often does not play there.
+
+## Sharing image and icons
+
+`npm run share-images` draws `share.png` and the icons in `site/public/` from the site's own components. Run it again after the name, the tagline or the kingfisher changes.
+
 ## Photo and résumé
 
 - **Photo:** `site/src/assets/photo.jpeg`, a temporary picture. To change it, replace the file and update its description in `About.astro`. Without a file the frame is left out.
-- **Résumé:** `site/public/resume.pdf`. To change it, replace the file. The links in the header, menu, hero, record card and contact section appear while `resumeUrl` is set in the content.
+- **Résumé:** `site/public/resume.pdf`. To change it, replace the file. The links in the header, menu, hero, record card and contact section appear while `resumeUrl` is set in the content. Search engines are asked not to index the file, because the current one shows a phone number. That rule is in `site/vercel.json`.
 
 ## Trailhead artwork
 
-Four earned badges are shown with their original files, unaltered. A page that shows a badge must pass `badgeNotice` to the layout. The Trailhead mascot, the rank patch and the Legend banner are not used, so rank and status are shown as text.
+Four earned badges are shown unaltered. The hero uses smaller copies without loss of the same artwork, made during the build. A page that shows a badge must pass `badgeNotice` to the layout. The Trailhead mascot, the rank patch and the Legend banner are not used, so rank and status are shown as text.
 
 ## Differences from the design
 
@@ -87,6 +109,9 @@ Four earned badges are shown with their original files, unaltered. A page that s
 | Badges pop in and turn on hover | They rise and fade in, without scaling or turning | Salesforce allows its badges only unaltered |
 | A legend about the three Agentblazer levels | "Trailhead status" | The sentence is not in the confirmed facts |
 | The page ends at the postbox | A trademark notice below it, with a line for the postbox to stand on | The notice is required wherever badges are shown |
+| "What happens, step by step" repeats the drawing of the steps in words | One list of steps with drawings | The same content twice helps nobody |
+| The drawing on a project page moves, and a packet hops between the steps | Both are still | The motion sheet does not list them, and it decides about motion |
+| "In short" is always shown | Shown when the problem or the result is known | Alone, what was built repeats the sentence above it |
 | No tags | A small `Tag` component | Added for lists of tools. It uses only existing tokens |
 
 The header changes to the phone menu at 1000 px, as in the design, not at the 1180 px tablet limit.
