@@ -1,15 +1,6 @@
 import { runOnScroll } from './frame-loop';
-import { canMove, easing, enter } from './motion';
-import { onFirstEntry, watch } from './on-screen';
-
-/** Everything with data-enter plays its entrance once, when it first comes on screen. */
-export function setUpEntrances(root: ParentNode): void {
-  for (const element of root.querySelectorAll<HTMLElement>('[data-enter]')) {
-    onFirstEntry(element, () => {
-      enter(element);
-    });
-  }
-}
+import { canMove, easing } from './motion';
+import { watch } from './on-screen';
 
 const hasNoMouse = window.matchMedia('(hover: none)');
 

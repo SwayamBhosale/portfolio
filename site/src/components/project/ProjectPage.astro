@@ -1,0 +1,289 @@
+---
+import type { Candidate, Project, ProjectWithDetails } from '../../content-source';
+import { itemsOf, projectSections, type ProjectTone } from '../../lib/projects';
+import CheckList from './CheckList.astro';
+import DecisionCard from './DecisionCard.astro';
+import Change from './Change.astro';
+import Details from './Details.astro';
+import Facts from './Facts.astro';
+import Flow from './Flow.astro';
+import MoreProjects from './MoreProjects.astro';
+import ProjectHero from './ProjectHero.astro';
+import ProjectSection from './ProjectSection.astro';
+import SectionNav from './SectionNav.astro';
+
+/** Everything between the header and the footer of a project page. */
+interface Props {
+  candidate: Candidate;
+  project: ProjectWithDetails;
+  tone: ProjectTone;
+  next?: Project | undefined;
+  previous?: Project | undefined;
+}
+
+const { candidate, project, tone, next, previous } = Astro.props;
+
+const sections = projectSections(project);
+const shown = new Set(sections.map(({ id }) => id));
+
+const goals = itemsOf(project, 'Goal');
+const myWork = itemsOf(project, 'My work');
+const othersWork = itemsOf(project, "Others' work");
+const steps = itemsOf(project, 'Step');
+const delivered = itemsOf(project, 'Delivered');
+---
+
+<article class="project">
+  {sections.length > 1 && <div class="progress" aria-hidden="true" />}
+  <ProjectHero project={project} tone={tone} />
+  {sections.length === 0 ? (
+    <div class="empty" />
+  ) : (
+    <div class:list={['body', { 'with-nav': sections.length > 1 }]}>
+      {sections.length > 1 && <SectionNav sections={sections} />}
+      <div class="sections">
+        {shown.has('short') && (
+          <ProjectSection id="short" heading="In short">
+            <Facts
+              facts={[
+                { heading: 'The problem', text: project.problemSummary },
+                { heading: 'What I built', text: project.summary },
+                { heading: 'The result', text: project.result },
+              ]}
+            />
+          </ProjectSection>
+        )}
+        {shown.has('problem') && (
+          <ProjectSection id="problem" heading="The problem">
+            {project.situation && (
+              <p class="lead" data-enter="rise">
+                {project.situation}
+              </p>
+            )}
+            <Facts
+              wide
+              facts={[
+                { heading: 'Who it was for', text: project.audience },
+                { heading: 'Why it mattered', text: project.impact },
+                { heading: 'What made it hard', text: project.challenge },
+              ]}
+            >
+              {goals.length > 0 && (
+                <div data-enter="rise">
+                  <h3>What it had to do</h3>
+                  <ul class="goals">
+                    {goals.map(({ text }) => (
+                      <li>{text}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </Facts>
+          </ProjectSection>
+        )}
+        {shown.has('part') && (
+          <ProjectSection id="part" heading="My part">
+            <div class="part">
+              {myWork.length > 0 && (
+                <div class="mine" data-enter="rise">
+                  <h3>What I did</h3>
+                  <CheckList items={myWork} />
+                </div>
+              )}
+              {othersWork.length > 0 && (
+                <div class="others" data-enter="rise">
+                  <h3>What others did</h3>
+                  {othersWork.map(({ text }) => (
+                    <p>{text}</p>
+                  ))}
+                </div>
+              )}
+            </div>
+          </ProjectSection>
+        )}
+        {shown.has('decisions') && (
+          <ProjectSection id="decisions" heading="How I decided">
+            {project.decisions.map((decision) => (
+              <DecisionCard decision={decision} />
+            ))}
+          </ProjectSection>
+        )}
+        {shown.has('how') && (
+          <ProjectSection id="how" heading="How it works">
+            {steps.length > 0 && <Flow steps={steps} />}
+            <Details
+              entries={[
+                ...itemsOf(project, 'Detail').map(({ text, caption }) => ({
+                  question: text,
+                  answer: caption,
+                })),
+                { question: 'What happens when something fails', answer: project.failureHandling },
+                { question: 'How I tested it', answer: project.testing },
+              ]}
+            />
+          </ProjectSection>
+        )}
+        {shown.has('results') && (
+          <ProjectSection id="results" heading="What came out of it">
+            {project.resultBefore && project.resultAfter && (
+              <Change
+                before={project.resultBefore}
+                after={project.resultAfter}
+                measure={project.resultMeasure}
+              />
+            )}
+            <Facts facts={[{ heading: 'Still to solve', text: project.limitation }]}>
+              {delivered.length > 0 && (
+                <div data-enter="rise">
+                  <h3>Delivered</h3>
+                  <CheckList items={delivered} />
+                </div>
+              )}
+            </Facts>
+          </ProjectSection>
+        )}
+        {shown.has('learned') && (
+          <ProjectSection id="learned" heading="What I learned">
+            <Facts
+              facts={[
+                { heading: 'What it taught me', text: project.lessonLearned },
+                { heading: 'What I would do differently', text: project.lessonDifferently },
+                { heading: 'What I would build next', text: project.lessonNext },
+              ]}
+            />
+          </ProjectSection>
+        )}
+      </div>
+    </div>
+  )}
+  <MoreProjects candidate={candidate} title={project.title} next={next} previous={previous} />
+</article>
+
+<script>
+  import { setUpEntrances } from '../../scripts/motion';
+  import { setUpProgress } from '../../scripts/section-nav';
+
+  const project = document.querySelector<HTMLElement>('.project');
+  if (project) {
+    setUpEntrances(project);
+    const progress = project.querySelector<HTMLElement>('.progress');
+    if (progress) setUpProgress(progress);
+  }
+</script>
+
+<style>
+  .project {
+    position: relative;
+  }
+
+  /* Lies over the line under the header. It takes no height of its own. */
+  .progress {
+    position: sticky;
+    top: calc(var(--header-height) - 3px);
+    z-index: calc(var(--layer-header) + 1);
+    display: none;
+    height: 4px;
+    margin: 0 var(--gutter) -4px;
+    border-radius: 2px;
+    background: var(--orange);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+  }
+
+  .body {
+    max-width: var(--page);
+    margin: 0 auto;
+    padding: 96px var(--gutter-end) 120px var(--gutter);
+  }
+
+  .empty {
+    height: 96px;
+  }
+
+  .sections {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 116px;
+    max-width: 920px;
+  }
+
+  @media (min-width: 1261px) {
+    .with-nav {
+      display: grid;
+      grid-template-columns: 200px minmax(0, 920px);
+      justify-content: space-between;
+      column-gap: 92px;
+    }
+  }
+
+  @media (min-width: 1261px) and (max-width: 1380px) {
+    .with-nav {
+      grid-template-columns: 172px minmax(0, 920px);
+      column-gap: 26px;
+    }
+  }
+
+  .lead {
+    max-width: 62ch;
+    color: var(--text-body);
+    font-size: var(--size-lead);
+  }
+
+  .goals {
+    display: grid;
+    gap: var(--space-2);
+    padding-left: 20px;
+    color: var(--text-body);
+    font-size: var(--size-text);
+  }
+
+  .part {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: var(--space-6) 32px;
+  }
+
+  .part h3 {
+    margin-bottom: 18px;
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .mine {
+    padding: 26px 28px 30px;
+    border-radius: var(--radius-record);
+    background: var(--pale);
+  }
+
+  .others {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+    padding-top: 26px;
+    color: var(--text-body);
+  }
+
+  .others h3 {
+    margin-bottom: 6px;
+    color: var(--navy);
+  }
+
+  @media (max-width: 1260px) and (scripting: enabled) {
+    .progress {
+      display: block;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .body {
+      padding-block: 72px 88px;
+    }
+
+    .sections {
+      gap: 88px;
+    }
+  }
+</style>

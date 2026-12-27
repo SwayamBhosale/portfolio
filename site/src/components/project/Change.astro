@@ -1,0 +1,96 @@
+---
+/** One measured result, before and after. */
+interface Props {
+  before: string;
+  after: string;
+  measure?: string | undefined;
+}
+
+const { before, after, measure } = Astro.props;
+---
+
+<div data-enter="rise">
+  <div class="change">
+    <p class="before">
+      <span>Before</span>
+      <strong>{before}</strong>
+    </p>
+    <svg aria-hidden="true" width="42" height="30" viewBox="0 0 28 20" fill="none">
+      <path
+        d="M3 10H25M17 2L25 10L17 18"
+        stroke="var(--orange)"
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg>
+    <p class="after">
+      <span>After</span>
+      <strong>{after}</strong>
+    </p>
+  </div>
+  {measure && <p class="measure">{measure}</p>}
+</div>
+
+<style>
+  .change {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4) var(--space-5);
+  }
+
+  .before,
+  .after {
+    display: grid;
+    flex: 1 1 220px;
+    gap: 10px;
+    min-width: 0;
+    padding: 20px 24px 24px;
+    border-radius: var(--radius-step);
+    background: var(--pale);
+  }
+
+  .after {
+    background: var(--sky);
+  }
+
+  span {
+    font-size: var(--size-small);
+    font-weight: 600;
+  }
+
+  strong {
+    font-family: var(--font-heading);
+    font-size: clamp(2.125rem, 3.8vw, 3.375rem);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+
+  svg {
+    flex: none;
+  }
+
+  .measure {
+    margin-top: 14px;
+    color: var(--text-muted);
+    font-size: var(--size-text);
+  }
+
+  @media (max-width: 760px) {
+    .change {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .before,
+    .after {
+      flex: none;
+    }
+
+    svg {
+      align-self: center;
+      rotate: 90deg;
+    }
+  }
+</style>

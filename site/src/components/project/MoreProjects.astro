@@ -1,0 +1,126 @@
+---
+import type { Candidate, Project } from '../../content-source';
+import { projectPath } from '../../lib/projects';
+import Button from '../Button.astro';
+import Icon from '../Icon.astro';
+import NavLink from '../NavLink.astro';
+
+interface Props {
+  candidate: Candidate;
+  title: string;
+  next?: Project | undefined;
+  previous?: Project | undefined;
+}
+
+const { candidate, title, next, previous } = Astro.props;
+const mail = `mailto:${candidate.email}?subject=${encodeURIComponent(title)}`;
+---
+
+<nav class="more" aria-label="More projects">
+  {next && (
+    <a class="next" href={projectPath(next.slug)}>
+      <span class="inner">
+        <span class="label">
+          Next project <Icon name="arrow" />
+        </span>
+        <span class="title">{next.title}</span>
+      </span>
+    </a>
+  )}
+  <div class="on-navy">
+    <div class="inner bar">
+      <div class="links">
+        {previous && (
+          <a class="previous" href={projectPath(previous.slug)}>
+            <Icon name="arrow-back" />
+            Previous: {previous.title}
+          </a>
+        )}
+        <NavLink href="/#projects">All projects</NavLink>
+      </div>
+      <Button href={mail} variant="accent">
+        Ask me about this project
+      </Button>
+    </div>
+  </div>
+</nav>
+
+<style>
+  .inner {
+    display: block;
+    max-width: var(--page);
+    margin: 0 auto;
+    padding: 64px var(--gutter-end) 68px var(--gutter);
+  }
+
+  .next {
+    display: block;
+    background: var(--sky);
+    color: var(--navy);
+    text-decoration: none;
+  }
+
+  /* The link fills the width of the page, so an outline outside it would be cut off. */
+  .next:focus-visible {
+    outline-offset: -8px;
+    outline-color: var(--navy);
+  }
+
+  .label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-weight: 600;
+  }
+
+  .title {
+    display: block;
+    margin-top: 14px;
+    font-family: var(--font-heading);
+    font-size: clamp(2.375rem, 5.2vw, 4.75rem);
+    letter-spacing: var(--tracking-heading);
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 40px;
+    padding-block: 30px 34px;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 36px;
+    font-size: var(--size-text);
+  }
+
+  .previous {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 48px;
+    color: inherit;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .label :global(.icon),
+  .previous :global(.icon) {
+    transition: transform var(--duration-underline) var(--ease-arrive);
+  }
+
+  @media (hover: hover) {
+    .next:hover :global(.icon) {
+      transform: translateX(8px);
+    }
+
+    .previous:hover :global(.icon) {
+      transform: translateX(-6px);
+    }
+  }
+</style>

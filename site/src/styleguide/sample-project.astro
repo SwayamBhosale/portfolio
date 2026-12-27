@@ -1,0 +1,19 @@
+---
+import ProjectPage from '../components/project/ProjectPage.astro';
+import { getContent } from '../content-source';
+import Base from '../layouts/Base.astro';
+import { homeSections } from '../lib/navigation';
+import { fullProject } from './sample-content';
+
+const { candidate, projects } = await getContent();
+---
+
+<Base page={fullProject.title} sections={homeSections} parent="projects">
+  <ProjectPage
+    candidate={candidate}
+    project={fullProject}
+    tone="navy"
+    next={projects[0]}
+    previous={projects[1]}
+  />
+</Base>

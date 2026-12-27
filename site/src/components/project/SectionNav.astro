@@ -1,0 +1,121 @@
+---
+import type { Section } from '../../lib/navigation';
+import Packet from '../illustrations/Packet.astro';
+
+/**
+ * The links to the sections of a project page, on a wire. The packet marks the place of the
+ * reader. Smaller screens have no room for it and show a line under the header instead.
+ */
+interface Props {
+  sections: readonly Section[];
+}
+
+const { sections } = Astro.props;
+---
+
+<nav class="section-nav" aria-label="On this page">
+  <div class="wire" aria-hidden="true"></div>
+  <div class="fill" aria-hidden="true"></div>
+  <ol>
+    {sections.map(({ id, label }) => (
+      <li>
+        <a href={`#${id}`}>
+          <span class="dot" aria-hidden="true" />
+          {label}
+        </a>
+      </li>
+    ))}
+  </ol>
+  <svg class="place" aria-hidden="true" width="2" height="2" viewBox="0 0 2 2" fill="none">
+    <g transform="scale(.8)">
+      <Packet glow />
+    </g>
+  </svg>
+</nav>
+
+<script>
+  import { setUpSectionNav } from '../../scripts/section-nav';
+
+  const nav = document.querySelector<HTMLElement>('.section-nav');
+  if (nav) setUpSectionNav(nav);
+</script>
+
+<style>
+  .section-nav {
+    --step: 46px;
+
+    position: sticky;
+    top: calc(var(--header-height) + 47px);
+    align-self: start;
+  }
+
+  .wire,
+  .fill {
+    position: absolute;
+    top: calc(var(--step) / 2);
+    bottom: calc(var(--step) / 2);
+    left: 6px;
+    width: 3px;
+    background: var(--navy);
+  }
+
+  .fill {
+    background: var(--orange);
+    transform: scaleY(0);
+    transform-origin: 50% 0;
+  }
+
+  ol {
+    position: relative;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: var(--step);
+    padding-left: 34px;
+    color: var(--text-muted);
+    font-size: var(--size-text);
+    text-decoration: none;
+  }
+
+  a[aria-current] {
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  .dot {
+    position: absolute;
+    top: 13px;
+    left: 0;
+    width: 15px;
+    height: 20px;
+    border: 3px solid var(--navy);
+    border-radius: 5px;
+    background: var(--blue);
+    transition: background-color 300ms;
+  }
+
+  .passed .dot {
+    background: var(--orange);
+  }
+
+  .place {
+    position: absolute;
+    top: calc(var(--step) / 2);
+    left: 7px;
+    overflow: visible;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 300ms;
+  }
+
+  @media (max-width: 1260px) {
+    .section-nav {
+      display: none;
+    }
+  }
+</style>
