@@ -1,8 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": false,
   "headers": [
     {
-      "source": "/(.*)",
+      "source": "/resume.pdf",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     }
   ]

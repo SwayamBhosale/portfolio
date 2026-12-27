@@ -11,11 +11,19 @@ import { getContent } from '../content-source';
 import Base from '../layouts/Base.astro';
 import { badgeNotice } from '../lib/badges';
 import { homeSections } from '../lib/navigation';
+import { personData } from '../lib/structured-data';
 
-const { candidate, credentials, experience, projects, strengths, tools } = await getContent();
+const content = await getContent();
+const { candidate, credentials, experience, projects, strengths, tools } = content;
 ---
 
-<Base sections={homeSections} notice={badgeNotice} footerLinks={false}>
+<Base
+  description={candidate.pageDescription ?? candidate.intro}
+  structuredData={personData(content, new URL('/', Astro.site))}
+  sections={homeSections}
+  notice={badgeNotice}
+  footerLinks={false}
+>
   <div class="home">
     <Hero candidate={candidate} credentials={credentials} />
     <Projects projects={projects} />
