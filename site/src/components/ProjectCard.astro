@@ -15,6 +15,8 @@ interface Props {
   role?: string | undefined;
   decision?: string | undefined;
   open?: boolean;
+  /** Inline style that joins the card to its page. See lib/projects.ts. */
+  transition?: string | undefined;
 }
 
 const {
@@ -28,6 +30,7 @@ const {
   role,
   decision,
   open = false,
+  transition,
 } = Astro.props;
 
 const details = [
@@ -37,7 +40,12 @@ const details = [
 ].filter(({ value }) => value);
 ---
 
-<article class:list={['card', tone, { 'on-navy': tone === 'navy' }]} data-enter="rise" data-scene>
+<article
+  class:list={['card', tone, { 'on-navy': tone === 'navy' }]}
+  data-enter="rise"
+  data-scene
+  style={transition}
+>
   <div class="main">
     <div class="art">
       <ProjectArt kind={art} />

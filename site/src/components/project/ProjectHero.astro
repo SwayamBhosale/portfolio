@@ -1,6 +1,6 @@
 ---
 import type { ProjectWithDetails } from '../../content-source';
-import type { ProjectTone } from '../../lib/projects';
+import { projectTransition, type ProjectTone } from '../../lib/projects';
 import Button from '../Button.astro';
 import Icon from '../Icon.astro';
 import ProjectArt from '../illustrations/ProjectArt.astro';
@@ -14,7 +14,10 @@ interface Props {
 const { project, tone } = Astro.props;
 ---
 
-<div class:list={['hero', tone, { 'on-navy': tone === 'navy' }]}>
+<div
+  class:list={['hero', tone, { 'on-navy': tone === 'navy' }]}
+  style={projectTransition(project.slug)}
+>
   <div class="inner">
     <p>
       <a class="back" href="/#projects">
