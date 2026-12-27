@@ -8,4 +8,7 @@ export default defineConfig({
   trailingSlash: 'never',
   output: 'static',
   integrations: [styleguide()],
+  // The content security policy in vercel.json allows only files, so nothing may be put inline.
+  build: { inlineStylesheets: 'never' },
+  vite: { build: { assetsInlineLimit: 0 } },
 });
