@@ -1,0 +1,153 @@
+---
+import { Image } from 'astro:assets';
+import type { Screen } from '../../lib/screens';
+import Icon from '../Icon.astro';
+
+/**
+ * Shows the screenshots at full size. They sit side by side in a strip that snaps to each
+ * picture, so swiping is the browser's own scrolling.
+ */
+interface Props {
+  screens: readonly Screen[];
+}
+
+const { screens } = Astro.props;
+---
+
+<dialog class="viewer on-navy" aria-label="Screenshots">
+  <div class="bar">
+    <p class="count" aria-live="polite"></p>
+    <button class="control" type="button" data-close>
+      Close
+    </button>
+  </div>
+  <div class="strip" role="group" aria-label="Screenshots, side by side" tabindex="0">
+    {screens.map(({ image, alt, caption }) => (
+      <figure>
+        <Image src={image} alt={alt} widths={[800, 1400, 2000]} sizes="100vw" />
+        {caption && <figcaption>{caption}</figcaption>}
+      </figure>
+    ))}
+  </div>
+  {screens.length > 1 && (
+    <div class="bar steps">
+      <button class="control" type="button" data-step="-1">
+        <Icon name="arrow-back" />
+        Previous
+      </button>
+      <button class="control" type="button" data-step="1">
+        Next
+        <Icon name="arrow" />
+      </button>
+    </div>
+  )}
+</dialog>
+
+<script>
+  import { setUpScreenViewer } from '../../scripts/screen-viewer';
+
+  const viewer = document.querySelector<HTMLDialogElement>('.viewer');
+  const openers = document.querySelectorAll<HTMLAnchorElement>('.open-screen');
+  if (viewer) setUpScreenViewer(viewer, [...openers]);
+</script>
+
+<style>
+  .viewer {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    padding: 0;
+    border: 0;
+  }
+
+  .viewer[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  :global(html:has(.viewer[open])) {
+    overflow: hidden;
+  }
+
+  .bar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--gutter);
+  }
+
+  .steps {
+    justify-content: center;
+  }
+
+  .count {
+    font-weight: 600;
+  }
+
+  .control {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 48px;
+    padding: 0 18px;
+    border: 2px solid var(--white);
+    border-radius: var(--radius-button);
+    background: transparent;
+    color: var(--white);
+    font: 600 var(--size-small) / 1.2 var(--font-body);
+    cursor: pointer;
+  }
+
+  .control:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  .strip {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    overflow: auto hidden;
+    overscroll-behavior: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  /* The strip fills the width, so an outline outside it would be cut off. */
+  .strip:focus-visible {
+    outline-offset: -4px;
+  }
+
+  figure {
+    display: flex;
+    flex: 0 0 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    min-width: 0;
+    padding: 0 var(--gutter);
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+
+  figure :global(img) {
+    width: auto;
+    height: auto;
+    min-height: 0;
+    max-height: 100%;
+    border-radius: var(--radius-button);
+    object-fit: contain;
+  }
+
+  figcaption {
+    flex: none;
+    max-width: 70ch;
+    color: var(--text-on-navy);
+    font-size: var(--size-small);
+    text-align: center;
+  }
+</style>

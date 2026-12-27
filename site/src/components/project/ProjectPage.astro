@@ -1,15 +1,18 @@
 ---
 import type { Candidate, Project, ProjectWithDetails } from '../../content-source';
 import { itemsOf, projectSections, type ProjectTone } from '../../lib/projects';
+import { toScreen, type Pictures } from '../../lib/screens';
 import CheckList from './CheckList.astro';
 import DecisionCard from './DecisionCard.astro';
 import Change from './Change.astro';
+import Compare from './Compare.astro';
 import Details from './Details.astro';
 import Facts from './Facts.astro';
 import Flow from './Flow.astro';
 import MoreProjects from './MoreProjects.astro';
 import ProjectHero from './ProjectHero.astro';
 import ProjectSection from './ProjectSection.astro';
+import Screens from './Screens.astro';
 import SectionNav from './SectionNav.astro';
 
 /** Everything between the header and the footer of a project page. */
@@ -17,11 +20,12 @@ interface Props {
   candidate: Candidate;
   project: ProjectWithDetails;
   tone: ProjectTone;
+  pictures: Pictures;
   next?: Project | undefined;
   previous?: Project | undefined;
 }
 
-const { candidate, project, tone, next, previous } = Astro.props;
+const { candidate, project, tone, pictures, next, previous } = Astro.props;
 
 const sections = projectSections(project);
 const shown = new Set(sections.map(({ id }) => id));
@@ -31,6 +35,11 @@ const myWork = itemsOf(project, 'My work');
 const othersWork = itemsOf(project, "Others' work");
 const steps = itemsOf(project, 'Step');
 const delivered = itemsOf(project, 'Delivered');
+
+const screens = itemsOf(project, 'Screen').map((item) => toScreen(item, pictures));
+// The schema allows both halves of a comparison or neither.
+const [before] = itemsOf(project, 'Before screen').map((item) => toScreen(item, pictures));
+const [after] = itemsOf(project, 'After screen').map((item) => toScreen(item, pictures));
 ---
 
 <article class="project">
@@ -121,6 +130,12 @@ const delivered = itemsOf(project, 'Delivered');
                 { question: 'How I tested it', answer: project.testing },
               ]}
             />
+          </ProjectSection>
+        )}
+        {shown.has('screens') && (
+          <ProjectSection id="screens" heading="What it looks like">
+            {before && after && <Compare before={before} after={after} />}
+            {screens.length > 0 && <Screens screens={screens} />}
           </ProjectSection>
         )}
         {shown.has('results') && (

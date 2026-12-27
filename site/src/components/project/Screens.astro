@@ -1,0 +1,101 @@
+---
+import { getImage, Image } from 'astro:assets';
+import type { Screen } from '../../lib/screens';
+import ScreenViewer from './ScreenViewer.astro';
+
+/** The first screenshot is large. The others are details below it. */
+interface Props {
+  screens: readonly Screen[];
+}
+
+const { screens } = Astro.props;
+
+// Each picture links to its large version, so it can be opened without the viewer too.
+const entries = await Promise.all(
+  screens.map(async (screen) => ({
+    ...screen,
+    large: await getImage({ src: screen.image, width: Math.min(screen.image.width, 2000) }),
+  })),
+);
+---
+
+<div class="screens">
+  {entries.map(({ image, alt, caption, large }, index) => (
+    <figure class:list={{ main: index === 0 }} data-enter="rise">
+      <a class="open-screen" href={large.src}>
+        <Image
+          src={image}
+          alt={alt}
+          widths={index === 0 ? [480, 960, 1840] : [360, 720]}
+          sizes={index === 0 ? '(max-width: 1000px) 92vw, 920px' : '(max-width: 760px) 92vw, 444px'}
+        />
+        <span class="hint">View larger</span>
+      </a>
+      {caption && <figcaption>{caption}</figcaption>}
+    </figure>
+  ))}
+</div>
+<ScreenViewer screens={screens} />
+
+<style>
+  .screens {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: var(--space-6) 32px;
+  }
+
+  .main {
+    grid-column: 1 / -1;
+  }
+
+  figure {
+    min-width: 0;
+  }
+
+  .open-screen {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border: var(--border-card);
+    border-radius: var(--radius-step);
+    background: var(--pale);
+    transition: transform 500ms var(--ease-arrive);
+  }
+
+  .open-screen :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  figure:not(.main) .open-screen :global(img) {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: 0 0;
+  }
+
+  .hint {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    padding: 4px 12px;
+    border-radius: var(--radius-small);
+    background: var(--navy);
+    color: var(--white);
+    font-size: var(--size-label);
+    font-weight: 600;
+  }
+
+  figcaption {
+    margin-top: var(--space-3);
+    color: var(--text-muted);
+    font-size: var(--size-small);
+    line-height: 1.45;
+  }
+
+  @media (hover: hover) {
+    .open-screen:hover {
+      transform: rotate(-0.6deg) scale(1.01);
+    }
+  }
+</style>

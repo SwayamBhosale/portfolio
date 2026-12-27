@@ -1,0 +1,162 @@
+---
+import { Image } from 'astro:assets';
+import type { Screen } from '../../lib/screens';
+
+/** The same screen before and after the work, with a handle to slide between them. */
+interface Props {
+  before: Screen;
+  after: Screen;
+}
+
+const { before, after } = Astro.props;
+const caption = after.caption ?? before.caption;
+const sizes = '(max-width: 1000px) 92vw, 920px';
+---
+
+<figure class="compare" data-enter="rise">
+  <div class="frame">
+    <div class="half">
+      <Image src={after.image} alt={after.alt} widths={[480, 960, 1840]} sizes={sizes} />
+      <span class="label right">After</span>
+    </div>
+    <div class="half before">
+      <Image src={before.image} alt={before.alt} widths={[480, 960, 1840]} sizes={sizes} />
+      <span class="label">Before</span>
+    </div>
+    <div class="handle" aria-hidden="true">
+      <svg width="24" height="12" viewBox="0 0 24 12" fill="none">
+        <path
+          d="M6 1L1 6L6 11M18 1L23 6L18 11"
+          stroke="var(--navy)"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        ></path>
+      </svg>
+    </div>
+    <input
+      type="range"
+      min="0"
+      max="100"
+      value="50"
+      aria-label="Compare before and after"
+      aria-valuetext="50% before, 50% after"
+    />
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<script>
+  import { setUpCompare } from '../../scripts/compare';
+
+  for (const frame of document.querySelectorAll<HTMLElement>('.compare .frame')) {
+    setUpCompare(frame);
+  }
+</script>
+
+<style>
+  .frame {
+    --cut: 50%;
+
+    position: relative;
+    overflow: hidden;
+    border: var(--border-card);
+    border-radius: var(--radius-step);
+    background: var(--pale);
+  }
+
+  .frame:has(:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 4px;
+  }
+
+  .half :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .before {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 calc(100% - var(--cut)) 0 0);
+  }
+
+  .before :global(img) {
+    height: 100%;
+    object-fit: cover;
+    object-position: 0 0;
+  }
+
+  .label {
+    position: absolute;
+    bottom: 14px;
+    left: 14px;
+    padding: 4px 12px;
+    border-radius: var(--radius-small);
+    background: var(--navy);
+    color: var(--white);
+    font-size: var(--size-label);
+    font-weight: 600;
+  }
+
+  .right {
+    right: 14px;
+    left: auto;
+  }
+
+  .handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--cut);
+    display: grid;
+    place-items: center;
+    width: 4px;
+    margin-left: -2px;
+    background: var(--navy);
+    pointer-events: none;
+  }
+
+  .handle svg {
+    box-sizing: content-box;
+    max-width: none;
+    padding: 9px 8px;
+    border: 3px solid var(--navy);
+    border-radius: var(--radius-small);
+    background: var(--orange);
+  }
+
+  /* Covers the picture, so it can be dragged from anywhere. */
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    /* A finger that moves up or down still scrolls the page. */
+    touch-action: pan-y;
+  }
+
+  figcaption {
+    margin-top: var(--space-3);
+    color: var(--text-muted);
+    font-size: var(--size-small);
+    line-height: 1.45;
+  }
+
+  /* Nothing could move the handle, so both pictures are shown below each other. */
+  @media (scripting: none) {
+    .half {
+      position: relative;
+      clip-path: none;
+    }
+
+    .handle,
+    input {
+      display: none;
+    }
+  }
+</style>

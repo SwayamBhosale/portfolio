@@ -1,10 +1,11 @@
 ---
-import type { GetStaticPaths } from 'astro';
+import type { GetStaticPaths, ImageMetadata } from 'astro';
 import ProjectPage from '../../components/project/ProjectPage.astro';
 import { getContent, type Project, type ProjectWithDetails } from '../../content-source';
 import Base from '../../layouts/Base.astro';
 import { homeSections } from '../../lib/navigation';
 import { neighbours, projectTone, type ProjectTone } from '../../lib/projects';
+import { picturesByKey } from '../../lib/screens';
 
 export const getStaticPaths = (async () => {
   const { projects } = await getContent();
@@ -23,6 +24,12 @@ interface Props {
 
 const { project, tone, next, previous } = Astro.props;
 const { candidate } = await getContent();
+const pictures = picturesByKey(
+  import.meta.glob<ImageMetadata>('../../assets/projects/*.{png,jpg,jpeg,webp}', {
+    eager: true,
+    import: 'default',
+  }),
+);
 ---
 
 <Base page={project.title} sections={homeSections} parent="projects">
@@ -30,6 +37,7 @@ const { candidate } = await getContent();
     candidate={candidate}
     project={project}
     tone={tone}
+    pictures={pictures}
     next={next}
     previous={previous}
   />
