@@ -150,5 +150,36 @@
     }
   ],
   "decisions": [],
-  "projectItems": []
+  "projectItems": [
+    {
+      "project": "salesforce-zendesk-integration",
+      "type": "My work",
+      "text": "Built the integration between Salesforce and Zendesk."
+    },
+    {
+      "project": "salesforce-zendesk-integration",
+      "type": "My work",
+      "text": "Used Flow, Apex, Batch Apex, Platform Events and APIs in one solution."
+    },
+    {
+      "project": "government-form-filling",
+      "type": "My work",
+      "text": "Built a Lightning Web Component."
+    },
+    {
+      "project": "government-form-filling",
+      "type": "My work",
+      "text": "Built a custom Python service that fills in government forms from Salesforce data."
+    },
+    {
+      "project": "partner-signup-onboarding",
+      "type": "My work",
+      "text": "Integrated a partner signup and onboarding website with Salesforce."
+    },
+    {
+      "project": "partner-signup-onboarding",
+      "type": "My work",
+      "text": "Included validation, event handling and testing."
+    }
+  ]
 }
