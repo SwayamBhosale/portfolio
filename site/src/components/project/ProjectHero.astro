@@ -1,6 +1,6 @@
 ---
 import type { ProjectWithDetails } from '../../content-source';
-import { projectTransition, type ProjectTone } from '../../lib/projects';
+import type { ProjectTone } from '../../lib/projects';
 import Button from '../Button.astro';
 import Icon from '../Icon.astro';
 import ProjectArt from '../illustrations/ProjectArt.astro';
@@ -14,10 +14,8 @@ interface Props {
 const { project, tone } = Astro.props;
 ---
 
-<div
-  class:list={['hero', tone, { 'on-navy': tone === 'navy' }]}
-  style={projectTransition(project.slug)}
->
+<div class:list={['hero', tone, { 'on-navy': tone === 'navy' }]}>
+  <div class="colour"></div>
   <div class="inner">
     <p>
       <a class="back" href="/#projects">
@@ -66,21 +64,30 @@ const { project, tone } = Astro.props;
 
 <style>
   .hero {
+    --hero-colour: var(--pale);
     --hero-text: var(--text-body);
-  }
 
-  .pale {
-    background: var(--pale);
+    position: relative;
   }
 
   .navy {
+    --hero-colour: var(--navy);
     --hero-text: var(--text-on-navy);
+
+    background: none;
   }
 
   .sky {
+    --hero-colour: var(--sky);
     --hero-text: var(--text-on-sky);
+  }
 
-    background: var(--sky);
+  /* On its own, so that the colour can grow without the text. See styles/global.css. */
+  .colour {
+    position: absolute;
+    inset: 0;
+    background: var(--hero-colour);
+    view-transition-name: project-colour;
   }
 
   .inner,
@@ -92,13 +99,16 @@ const { project, tone } = Astro.props;
 
   /* The record card covers the lower part of the colour. */
   .inner {
+    position: relative;
     padding-top: 40px;
     padding-bottom: 150px;
+    view-transition-name: project-content;
   }
 
   .record {
     position: relative;
     margin-top: -92px;
+    view-transition-name: project-record;
   }
 
   .back {

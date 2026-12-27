@@ -95,7 +95,7 @@ a {
 /*
  * Moving between pages: the colour of a project card grows into the top of its page. Both have
  * the same view-transition-name, and the browser does the rest. A browser that does not know this
- * opens the page as usual.
+ * opens the page as usual. The names are in ProjectHero.astro and scripts/card-transition.ts.
  */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
@@ -103,17 +103,33 @@ a {
   }
 }
 
-::view-transition-group(.project-colour) {
+::view-transition-group(project-colour) {
   animation-duration: var(--duration-travel);
   animation-timing-function: var(--ease-travel);
 }
 
-/* The card and the page have different shapes. Fill the space between them without stretching. */
-::view-transition-old(.project-colour),
-::view-transition-new(.project-colour) {
+::view-transition-old(project-colour),
+::view-transition-new(project-colour) {
   height: 100%;
   object-fit: cover;
   object-position: 0 0;
+}
+
+/* The colour is solid from the start. The card lies on top of it and fades away quickly. */
+::view-transition-new(project-colour) {
+  animation: none;
+}
+
+::view-transition-old(project-colour) {
+  z-index: 1;
+  animation-duration: 200ms;
+}
+
+/* The text of the page waits until the colour is large enough to hold it. */
+::view-transition-new(project-content),
+::view-transition-new(project-record) {
+  animation-duration: 400ms;
+  animation-delay: 350ms;
 }
 
 @media (prefers-reduced-motion: reduce) {

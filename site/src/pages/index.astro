@@ -42,6 +42,7 @@ const { candidate, credentials, experience, projects, strengths, tools } = conte
 </Base>
 
 <script>
+  import { setUpCardTransition } from '../scripts/card-transition';
   import { setUpDelivery, setUpScenes, setUpWalker } from '../scripts/home-motion';
   import { setUpEntrances } from '../scripts/motion';
   import { setUpPageWire } from '../scripts/page-wire';
@@ -66,6 +67,7 @@ const { candidate, credentials, experience, projects, strengths, tools } = conte
     const cards = home.querySelector<HTMLElement>('#projects .cards');
     const label = home.querySelector<HTMLElement>('.open-label');
     if (cards && label) setUpCardLabel(cards, label);
+    if (cards) setUpCardTransition(cards.querySelectorAll<HTMLElement>('.card'));
   }
 </script>
 

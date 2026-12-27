@@ -1,6 +1,6 @@
 ---
 import type { ProjectWithDetails } from '../../content-source';
-import { projectPath, projectTone, projectTransition } from '../../lib/projects';
+import { projectPath, projectTone } from '../../lib/projects';
 import ProjectCard from '../ProjectCard.astro';
 import ProjectCards from '../ProjectCards.astro';
 import SectionHeading from '../SectionHeading.astro';
@@ -28,7 +28,6 @@ const { projects } = Astro.props;
           result={result}
           role={role}
           decision={decisions[0]?.choice}
-          transition={projectTransition(slug)}
         />
       ))}
     </ProjectCards>

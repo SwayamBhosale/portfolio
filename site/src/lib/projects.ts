@@ -10,10 +10,6 @@ export const projectTone = (index: number): ProjectTone => tones[index % tones.l
 
 export const projectPath = (slug: string): string => `/projects/${slug}`;
 
-/** Joins a card to the top of its page while the browser moves from one to the other. */
-export const projectTransition = (slug: string): string =>
-  `view-transition-name: project-${slug}; view-transition-class: project-colour`;
-
 /** The items of one kind, in page order. */
 export const itemsOf = (
   { items }: Pick<ProjectWithDetails, 'items'>,
