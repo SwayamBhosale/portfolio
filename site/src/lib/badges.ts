@@ -3,15 +3,7 @@ import advancedFlow from '../assets/badges/advanced-flow-for-agentforce.png';
 import agentforceService from '../assets/badges/agentforce-service.png';
 import agentforceSpecialist from '../assets/badges/certified-agentforce-specialist.png';
 import promptBuilder from '../assets/badges/prompt-builder-templates.png';
-
-export const badgeKeys = [
-  'certified-agentforce-specialist',
-  'prompt-builder-templates',
-  'agentforce-service',
-  'advanced-flow-for-agentforce',
-] as const;
-
-export type BadgeKey = (typeof badgeKeys)[number];
+import type { BadgeKey } from './badge-keys';
 
 /** Salesforce artwork. Its rules allow a badge to be shown only unaltered and only once earned. */
 export const badgeImages: Record<BadgeKey, ImageMetadata> = {

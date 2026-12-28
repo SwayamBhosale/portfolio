@@ -1,6 +1,6 @@
 import { z } from 'astro/zod';
-import { badgeKeys } from '../lib/badges';
-import { stepKeys } from '../lib/steps';
+import { badgeKeys } from '../lib/badge-keys.ts';
+import { stepKeys } from '../lib/steps.ts';
 
 /**
  * The shape of the content document. Each object matches one Salesforce object, and
