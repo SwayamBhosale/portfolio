@@ -8,7 +8,15 @@
         <apexClass>PortfolioContentApi</apexClass>
         <enabled>true</enabled>
     </classAccesses>
+    <classAccesses>
+        <apexClass>PortfolioPublisher</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
     <description>Edit all portfolio content and publish the site. For the owner only.</description>
+    <externalCredentialPrincipalAccesses>
+        <enabled>true</enabled>
+        <externalCredentialPrincipal>Vercel_Deploy-Deploy_Hook</externalCredentialPrincipal>
+    </externalCredentialPrincipalAccesses>
     <fieldPermissions>
         <editable>true</editable>
         <field>Candidate__c.About__c</field>
@@ -329,6 +337,10 @@
         <field>Skill__c.Tools__c</field>
         <readable>true</readable>
     </fieldPermissions>
+    <flowAccesses>
+        <enabled>true</enabled>
+        <flow>Publish_Portfolio</flow>
+    </flowAccesses>
     <hasActivationRequired>false</hasActivationRequired>
     <label>Portfolio Admin</label>
     <objectPermissions>
