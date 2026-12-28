@@ -13,6 +13,7 @@
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "test": "vitest run",
+    "content:pull": "node --env-file-if-exists=.env scripts/content-pull.ts",
     "content:import": "node scripts/content-import.ts",
     "share-images": "node scripts/share-images.ts",
     "check": "npm run lint && npm run typecheck && npm run test && npm run build && npm run test:e2e",
