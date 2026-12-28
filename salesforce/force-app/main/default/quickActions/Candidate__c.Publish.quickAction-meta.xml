@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Rebuilds the public site with everything that is marked Show on Site.</description>
+    <flowDefinition>Publish_Portfolio</flowDefinition>
+    <label>Publish</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>

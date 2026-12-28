@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Resume_Path__c</fullName>
+    <description>Address of the résumé on the site. The file itself is in the public folder of the site repository.</description>
+    <inlineHelpText>For example /resume.pdf. A new file needs a commit to the site repository first.</inlineHelpText>
+    <label>Résumé Path</label>
+    <length>120</length>
+    <type>Text</type>
+</CustomField>

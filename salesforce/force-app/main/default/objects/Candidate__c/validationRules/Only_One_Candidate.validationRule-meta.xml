@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Only_One_Candidate</fullName>
+    <active>true</active>
+    <description>Keeps the site key fixed. The key is unique, so a second record is not possible.</description>
+    <errorConditionFormula>Site_Key__c &lt;&gt; "main"</errorConditionFormula>
+    <errorDisplayField>Site_Key__c</errorDisplayField>
+    <errorMessage>The site shows one candidate, so the site key must stay "main". Edit the existing record instead.</errorMessage>
+</ValidationRule>

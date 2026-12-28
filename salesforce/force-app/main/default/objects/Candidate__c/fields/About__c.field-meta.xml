@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>About__c</fullName>
+    <description>Paragraphs of the About section, one on each line.</description>
+    <inlineHelpText>Write one paragraph on each line. Empty lines are ignored.</inlineHelpText>
+    <label>About</label>
+    <length>4000</length>
+    <type>LongTextArea</type>
+    <visibleLines>8</visibleLines>
+</CustomField>

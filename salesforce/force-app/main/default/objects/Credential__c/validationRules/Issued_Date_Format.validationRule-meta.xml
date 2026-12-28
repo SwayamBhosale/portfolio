@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Issued_Date_Format</fullName>
+    <active>true</active>
+    <description>Same format as the site expects.</description>
+    <errorConditionFormula>AND(NOT(ISBLANK(Issued_Date__c)), NOT(REGEX(Issued_Date__c, "\\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\\d|3[01]))?)?")))</errorConditionFormula>
+    <errorDisplayField>Issued_Date__c</errorDisplayField>
+    <errorMessage>Use YYYY, YYYY-MM or YYYY-MM-DD, for example 2025-12.</errorMessage>
+</ValidationRule>

@@ -26,3 +26,11 @@ playwright-report/
 *.log
 .idea/
 .vscode/
+
+# Salesforce metadata that holds a secret or belongs to one org. See docs/salesforce-setup.md
+namedCredentials/
+externalClientApps/
+extlClntApp*/
+
+# Exported org data
+salesforce/data/

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Stats_Date__c</fullName>
+    <description>The day the Trailhead numbers were correct. The site shows it next to them.</description>
+    <inlineHelpText>Change this every time you change a number.</inlineHelpText>
+    <label>Stats Date</label>
+    <required>true</required>
+    <type>Date</type>
+</CustomField>

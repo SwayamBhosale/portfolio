@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Intro_Required</fullName>
+    <active>true</active>
+    <description>A long text field cannot be marked as required, so this rule does it.</description>
+    <errorConditionFormula>ISBLANK(Intro__c)</errorConditionFormula>
+    <errorDisplayField>Intro__c</errorDisplayField>
+    <errorMessage>The site needs an intro.</errorMessage>
+</ValidationRule>

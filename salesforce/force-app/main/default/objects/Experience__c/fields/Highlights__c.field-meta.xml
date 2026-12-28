@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Highlights__c</fullName>
+    <description>What was done or achieved, one point on each line.</description>
+    <inlineHelpText>Write one entry on each line. State only facts you may share.</inlineHelpText>
+    <label>Highlights</label>
+    <length>4000</length>
+    <type>LongTextArea</type>
+    <visibleLines>6</visibleLines>
+</CustomField>

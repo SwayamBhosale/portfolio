@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Testing__c</fullName>
+    <description>How it was tested.</description>
+    <inlineHelpText>A normal case, a missing value and a duplicate.</inlineHelpText>
+    <label>Testing</label>
+    <length>4000</length>
+    <type>LongTextArea</type>
+    <visibleLines>4</visibleLines>
+</CustomField>

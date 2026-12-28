@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Limitation__c</fullName>
+    <description>One honest limit of the result.</description>
+    <inlineHelpText>One or two sentences.</inlineHelpText>
+    <label>Limitation</label>
+    <length>4000</length>
+    <type>LongTextArea</type>
+    <visibleLines>4</visibleLines>
+</CustomField>

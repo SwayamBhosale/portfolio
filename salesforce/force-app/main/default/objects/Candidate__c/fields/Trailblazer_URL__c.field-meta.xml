@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Trailblazer_URL__c</fullName>
+    <description>Public Trailblazer profile, where visitors can verify the certifications.</description>
+    <inlineHelpText>Starts with https://</inlineHelpText>
+    <label>Trailblazer URL</label>
+    <type>Url</type>
+</CustomField>

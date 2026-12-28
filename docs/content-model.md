@@ -6,22 +6,29 @@ All text about Swayam comes from one content document. Every source returns the 
 flowchart LR
   setting[CONTENT_SOURCE] --> choose{Source}
   choose -->|local| file[content/portfolio.json]
-  choose -->|salesforce| org[Salesforce, from Day 5]
+  choose -->|salesforce| org[Salesforce content API]
   file --> check[Schema check]
   org --> check
   check -->|valid| pages[Pages]
   check -->|not valid| stop[Build stops and names the field]
 ```
 
-The code is in `site/src/content-source/`: `sources.ts` reads, `schema.ts` checks, `content.ts` prepares and `index.ts` is what pages use.
+The code is in `site/src/content-source/`: `sources.ts` chooses, `salesforce.ts` reads from the org, `schema.ts` checks, `content.ts` prepares and `index.ts` is what pages use.
 
 ## Choosing a source
 
-Set `CONTENT_SOURCE` in the environment or in `site/.env`. Empty means `local`. An unknown name stops the build, because a silent fallback could publish old content. `salesforce` gives a "not built yet" error until Day 5.
+Set `CONTENT_SOURCE` in the environment or in `site/.env`. Empty means `local`. An unknown name stops the build, because a silent fallback could publish old content.
+
+| Build | Source |
+| --- | --- |
+| Production on Vercel | Only `salesforce`. Any other setting stops the build |
+| Preview, automatic checks and local work | `local`, unless it is changed |
+
+The Salesforce source signs in, reads one document and tries again twice after a timeout or a server error. Any other failure stops the build at once. `docs/salesforce-setup.md` explains the setup and the messages.
 
 ## Objects
 
-Each list matches one planned Salesforce object, and field names match in a different style: `lookingFor` becomes `Looking_For__c`.
+Each list matches one Salesforce object, and field names match in a different style: `lookingFor` becomes `Looking_For__c`. The name or title of a record is its standard `Name` field, and `resumeUrl` is `Resume_Path__c`. `PortfolioContentService` turns records into the document, and `import-plan.ts` does the opposite.
 
 | In the document | Salesforce object | Required | Optional |
 | --- | --- | --- | --- |
@@ -33,10 +40,11 @@ Each list matches one planned Salesforce object, and field names match in a diff
 | `decisions` | `Decision__c` | project, question, choice, reason | options, cost, effect |
 | `projectItems` | `Project_Item__c` | project, type, text, then imageKey for a picture or caption for a Detail | caption, and imageKey for a Step |
 
-- **Children:** a decision or item names its project by `slug`. In Salesforce this is a master-detail or lookup field, with the slug as the external ID.
-- **Order:** the order in the document is the order on the page. In Salesforce this is `Sort_Order__c`.
+- **Children:** a decision or item names its project by `slug`. In Salesforce this is a master-detail field, and the slug is an external ID. Details of a hidden project are never returned.
+- **Order:** the order in the document is the order on the page. In Salesforce this is `Sort_Order__c`, lowest first.
 - **Dates:** `2025`, `2025-12` and `2025-11-24` are all valid, and the page shows only what is known. A Salesforce date field always needs a day, so these are text fields with a validation rule.
-- **Lists of text:** in Salesforce these are long text fields with one entry on each line.
+- **Lists of text:** in Salesforce these are long text fields with one entry on each line. An option of a decision is written as `Name | for and against`.
+- **One candidate:** `Site_Key__c` is unique and always `main`, so a second candidate cannot be saved.
 - **Image keys:** each key names a file in this repository, so a new image needs a commit.
 
 ## Project pages
@@ -83,4 +91,4 @@ Empty text, `SKIP`, `[FILL: ...]`, `[YOUR ...]` and text that is only a note in 
 
 An unknown field name also stops the build. Otherwise a misspelt optional field would hide content without anyone noticing.
 
-`showOnSite: false` keeps a whole record off the site. It does not make the record private, because the file is in the repository. Never put client names or internal details in it.
+`showOnSite: false` keeps a whole record off the site. It does not make the record private, because the file is in the repository. In Salesforce the same switch is `Show_on_Site__c`, and it is off for a new record. Never put client names or internal details in either.

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Team__c</fullName>
+    <description>Who worked on it, by role and not by name.</description>
+    <inlineHelpText>For example: Two developers and a tester</inlineHelpText>
+    <label>Team</label>
+    <length>255</length>
+    <type>Text</type>
+</CustomField>

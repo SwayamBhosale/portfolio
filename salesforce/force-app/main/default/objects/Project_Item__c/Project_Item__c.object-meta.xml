@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>A short entry on a project page: a goal, a piece of work, a step, a detail, a screen or something that was delivered.</description>
+    <enableReports>false</enableReports>
+    <enableSearch>true</enableSearch>
+    <externalSharingModel>ControlledByParent</externalSharingModel>
+    <label>Project Item</label>
+    <nameField>
+        <displayFormat>I-{0000}</displayFormat>
+        <label>Item Number</label>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>Project Items</pluralLabel>
+    <sharingModel>ControlledByParent</sharingModel>
+    <startsWith>Consonant</startsWith>
+</CustomObject>

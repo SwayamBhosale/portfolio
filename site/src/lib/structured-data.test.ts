@@ -3,7 +3,7 @@ import { loadContent } from '../content-source';
 import { personData, toScriptJson } from './structured-data';
 
 it('describes the person with facts from the content', async () => {
-  const content = await loadContent('local');
+  const content = await loadContent({ CONTENT_SOURCE: 'local' });
   const data = personData(content, new URL('https://example.com'));
 
   expect(data).toMatchObject({
@@ -18,7 +18,7 @@ it('describes the person with facts from the content', async () => {
 });
 
 it('leaves out the employer when there is no current job', async () => {
-  const content = await loadContent('local');
+  const content = await loadContent({ CONTENT_SOURCE: 'local' });
   expect(
     personData({ ...content, experience: [] }, new URL('https://example.com')),
   ).not.toHaveProperty('worksFor');

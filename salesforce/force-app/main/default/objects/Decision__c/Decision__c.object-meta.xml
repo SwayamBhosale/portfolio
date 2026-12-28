@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>A design decision on a project page: the question, the options, the choice and the reason.</description>
+    <enableReports>false</enableReports>
+    <enableSearch>true</enableSearch>
+    <externalSharingModel>ControlledByParent</externalSharingModel>
+    <label>Decision</label>
+    <nameField>
+        <displayFormat>D-{0000}</displayFormat>
+        <label>Decision Number</label>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>Decisions</pluralLabel>
+    <sharingModel>ControlledByParent</sharingModel>
+    <startsWith>Consonant</startsWith>
+</CustomObject>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Icon_Key__c</fullName>
+    <description>Names a drawing in the site repository, used for a Strength. The drawing itself is not stored in Salesforce.</description>
+    <inlineHelpText>Needed for a Strength. A new image needs a commit to the site repository first.</inlineHelpText>
+    <label>Icon Key</label>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>plug</fullName>
+                <default>false</default>
+                <label>plug</label>
+            </value>
+            <value>
+                <fullName>code</fullName>
+                <default>false</default>
+                <label>code</label>
+            </value>
+            <value>
+                <fullName>flow</fullName>
+                <default>false</default>
+                <label>flow</label>
+            </value>
+            <value>
+                <fullName>chat</fullName>
+                <default>false</default>
+                <label>chat</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

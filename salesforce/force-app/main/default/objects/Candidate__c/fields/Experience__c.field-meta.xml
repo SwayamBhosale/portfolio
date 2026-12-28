@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Experience__c</fullName>
+    <description>Length of experience in words.</description>
+    <inlineHelpText>For example: 2 years</inlineHelpText>
+    <label>Experience</label>
+    <length>60</length>
+    <type>Text</type>
+</CustomField>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Result_Measure__c</fullName>
+    <description>What the two values measure.</description>
+    <inlineHelpText>For example: minutes to fill in one form</inlineHelpText>
+    <label>Result Measure</label>
+    <length>255</length>
+    <type>Text</type>
+</CustomField>

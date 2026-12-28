@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Intro__c</fullName>
+    <description>Paragraph below the headline.</description>
+    <inlineHelpText>Two sentences are enough. Required.</inlineHelpText>
+    <label>Intro</label>
+    <length>4000</length>
+    <type>LongTextArea</type>
+    <visibleLines>4</visibleLines>
+</CustomField>

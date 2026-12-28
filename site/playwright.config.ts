@@ -27,13 +27,15 @@ export default defineConfig({
   webServer: [
     {
       command: `npm run build && node e2e/server.ts dist ${port}`,
+      // The tests check the site and not the content, so they never depend on Salesforce.
+      env: { CONTENT_SOURCE: 'local' },
       port,
       reuseExistingServer: false,
     },
     {
       // The same site with the internal styleguide, which a production build leaves out.
       command: `npm run build -- --outDir dist-styleguide && node e2e/server.ts dist-styleguide ${styleguidePort}`,
-      env: { STYLEGUIDE: 'true' },
+      env: { CONTENT_SOURCE: 'local', STYLEGUIDE: 'true' },
       port: styleguidePort,
       reuseExistingServer: false,
     },

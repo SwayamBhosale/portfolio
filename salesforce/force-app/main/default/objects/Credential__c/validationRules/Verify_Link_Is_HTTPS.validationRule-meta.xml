@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Verify_Link_Is_HTTPS</fullName>
+    <active>true</active>
+    <description>The site accepts only https links.</description>
+    <errorConditionFormula>AND(NOT(ISBLANK(Verify_URL__c)), NOT(BEGINS(Verify_URL__c, "https://")))</errorConditionFormula>
+    <errorDisplayField>Verify_URL__c</errorDisplayField>
+    <errorMessage>Links must start with https://</errorMessage>
+</ValidationRule>

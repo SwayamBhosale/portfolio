@@ -8,7 +8,7 @@ import {
   type Project,
   type ProjectItem,
   type Skill,
-} from './schema';
+} from './schema.ts';
 
 export interface ProjectWithDetails extends Project {
   decisions: Decision[];

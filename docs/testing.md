@@ -8,7 +8,7 @@ Run everything from `site/` with `npm run check`. The first time, also run `npx 
 | --- | --- |
 | `npm run lint` | The code follows the lint rules and is formatted |
 | `npm run typecheck` | TypeScript and Astro files have no type errors |
-| `npm run test` | The content file is valid, and content rules, dates and navigation work |
+| `npm run test` | The content file is valid, content rules, dates and navigation work, and the Salesforce source and import handle failures |
 | `npm run build` | The site can be built for production |
 | `npm run test:e2e` | The built pages work in a real browser |
 
@@ -27,6 +27,13 @@ The browser tests use two builds: the production site, and the same site with th
 - **Navigation** tests cover the current section in the header, and the phone menu: focus stays out of the page behind it, Escape and the button close it, focus returns, and links work. They also cover the header without JavaScript.
 
 An automatic accessibility check finds only some problems. Keyboard, zoom and screen reader checks are also done by hand on Day 7.
+
+## Apex tests
+
+The automatic checks on GitHub have no access to the org, so Apex tests run with every deployment. The command is in `docs/salesforce-setup.md`, and a failed test cancels the deployment.
+
+- **Content API:** visible and hidden records, the details of a hidden project, order, an empty org, a user without access, and proof that the integration user cannot change anything.
+- **Publish:** Vercel accepts, refuses or cannot be reached, one build for several requests, a time that cannot be saved, and the hook address never appears in a message.
 
 ## Lighthouse
 

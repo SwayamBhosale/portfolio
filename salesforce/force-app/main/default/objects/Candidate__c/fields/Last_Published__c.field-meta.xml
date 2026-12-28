@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Last_Published__c</fullName>
+    <description>When Vercel last accepted a request to rebuild the site. Set by the Publish action. It does not prove that the build finished.</description>
+    <inlineHelpText>Set by Publish. The site is updated when the build in Vercel finishes.</inlineHelpText>
+    <label>Last Published</label>
+    <type>DateTime</type>
+</CustomField>

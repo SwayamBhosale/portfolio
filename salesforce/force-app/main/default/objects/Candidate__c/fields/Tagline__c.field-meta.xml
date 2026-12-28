@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Tagline__c</fullName>
+    <description>Short description used next to the name and on the sharing image.</description>
+    <inlineHelpText>A few words. The sharing image is a file, so after a change also run npm run share-images.</inlineHelpText>
+    <label>Tagline</label>
+    <length>120</length>
+    <required>true</required>
+    <type>Text</type>
+</CustomField>

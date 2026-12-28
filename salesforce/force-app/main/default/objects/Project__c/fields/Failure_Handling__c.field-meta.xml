@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Failure_Handling__c</fullName>
+    <description>What happens when the solution fails.</description>
+    <inlineHelpText>Retries, logs, alerts and who fixes it.</inlineHelpText>
+    <label>Failure Handling</label>
+    <length>4000</length>
+    <type>LongTextArea</type>
+    <visibleLines>4</visibleLines>
+</CustomField>
