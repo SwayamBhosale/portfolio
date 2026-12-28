@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Options__c</fullName>
+    <description>The options that were compared, one on each line, as "Name | for and against".</description>
+    <inlineHelpText>One option on each line: Name | what speaks for and against it. The part after the line is optional.</inlineHelpText>
+    <label>Options</label>
+    <length>4000</length>
+    <type>LongTextArea</type>
+    <visibleLines>5</visibleLines>
+</CustomField>

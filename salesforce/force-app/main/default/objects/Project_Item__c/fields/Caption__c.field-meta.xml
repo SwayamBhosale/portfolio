@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Caption__c</fullName>
+    <description>Line below a screen, explanation of a step, or the text of a detail.</description>
+    <inlineHelpText>Needed for a Detail.</inlineHelpText>
+    <label>Caption</label>
+    <length>4000</length>
+    <type>LongTextArea</type>
+    <visibleLines>4</visibleLines>
+</CustomField>

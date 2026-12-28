@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Result_Has_Both_Values</fullName>
+    <active>true</active>
+    <description>The site compares the two values, so one alone would be hidden without anyone noticing.</description>
+    <errorConditionFormula>ISBLANK(Result_Before__c) &lt;&gt; ISBLANK(Result_After__c)</errorConditionFormula>
+    <errorMessage>Fill in both Result Before and Result After, or neither.</errorMessage>
+</ValidationRule>

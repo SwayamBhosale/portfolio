@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Screen_Needs_Image</fullName>
+    <active>true</active>
+    <description>A screen without a picture stops the site build.</description>
+    <errorConditionFormula>AND(ISBLANK(Image_Key__c), OR(ISPICKVAL(Type__c, "Screen"), ISPICKVAL(Type__c, "Before screen"), ISPICKVAL(Type__c, "After screen")))</errorConditionFormula>
+    <errorDisplayField>Image_Key__c</errorDisplayField>
+    <errorMessage>A screen needs an image key.</errorMessage>
+</ValidationRule>

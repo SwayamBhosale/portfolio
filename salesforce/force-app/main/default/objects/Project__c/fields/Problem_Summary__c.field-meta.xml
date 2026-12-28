@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Problem_Summary__c</fullName>
+    <description>The problem in one or two sentences, shown under "In short".</description>
+    <inlineHelpText>One or two sentences.</inlineHelpText>
+    <label>Problem Summary</label>
+    <length>4000</length>
+    <type>LongTextArea</type>
+    <visibleLines>4</visibleLines>
+</CustomField>

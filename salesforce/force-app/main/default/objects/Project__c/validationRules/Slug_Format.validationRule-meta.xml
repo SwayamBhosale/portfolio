@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Slug_Format</fullName>
+    <active>true</active>
+    <description>The slug becomes part of a web address.</description>
+    <errorConditionFormula>NOT(REGEX(Slug__c, "[a-z0-9]+(-[a-z0-9]+)*"))</errorConditionFormula>
+    <errorDisplayField>Slug__c</errorDisplayField>
+    <errorMessage>Use lowercase words joined by hyphens, for example partner-signup.</errorMessage>
+</ValidationRule>

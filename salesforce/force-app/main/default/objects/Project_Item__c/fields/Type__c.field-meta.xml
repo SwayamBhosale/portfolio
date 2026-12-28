@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Type__c</fullName>
+    <description>Decides where on the project page the item appears.</description>
+    <inlineHelpText>A project has one Before screen and one After screen, or neither.</inlineHelpText>
+    <label>Type</label>
+    <required>true</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Goal</fullName>
+                <default>false</default>
+                <label>Goal</label>
+            </value>
+            <value>
+                <fullName>My work</fullName>
+                <default>false</default>
+                <label>My work</label>
+            </value>
+            <value>
+                <fullName>Others' work</fullName>
+                <default>false</default>
+                <label>Others' work</label>
+            </value>
+            <value>
+                <fullName>Step</fullName>
+                <default>false</default>
+                <label>Step</label>
+            </value>
+            <value>
+                <fullName>Detail</fullName>
+                <default>false</default>
+                <label>Detail</label>
+            </value>
+            <value>
+                <fullName>Before screen</fullName>
+                <default>false</default>
+                <label>Before screen</label>
+            </value>
+            <value>
+                <fullName>After screen</fullName>
+                <default>false</default>
+                <label>After screen</label>
+            </value>
+            <value>
+                <fullName>Screen</fullName>
+                <default>false</default>
+                <label>Screen</label>
+            </value>
+            <value>
+                <fullName>Delivered</fullName>
+                <default>false</default>
+                <label>Delivered</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

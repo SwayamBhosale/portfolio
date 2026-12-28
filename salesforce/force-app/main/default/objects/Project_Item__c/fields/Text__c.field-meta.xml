@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Text__c</fullName>
+    <description>The text itself. For a screen it describes the picture to people who cannot see it. For a step or detail it is the name or heading.</description>
+    <inlineHelpText>For a screen, describe what the picture shows. For a step or detail, write its name. Required.</inlineHelpText>
+    <label>Text</label>
+    <length>4000</length>
+    <type>LongTextArea</type>
+    <visibleLines>4</visibleLines>
+</CustomField>

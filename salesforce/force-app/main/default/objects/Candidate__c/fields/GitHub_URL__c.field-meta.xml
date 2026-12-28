@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>GitHub_URL__c</fullName>
+    <description>Public GitHub profile.</description>
+    <inlineHelpText>Starts with https://</inlineHelpText>
+    <label>GitHub URL</label>
+    <type>Url</type>
+</CustomField>

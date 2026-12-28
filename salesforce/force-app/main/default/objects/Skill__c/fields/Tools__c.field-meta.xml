@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Tools__c</fullName>
+    <description>Tool names for a Tools row, one on each line. Not used for a Strength.</description>
+    <inlineHelpText>Needed for Tools. Write one entry on each line.</inlineHelpText>
+    <label>Tools</label>
+    <length>4000</length>
+    <type>LongTextArea</type>
+    <visibleLines>4</visibleLines>
+</CustomField>

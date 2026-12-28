@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Detail_Needs_Caption</fullName>
+    <active>true</active>
+    <description>The text of a detail is only its heading.</description>
+    <errorConditionFormula>AND(ISPICKVAL(Type__c, "Detail"), ISBLANK(Caption__c))</errorConditionFormula>
+    <errorDisplayField>Caption__c</errorDisplayField>
+    <errorMessage>A detail needs a caption, which is the text that opens below its heading.</errorMessage>
+</ValidationRule>

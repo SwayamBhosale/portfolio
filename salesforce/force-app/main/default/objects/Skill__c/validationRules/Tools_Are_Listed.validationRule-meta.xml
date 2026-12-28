@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Tools_Are_Listed</fullName>
+    <active>true</active>
+    <description>A hidden record may be an unfinished draft. A visible one must be complete, or the site build would fail.</description>
+    <errorConditionFormula>AND(Show_on_Site__c, ISPICKVAL(Type__c, "Tools"), ISBLANK(Tools__c))</errorConditionFormula>
+    <errorDisplayField>Tools__c</errorDisplayField>
+    <errorMessage>List at least one tool before this can be shown.</errorMessage>
+</ValidationRule>

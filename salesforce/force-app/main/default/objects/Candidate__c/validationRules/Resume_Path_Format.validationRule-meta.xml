@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Resume_Path_Format</fullName>
+    <active>true</active>
+    <description>The résumé is a file of the site itself, never a link to another site.</description>
+    <errorConditionFormula>AND(NOT(ISBLANK(Resume_Path__c)), NOT(REGEX(Resume_Path__c, "/[A-Za-z0-9_-]+\\.pdf")))</errorConditionFormula>
+    <errorDisplayField>Resume_Path__c</errorDisplayField>
+    <errorMessage>Use a path such as /resume.pdf</errorMessage>
+</ValidationRule>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Start_Date__c</fullName>
+    <description>First day, month or year. Text, because a date field always needs a day and often only the month or year is known.</description>
+    <inlineHelpText>Use YYYY, YYYY-MM or YYYY-MM-DD. The site shows only the part you know.</inlineHelpText>
+    <label>Start Date</label>
+    <length>10</length>
+    <type>Text</type>
+</CustomField>

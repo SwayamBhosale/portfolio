@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Numbers_Not_Negative</fullName>
+    <active>true</active>
+    <description>Trailhead totals can never be below zero.</description>
+    <errorConditionFormula>OR(Badges__c &lt; 0, Points__c &lt; 0, Superbadges__c &lt; 0, Trails__c &lt; 0)</errorConditionFormula>
+    <errorMessage>Badges, points, superbadges and trails cannot be negative.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Question__c</fullName>
+    <description>The question that had to be answered.</description>
+    <inlineHelpText>For example: Send each change as it happens, or sync on a schedule?</inlineHelpText>
+    <label>Question</label>
+    <length>255</length>
+    <required>true</required>
+    <type>Text</type>
+</CustomField>
