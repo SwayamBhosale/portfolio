@@ -1,0 +1,15 @@
+# Local files that are not metadata
+**/.eslintrc.json
+**/jsconfig.json
+**/tsconfig.json
+**/__tests__/**
+
+# Set up by hand, see docs/salesforce-setup.md. The named credential holds the deploy hook
+# address, which is a secret. The external client app belongs to one org.
+**/namedCredentials/**
+**/externalClientApps/**
+**/extlClntApp*/**
+
+# Not managed here. A retrieve would bring in settings of the org that this project does not need.
+**/profiles/**
+**/appMenus/**
