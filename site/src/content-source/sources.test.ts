@@ -19,4 +19,17 @@ describe('CONTENT_SOURCE', () => {
       'must be one of: local, salesforce',
     );
   });
+
+  it.each([undefined, 'local'])('stops a production build when it is %j', (setting) => {
+    expect(() => chooseSource({ CONTENT_SOURCE: setting, VERCEL_ENV: 'production' })).toThrow(
+      'a production build must use salesforce',
+    );
+  });
+
+  it('lets previews use the local file', () => {
+    expect(chooseSource({ VERCEL_ENV: 'preview' })).toBe('local');
+    expect(chooseSource({ CONTENT_SOURCE: 'salesforce', VERCEL_ENV: 'production' })).toBe(
+      'salesforce',
+    );
+  });
 });
