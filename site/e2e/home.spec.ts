@@ -263,7 +263,8 @@ test.describe('with reduced motion', () => {
     const hidden = await page.locator('main :is(h1, h2, h3, p, li, dt, a)').evaluateAll((all) =>
       all
         // The details of a closed card are opened with its plus button.
-        .filter((element) => !element.closest('[aria-hidden], .details'))
+        // Messages of the contact form are hidden until there is something to say.
+        .filter((element) => !element.closest('[aria-hidden], .details, [hidden]'))
         .filter((element) => !element.checkVisibility({ opacityProperty: true }))
         .map(({ textContent }) => textContent),
     );

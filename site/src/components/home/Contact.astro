@@ -5,13 +5,16 @@ import Button from '../Button.astro';
 import Postbox from '../illustrations/Postbox.astro';
 import NavLink from '../NavLink.astro';
 import SectionHeading from '../SectionHeading.astro';
+import ContactForm from './ContactForm.astro';
 import Knot from './Knot.astro';
 
 interface Props {
   candidate: Candidate;
+  /** Off when messages cannot reach Salesforce. The email address is always shown. */
+  form: boolean;
 }
 
-const { candidate } = Astro.props;
+const { candidate, form } = Astro.props;
 const profiles = profileLinks(candidate);
 ---
 
@@ -23,8 +26,13 @@ const profiles = profileLinks(candidate);
       <p class="lead" data-enter="rise">
         {candidate.contactText}
       </p>
+      {form && <ContactForm email={candidate.email} />}
       <div class="actions" data-enter="rise">
-        <Button href={`mailto:${candidate.email}`} variant="accent" size="large">
+        <Button
+          href={`mailto:${candidate.email}`}
+          variant={form ? 'secondary' : 'accent'}
+          size="large"
+        >
           {candidate.email}
         </Button>
         {candidate.resumeUrl && (

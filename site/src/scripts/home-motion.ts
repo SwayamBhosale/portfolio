@@ -1,6 +1,6 @@
 import { runOnScroll } from './frame-loop';
 import { canMove, easing } from './motion';
-import { watch } from './on-screen';
+import { onFirstEntry, watch } from './on-screen';
 
 const hasNoMouse = window.matchMedia('(hover: none)');
 
@@ -36,8 +36,10 @@ export function setUpWalker(walker: SVGGElement, trail: HTMLElement): void {
   });
 }
 
-/** At the end of the page the packet drops in, the flag goes up and the kingfisher hops. */
+/** The packet drops in, the flag goes up and the kingfisher hops. */
 function deliver(postbox: Element): void {
+  // A sent message and the end of the page can both ask for it at the same moment.
+  if (!canMove() || postbox.getAnimations({ subtree: true }).length > 0) return;
   const packet = postbox.querySelector('.postbox-packet');
   const flag = postbox.querySelector('.postbox-flag');
   const bird = postbox.querySelector('.kingfisher');
@@ -70,6 +72,14 @@ function deliver(postbox: Element): void {
   });
 }
 
+/** After a message was sent. On a phone the postbox is further down, so it waits for the visitor. */
+export function deliverOnSight(postbox: Element): void {
+  onFirstEntry(postbox, () => {
+    deliver(postbox);
+  });
+}
+
+/** Plays the delivery at the end of the page. */
 export function setUpDelivery(postbox: Element): void {
   let delivered = false;
   runOnScroll(() => {
@@ -77,7 +87,7 @@ export function setUpDelivery(postbox: Element): void {
     const progress = distance > 0 ? window.scrollY / distance : 0;
     if (progress > 0.97 && !delivered) {
       delivered = true;
-      if (canMove()) deliver(postbox);
+      deliver(postbox);
     }
     // Far enough away that the visitor can see it again on the way back.
     if (progress < 0.8) delivered = false;
