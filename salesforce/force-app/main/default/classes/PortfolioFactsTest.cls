@@ -143,13 +143,15 @@ private class PortfolioFactsTest {
     }
 
     private static String factsFor(String name) {
+        PortfolioFacts.Request request = new PortfolioFacts.Request();
+        request.caller = 'Test';
         List<PortfolioFacts.Result> results;
         System.runAs(findUser(name)) {
             Test.startTest();
-            results = PortfolioFacts.getFacts();
+            results = PortfolioFacts.getFacts(new List<PortfolioFacts.Request>{ request, request });
             Test.stopTest();
         }
-        Assert.areEqual(1, results.size());
+        Assert.areEqual(2, results.size(), 'One result for each request');
         return results[0].facts;
     }
 

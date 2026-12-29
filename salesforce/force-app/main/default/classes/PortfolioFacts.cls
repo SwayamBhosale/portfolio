@@ -1,8 +1,18 @@
 /**
  * The only action of the assistant. It returns the facts that the public site already shows, as
- * plain text, and can change nothing. It takes no input, so nothing a visitor types reaches a query.
+ * plain text, and can change nothing. Nothing a visitor types reaches it.
  */
 public with sharing class PortfolioFacts {
+    /** An agent accepts only actions with an input. This one is a fixed text in the agent script. */
+    public class Request {
+        @InvocableVariable(
+            label='Caller'
+            description='The name of the agent that asks. It appears only in the error log.'
+            required=true
+        )
+        public String caller;
+    }
+
     public class Result {
         @InvocableVariable(
             label='Facts'
@@ -15,16 +25,21 @@ public with sharing class PortfolioFacts {
         label='Get Portfolio Facts'
         description='Returns every public fact about Swayam Bhosale and the work: role, location, experience, certifications, skills, projects and contact details. Use it for every question about Swayam.'
     )
-    public static List<Result> getFacts() {
+    public static List<Result> getFacts(List<Request> requests) {
         Result result = new Result();
         try {
             result.facts = describe(PortfolioContentService.build());
         } catch (QueryException error) {
             // The message names objects and fields, so it goes to the log and not to a visitor.
-            System.debug(LoggingLevel.ERROR, error.getMessage());
+            System.debug(LoggingLevel.ERROR, requests[0].caller + ': ' + error.getMessage());
             result.facts = 'The facts cannot be read at the moment.';
         }
-        return new List<Result>{ result };
+        // Salesforce expects one result for each request, and the facts are the same for all of them.
+        List<Result> results = new List<Result>();
+        for (Integer index = 0; index < requests.size(); index++) {
+            results.add(result);
+        }
+        return results;
     }
 
     private static String describe(PortfolioContentService.Document content) {
