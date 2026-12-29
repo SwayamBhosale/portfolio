@@ -39,6 +39,7 @@ export default defineConfig({
       SALESFORCE_DOMAIN: '',
       SALESFORCE_CLIENT_ID: '',
       SALESFORCE_CLIENT_SECRET: '',
+      AGENT_ENABLED: 'true',
       AGENT_CLIENT_ID: '',
       AGENT_CLIENT_SECRET: '',
       AGENT_ID: '',

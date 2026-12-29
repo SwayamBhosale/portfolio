@@ -7,6 +7,7 @@ import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import SearchTags from '../components/SearchTags.astro';
 import { getContent, type Candidate } from '../content-source';
+import { isOn } from '../lib/features';
 import type { Section } from '../lib/navigation';
 import { pageTitle } from '../lib/page-title';
 import { toScriptJson } from '../lib/structured-data';
@@ -41,6 +42,8 @@ const {
   candidate = (await getContent()).candidate,
 } = Astro.props;
 const title = pageTitle(candidate, page);
+// Not on the 404 page, which has no sections. It should only show the way back.
+const assistant = sections.length > 0 && isOn(process.env, 'AGENT_ENABLED');
 ---
 
 <!doctype html>
@@ -74,7 +77,7 @@ const title = pageTitle(candidate, page);
       <slot />
     </main>
     <Footer candidate={candidate} notice={notice} links={footerLinks} />
-    {sections.length > 0 && <Assistant email={candidate.email} />}
+    {assistant && <Assistant email={candidate.email} />}
   </body>
 </html>
 

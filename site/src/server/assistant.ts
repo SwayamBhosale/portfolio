@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { z } from 'astro/zod';
 import { questionLimit } from '../lib/assistant';
+import { isOn } from '../lib/features';
 import { readConnection, request, signIn, type Environment } from '../salesforce/client';
 import { answer, logFailure, readInput } from './endpoint';
 import { seal, unseal, type Session } from './session';
@@ -72,6 +73,7 @@ export async function handleStart(
   env: Environment,
   send: typeof fetch = fetch,
 ): Promise<Response> {
+  if (!isOn(env, 'AGENT_ENABLED')) return answer(503, { error: 'unavailable' });
   const result = await readInput(incoming, startSchema, bodyLimit);
   if ('refusal' in result) return result.refusal;
 
@@ -109,6 +111,7 @@ export async function handleMessage(
   env: Environment,
   send: typeof fetch = fetch,
 ): Promise<Response> {
+  if (!isOn(env, 'AGENT_ENABLED')) return answer(503, { error: 'unavailable' });
   const result = await readInput(incoming, messageSchema, bodyLimit);
   if ('refusal' in result) return result.refusal;
 
@@ -153,6 +156,7 @@ export async function handleEnd(
   env: Environment,
   send: typeof fetch = fetch,
 ): Promise<Response> {
+  if (!isOn(env, 'AGENT_ENABLED')) return answer(503, { error: 'unavailable' });
   const result = await readInput(incoming, endSchema, bodyLimit);
   if ('refusal' in result) return result.refusal;
 

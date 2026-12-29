@@ -5,7 +5,7 @@ import type { Environment } from '../salesforce/client';
  * "true", and the site is complete without it. A change needs a new deployment, because the pages
  * are built with it.
  */
-export type FeatureSwitch = 'CONTACT_ENABLED';
+export type FeatureSwitch = 'CONTACT_ENABLED' | 'AGENT_ENABLED';
 
 export function isOn(env: Environment, name: FeatureSwitch): boolean {
   const setting = env[name]?.trim() || 'false';

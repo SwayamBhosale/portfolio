@@ -4,6 +4,7 @@ import { seal, sessionLifetime, unseal } from './session';
 import { post, salesforce, signedIn } from './testing';
 
 const env = {
+  AGENT_ENABLED: 'true',
   SALESFORCE_DOMAIN: 'example.my.salesforce.com',
   AGENT_CLIENT_ID: 'the-client-id',
   AGENT_CLIENT_SECRET: 'the-client-secret',
@@ -171,4 +172,18 @@ describe('when Salesforce fails', () => {
     expect(response.status).toBe(502);
     expect(await response.json()).toEqual({ error: 'unavailable' });
   });
+});
+
+it('answers nothing and calls nobody when the assistant is off', async () => {
+  const send = salesforce();
+  const off = { ...env, AGENT_ENABLED: 'false' };
+
+  const responses = await Promise.all([
+    handleStart(post({}), off, send),
+    handleMessage(ask(), off, send),
+    handleEnd(post({ session: reference() }), off, send),
+  ]);
+
+  expect(responses.map(({ status }) => status)).toEqual([503, 503, 503]);
+  expect(send).not.toHaveBeenCalled();
 });
