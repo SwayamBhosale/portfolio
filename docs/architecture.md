@@ -72,7 +72,11 @@ sequenceDiagram
   SF->>Owner: Sends an email
 ```
 
-The event separates receiving a message from handling it. The visitor does not wait for the record or the email.
+- The event separates receiving a message from handling it. The visitor does not wait for the record or the email.
+- The user of the endpoint may publish this one event. It cannot read messages, not even its own.
+- The record is saved before the email is sent, so a failed email never loses a message. The record is marked when Salesforce reports the failure.
+- The form has a field that people cannot see. A program that fills it in gets a success answer, and nothing is sent.
+- The endpoint does not try again after a failure, because the message could then arrive twice.
 
 ## Assistant flow
 
@@ -82,18 +86,26 @@ sequenceDiagram
   participant API as Assistant endpoints
   participant Agent as Agentforce agent
   participant Action as Portfolio facts action
-  Visitor->>API: Opens the chat
+  Visitor->>API: Asks the first question
   API->>Agent: Starts a session
-  API-->>Visitor: Returns a signed, short-lived reference
-  Visitor->>API: Sends a question
+  API-->>Visitor: Returns an encrypted, short-lived reference
+  Visitor->>API: Sends the question with the reference
   API->>Agent: Passes it on
-  Agent->>Action: Asks for public facts
+  Agent->>Action: Loads the public facts, once per session
   Action-->>Agent: Returns public facts only
   Agent-->>API: Answers
   API-->>Visitor: Shows the answer as plain text
 ```
 
-The browser never receives the Salesforce token or the real session ID.
+- The browser never receives the Salesforce token or the real session ID. The reference is encrypted with a key that only the server has, and it stops working after 30 minutes.
+- The server stores nothing. Two requests of one visitor can reach different servers, so the reference carries what the next one needs.
+- A session starts with the first question and not when the panel opens, so a curious click costs nothing.
+- The facts are loaded by the agent script itself and not when the model decides to, so there is no answer without them.
+- Questions are not written to the log of the endpoint. Salesforce keeps conversations according to the settings of the org.
+
+## Feature switches
+
+`CONTACT_ENABLED` and `AGENT_ENABLED` are off unless they are `true`. Both are read during the build, which leaves the form or the button out, and by the endpoints, which then answer 503. A change therefore needs a new deployment. The email address is in the page in every case.
 
 ## Trust boundaries
 
@@ -135,7 +147,8 @@ Secrets are kept in Vercel environment variables, Salesforce Setup and a local `
 | Content that is not valid | The last good site | A failed build that names the field |
 | The deploy hook | The last good site | An error on the Publish screen |
 | The contact event | An error, their text kept, and an email address | An error in the endpoint log, without the message text |
-| The contact flow, after the event is accepted | A success message | A flow error email. The message must be recovered from the event |
-| The assistant, or its allowance runs out | The rest of the site and an email address | The assistant can be switched off |
+| The contact flow, after the event is accepted | A success message | A flow error email, or nothing when the subscription is stuck. `docs/salesforce-setup.md` shows how to check it |
+| The email about a message | A success message | The record. It is marked as "Email failed" unless Salesforce dropped the email without an error |
+| The assistant, or its allowance runs out | Their question kept, an email address, and the rest of the site | An error in the endpoint log, without the question. The assistant can be switched off |
 | JavaScript in the browser | All content, without animation | Nothing |
 | Vercel | The site is unavailable | An outage that can only be waited out |

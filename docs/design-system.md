@@ -75,6 +75,14 @@ Everything is visible in the HTML. Motion plays on top of it, so a script that f
 - **Comparison:** a range input lies over the two pictures, so mouse, touch and keyboard work without extra code. Without JavaScript both pictures are shown.
 - To see every section, open `/styleguide/project`. It is a sample project and, like the styleguide, it is not in a production build.
 
+## Contact form and assistant
+
+- **Contact form:** a mistake is explained next to its field, and the first one gets the focus. The text stays until the message was accepted. Then the confirmation takes the place of the form, gets the focus, and the kingfisher delivers the packet to the postbox.
+- **Assistant:** a button in the corner of the home page and the project pages opens a modal `<dialog>`, so the browser keeps the focus inside, closes it on Escape and returns the focus. On a phone it fills the screen. The footer has extra room at its end, so the button never covers text that cannot be scrolled away.
+- While the answer is on its way, the packet travels along a wire. With reduced motion it rests, and a screen reader hears "Carrying your question." in both cases.
+- Orange marks a mistake or a failure only as a border. The text is always navy.
+- Both are left out of the page when they are turned off. See `docs/architecture.md`.
+
 ## Page transition
 
 The colour of a project card grows into the top of its page. The browser moves between two normal pages, so there is no client router.
