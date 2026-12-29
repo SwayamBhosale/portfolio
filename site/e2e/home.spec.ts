@@ -139,16 +139,22 @@ test.describe('opening', () => {
       document.adoptedStyleSheets = [held];
     });
 
-  /** Lets the opening go and returns how long it takes at its present speed. */
+  /**
+   * Returns how long the held opening will take at its present speed. It is not timed with a clock,
+   * because that would also measure how busy the computer is.
+   */
   const openingTime = (page: Page) =>
     page.evaluate(async () => {
-      const start = performance.now();
-      document.adoptedStyleSheets = [];
       const steps = (
         document.querySelector('.hero')?.getAnimations({ subtree: true }) ?? []
       ).filter(({ effect }) => Number(effect?.getComputedTiming().duration) < 5000);
-      await Promise.all(steps.map(({ finished }) => finished));
-      return performance.now() - start;
+      // A new speed counts only from the moment the animation is ready.
+      await Promise.all(steps.map(({ ready }) => ready));
+      const times = steps.map(
+        ({ effect, currentTime, playbackRate }) =>
+          (Number(effect?.getComputedTiming().endTime) - Number(currentTime)) / playbackRate,
+      );
+      return Math.max(...times);
     });
 
   test('shows the main text from the first frame', async ({ page }) => {
@@ -185,7 +191,7 @@ test.describe('opening', () => {
 
     await page.mouse.wheel(0, 100);
 
-    expect(await openingTime(page)).toBeLessThan(2000);
+    await expect.poll(() => openingTime(page)).toBeLessThan(2000);
   });
 });
 
