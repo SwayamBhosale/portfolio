@@ -4,3 +4,4 @@ dist-styleguide/
 test-results/
 playwright-report/
 package-lock.json
+.vercel/

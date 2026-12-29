@@ -23,21 +23,25 @@ export default defineConfig({
     // 360 px is the narrowest width the site supports.
     { name: 'phone', use: { ...devices['Pixel 7'], viewport: { width: 360, height: 740 } } },
   ],
-  // Both build first, so the tests never run against an old build.
-  webServer: [
-    {
-      command: `npm run build && node e2e/server.ts dist ${port}`,
-      // The tests check the site and not the content, so they never depend on Salesforce.
-      env: { CONTENT_SOURCE: 'local' },
-      port,
-      reuseExistingServer: false,
+  // Everything is built first, so the tests never run against an old build. One build follows the
+  // other, because both write their endpoints to the same folder. The production build is last.
+  webServer: {
+    command: [
+      'STYLEGUIDE=true npm run build -- --outDir dist-styleguide',
+      'npm run build',
+      `node e2e/server.ts ${port} ${styleguidePort}`,
+    ].join(' && '),
+    // The tests check the site and not Salesforce, so they never depend on it. The endpoints have
+    // no credentials here and must fail in a way that a visitor can live with.
+    env: {
+      CONTENT_SOURCE: 'local',
+      CONTACT_ENABLED: 'true',
+      SALESFORCE_DOMAIN: '',
+      SALESFORCE_CLIENT_ID: '',
+      SALESFORCE_CLIENT_SECRET: '',
     },
-    {
-      // The same site with the internal styleguide, which a production build leaves out.
-      command: `npm run build -- --outDir dist-styleguide && node e2e/server.ts dist-styleguide ${styleguidePort}`,
-      env: { CONTENT_SOURCE: 'local', STYLEGUIDE: 'true' },
-      port: styleguidePort,
-      reuseExistingServer: false,
-    },
-  ],
+    port,
+    reuseExistingServer: false,
+    timeout: 120_000,
+  },
 });
