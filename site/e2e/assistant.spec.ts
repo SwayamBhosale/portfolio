@@ -202,6 +202,38 @@ test('loads its script and starts a session only when it is used', async ({ page
   expect(sent).toEqual([]);
 });
 
+for (const [way, ask] of [
+  ['a suggestion', (page: Page) => panel(page).getByRole('button', { name: 'Which cert' }).click()],
+  [
+    'a typed question',
+    async (page: Page) => {
+      await question(page).fill('Which certifications does Swayam have?');
+      await panel(page).getByRole('button', { name: 'Ask', exact: true }).click();
+    },
+  ],
+] as const) {
+  test(`answers ${way} that was sent before its script arrived`, async ({ page }) => {
+    const sent = await answerWith(page, { body: { reply: 'One certification.' } });
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    let release = (): void => undefined;
+    const held = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    await page.route('**/*.js', async (route) => {
+      await held;
+      await route.continue();
+    });
+    await opener(page).click();
+
+    await ask(page);
+    release();
+
+    await expect(conversation(page)).toContainText('One certification.');
+    expect(sent.map(({ path }) => path)).toEqual(['start', 'message']);
+  });
+}
+
 test('shows the email address when its script cannot be loaded', async ({ page }) => {
   await page.goto('/');
   await page.waitForLoadState('networkidle');
