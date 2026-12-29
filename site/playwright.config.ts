@@ -2,7 +2,9 @@ import { defineConfig, devices } from '@playwright/test';
 
 const port = 4329;
 const styleguidePort = 4330;
-export const styleguideUrl = `http://localhost:${styleguidePort}/styleguide`;
+/** This build has the contact form and the assistant turned off, so it also tests the site alone. */
+export const siteAloneUrl = `http://localhost:${styleguidePort}`;
+export const styleguideUrl = `${siteAloneUrl}/styleguide`;
 /** A sample project with every section, which real projects do not have yet. */
 export const sampleProjectUrl = `${styleguideUrl}/project`;
 
@@ -27,7 +29,7 @@ export default defineConfig({
   // other, because both write their endpoints to the same folder. The production build is last.
   webServer: {
     command: [
-      'STYLEGUIDE=true npm run build -- --outDir dist-styleguide',
+      'STYLEGUIDE=true CONTACT_ENABLED=false AGENT_ENABLED=false npm run build -- --outDir dist-styleguide',
       'npm run build',
       `node e2e/server.ts ${port} ${styleguidePort}`,
     ].join(' && '),

@@ -134,6 +134,41 @@ test('keeps the question and shows the email address when it fails', async ({ pa
   await expect(failure).toBeHidden();
 });
 
+for (const [reason, status, body] of [
+  ['the firewall refuses the request', 429, '<!doctype html><title>Too many requests</title>'],
+  ['the assistant was just switched off', 503, '{"error":"unavailable"}'],
+  ['the answer has another form', 200, '{"answer":"Hello"}'],
+] as const) {
+  test(`shows the email address when ${reason}`, async ({ page }) => {
+    await page.route('/api/assistant/*', (route) => route.fulfill({ status, body }));
+    await page.goto('/');
+    await opener(page).click();
+    await question(page).fill('What was built?');
+    await question(page).press('Enter');
+
+    await expect(panel(page).getByRole('alert').getByRole('link')).toBeVisible();
+    await expect(question(page)).toHaveValue('What was built?');
+  });
+}
+
+test('shows the email address when the visitor is offline', async ({ page, context }) => {
+  await answerWith(page, { body: { reply: 'An integration.' } });
+  await page.goto('/');
+  await opener(page).click();
+  await question(page).fill('What was built?');
+  await question(page).press('Enter');
+  await expect(conversation(page)).toContainText('An integration.');
+  await page.unroute('/api/assistant/*');
+  await context.setOffline(true);
+
+  await question(page).fill('And then?');
+  await question(page).press('Enter');
+
+  await expect(panel(page).getByRole('alert')).toBeVisible();
+  await expect(conversation(page)).toContainText('An integration.');
+  await expect(question(page)).toHaveValue('And then?');
+});
+
 test('explains a question that is empty or too long, and sends nothing', async ({ page }) => {
   const sent = await answerWith(page);
   await page.goto('/');

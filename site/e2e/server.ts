@@ -43,9 +43,6 @@ const contentTypes: Record<string, string> = {
 };
 const compressible = /text|javascript|svg|xml/;
 
-/** Each file is compressed once. Doing it for every request would slow the tests down. */
-const compressed = new Map<string, Buffer>();
-
 async function findFile(folder: string, path: string) {
   // A path that climbs out of the folder is normalised to one inside it.
   const inside = normalize(`/${path}`);
@@ -59,8 +56,11 @@ async function findFile(folder: string, path: string) {
   return { status: 404, file: '/404.html', body: await readFile(join(folder, '404.html')) };
 }
 
-const serve = (folder: string) =>
-  createServer((request, response) => {
+function serve(folder: string) {
+  // Each file is compressed once. Doing it for every request would slow the tests down.
+  const compressed = new Map<string, Buffer>();
+
+  return createServer((request, response) => {
     void (async () => {
       const path = decodeURIComponent(new URL(request.url ?? '/', 'http://localhost').pathname);
       if (path !== '/' && path.endsWith('/')) {
@@ -103,6 +103,7 @@ const serve = (folder: string) =>
       response.writeHead(400).end();
     });
   });
+}
 
 serve('dist-styleguide/client').listen(Number(styleguidePort));
 // Last, because the tests start as soon as this port answers.

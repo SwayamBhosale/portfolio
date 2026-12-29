@@ -100,6 +100,18 @@ test('keeps the text and shows the email address when sending fails', async ({ p
   await expect(page.getByText('Delivered.')).toBeVisible();
 });
 
+test('keeps the text when the firewall refuses the message', async ({ page }) => {
+  const body = '<!doctype html><title>Too many requests</title>';
+  await page.route('/api/contact', (route) => route.fulfill({ status: 429, body }));
+  await page.goto('/');
+  await fillIn(page);
+
+  await sendButton(page).click();
+
+  await expect(page.getByRole('alert').getByRole('link')).toBeVisible();
+  await expect(field(page, 'Message')).toHaveValue('Hello.\nCan we talk?');
+});
+
 test('says that it is offline instead of losing the text', async ({ page, context }) => {
   await page.goto('/');
   await fillIn(page);
