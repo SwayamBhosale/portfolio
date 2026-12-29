@@ -290,8 +290,8 @@ test.describe('without JavaScript', () => {
         await expect(heading).toBeVisible();
       }
       await expect(page.getByRole('heading', { level: 2 })).toHaveCount(6);
-      await expect(page.getByText('Built with')).toHaveCount(3);
-      for (const details of await page.getByText('Built with').all()) {
+      await expect(page.getByRole('main').getByText('Built with')).toHaveCount(3);
+      for (const details of await page.getByRole('main').getByText('Built with').all()) {
         await expect(details).toBeVisible();
       }
       await expect(page.getByRole('button', { name: /Quick look/ })).toHaveCount(0);

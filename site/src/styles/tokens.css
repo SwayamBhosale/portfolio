@@ -85,6 +85,7 @@
   --layer-scene: 1;
   --layer-content: 2;
   --layer-wire: 6;
+  --layer-launcher: 40;
   --layer-header: 50;
 
   /* Motion */

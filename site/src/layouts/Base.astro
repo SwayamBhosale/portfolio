@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import bodyFont from '../assets/fonts/libre-franklin-latin.woff2?url';
 import headingFont from '../assets/fonts/source-serif-4-latin.woff2?url';
+import Assistant from '../components/Assistant.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import SearchTags from '../components/SearchTags.astro';
@@ -73,6 +74,7 @@ const title = pageTitle(candidate, page);
       <slot />
     </main>
     <Footer candidate={candidate} notice={notice} links={footerLinks} />
+    {sections.length > 0 && <Assistant email={candidate.email} />}
   </body>
 </html>
 
