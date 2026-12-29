@@ -4,7 +4,7 @@
         <apexClass>PortfolioContentApi</apexClass>
         <enabled>true</enabled>
     </classAccesses>
-    <description>Read the public portfolio content through the content API. For the integration user of the site build only.</description>
+    <description>Read the public portfolio content through the content API. For the user of the site build and the user of the assistant. It can change nothing.</description>
     <fieldPermissions>
         <editable>false</editable>
         <field>Candidate__c.About__c</field>

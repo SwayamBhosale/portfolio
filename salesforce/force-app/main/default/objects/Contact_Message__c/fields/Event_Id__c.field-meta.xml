@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Event_Id__c</fullName>
+    <description>ID of the platform event. Salesforce can deliver an event more than once, and a unique ID stops a second record.</description>
+    <externalId>true</externalId>
+    <label>Event ID</label>
+    <length>36</length>
+    <required>true</required>
+    <type>Text</type>
+    <unique>true</unique>
+    <caseSensitive>false</caseSensitive>
+</CustomField>

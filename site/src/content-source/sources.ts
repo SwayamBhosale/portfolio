@@ -1,4 +1,5 @@
-import { readFromSalesforce, type Environment } from './salesforce.ts';
+import type { Environment } from '../salesforce/client.ts';
+import { readFromSalesforce } from './salesforce.ts';
 
 /** Each source returns the raw content document. The caller checks it against the schema. */
 const sources = {

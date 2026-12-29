@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Company__c</fullName>
+    <description>Company that the visitor typed. Optional.</description>
+    <label>Company</label>
+    <length>100</length>
+    <required>false</required>
+    <type>Text</type>
+</CustomField>

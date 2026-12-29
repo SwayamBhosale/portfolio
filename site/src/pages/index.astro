@@ -10,6 +10,7 @@ import Skills from '../components/home/Skills.astro';
 import { getContent } from '../content-source';
 import Base from '../layouts/Base.astro';
 import { badgeNotice } from '../lib/badges';
+import { isOn } from '../lib/features';
 import { homeSections } from '../lib/navigation';
 import { personData } from '../lib/structured-data';
 
@@ -36,14 +37,15 @@ const { candidate, credentials, experience, projects, strengths, tools } = conte
     <Certifications candidate={candidate} credentials={credentials} />
     <Skills strengths={strengths} />
     <About candidate={candidate} />
-    <Contact candidate={candidate} />
+    <Contact candidate={candidate} form={isOn(process.env, 'CONTACT_ENABLED')} />
     <PageWire />
   </div>
 </Base>
 
 <script>
   import { setUpCardTransition } from '../scripts/card-transition';
-  import { setUpDelivery, setUpScenes, setUpWalker } from '../scripts/home-motion';
+  import { setUpContactForm } from '../scripts/contact-form';
+  import { deliverOnSight, setUpDelivery, setUpScenes, setUpWalker } from '../scripts/home-motion';
   import { setUpEntrances } from '../scripts/motion';
   import { setUpPageWire } from '../scripts/page-wire';
   import { setUpCardLabel, setUpLean } from '../scripts/pointer';
@@ -63,6 +65,13 @@ const { candidate, credentials, experience, projects, strengths, tools } = conte
 
     const postbox = home.querySelector('.postbox');
     if (postbox) setUpDelivery(postbox);
+
+    const letter = home.querySelector<HTMLElement>('.letter');
+    if (letter && postbox) {
+      setUpContactForm(letter, () => {
+        deliverOnSight(postbox);
+      });
+    }
 
     const cards = home.querySelector<HTMLElement>('#projects .cards');
     const label = home.querySelector<HTMLElement>('.open-label');

@@ -85,7 +85,7 @@ test('an address with a slash at the end leads to the one without', async ({ pag
 });
 
 test('the build contains no placeholder, private file or secret', async () => {
-  const files = await readdir('dist', { recursive: true });
+  const files = await readdir('dist/client', { recursive: true });
   expect(
     files.filter((name) => /_private|\.env|\.map$|CONTENT\.md|styleguide|sample/i.test(name)),
   ).toEqual([]);
@@ -97,7 +97,7 @@ test('the build contains no placeholder, private file or secret', async () => {
     /_private|BEGIN [A-Z ]*PRIVATE KEY|client_secret|api\.vercel\.com\/v1\/integrations\/deploy/i,
   ];
   for (const name of files.filter((name) => /\.(html|css|js|txt|xml|svg)$/.test(name))) {
-    const text = await readFile(`dist/${name}`, 'utf8');
+    const text = await readFile(`dist/client/${name}`, 'utf8');
     for (const pattern of unwanted) expect(text.match(pattern)?.[0], name).toBeUndefined();
   }
 });

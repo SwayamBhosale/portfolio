@@ -139,16 +139,22 @@ test.describe('opening', () => {
       document.adoptedStyleSheets = [held];
     });
 
-  /** Lets the opening go and returns how long it takes at its present speed. */
+  /**
+   * Returns how long the held opening will take at its present speed. It is not timed with a clock,
+   * because that would also measure how busy the computer is.
+   */
   const openingTime = (page: Page) =>
     page.evaluate(async () => {
-      const start = performance.now();
-      document.adoptedStyleSheets = [];
       const steps = (
         document.querySelector('.hero')?.getAnimations({ subtree: true }) ?? []
       ).filter(({ effect }) => Number(effect?.getComputedTiming().duration) < 5000);
-      await Promise.all(steps.map(({ finished }) => finished));
-      return performance.now() - start;
+      // A new speed counts only from the moment the animation is ready.
+      await Promise.all(steps.map(({ ready }) => ready));
+      const times = steps.map(
+        ({ effect, currentTime, playbackRate }) =>
+          (Number(effect?.getComputedTiming().endTime) - Number(currentTime)) / playbackRate,
+      );
+      return Math.max(...times);
     });
 
   test('shows the main text from the first frame', async ({ page }) => {
@@ -185,7 +191,7 @@ test.describe('opening', () => {
 
     await page.mouse.wheel(0, 100);
 
-    expect(await openingTime(page)).toBeLessThan(2000);
+    await expect.poll(() => openingTime(page)).toBeLessThan(2000);
   });
 });
 
@@ -263,7 +269,8 @@ test.describe('with reduced motion', () => {
     const hidden = await page.locator('main :is(h1, h2, h3, p, li, dt, a)').evaluateAll((all) =>
       all
         // The details of a closed card are opened with its plus button.
-        .filter((element) => !element.closest('[aria-hidden], .details'))
+        // Messages of the contact form are hidden until there is something to say.
+        .filter((element) => !element.closest('[aria-hidden], .details, [hidden]'))
         .filter((element) => !element.checkVisibility({ opacityProperty: true }))
         .map(({ textContent }) => textContent),
     );
@@ -283,8 +290,8 @@ test.describe('without JavaScript', () => {
         await expect(heading).toBeVisible();
       }
       await expect(page.getByRole('heading', { level: 2 })).toHaveCount(6);
-      await expect(page.getByText('Built with')).toHaveCount(3);
-      for (const details of await page.getByText('Built with').all()) {
+      await expect(page.getByRole('main').getByText('Built with')).toHaveCount(3);
+      for (const details of await page.getByRole('main').getByText('Built with').all()) {
         await expect(details).toBeVisible();
       }
       await expect(page.getByRole('button', { name: /Quick look/ })).toHaveCount(0);

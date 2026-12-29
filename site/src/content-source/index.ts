@@ -1,5 +1,5 @@
 import { parseContent, type SiteContent } from './content';
-import type { Environment } from './salesforce';
+import type { Environment } from '../salesforce/client';
 import { chooseSource, readSource } from './sources';
 
 export type { ProjectWithDetails, SiteContent } from './content';

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Email_Failed__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Set by the flow when the record was saved but the email could not be sent.</description>
+    <inlineHelpText>The message was saved, but no email was sent about it.</inlineHelpText>
+    <label>Email Failed</label>
+    <type>Checkbox</type>
+</CustomField>

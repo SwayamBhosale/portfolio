@@ -38,4 +38,4 @@ More detail: [Salesforce setup](docs/salesforce-setup.md), [content model](docs/
 
 ## Status
 
-The live site reads its content from Salesforce. Next come the contact form and the assistant.
+The site reads its content from Salesforce. The contact form sends a platform event that a flow saves and emails to me, and an Agentforce agent answers questions about my work. Both can be turned off, and the site is complete without them. Next comes the final test round.

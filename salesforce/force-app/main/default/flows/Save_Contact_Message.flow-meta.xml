@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Send_Email</name>
+        <label>Send Email</label>
+        <locationX>176</locationX>
+        <locationY>455</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <faultConnector>
+            <targetReference>Mark_Email_Failed</targetReference>
+        </faultConnector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>emailAddresses</name>
+            <value>
+                <elementReference>Find_Recipient.Email__c</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <elementReference>Email_Subject</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>Email_Body</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>sendRichBody</name>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+    </actionCalls>
+    <apiVersion>68.0</apiVersion>
+    <description>Saves a message from the contact form and sends an email about it to the public address of the candidate. A failed email never loses the message: the record stays and is marked.</description>
+    <environments>Default</environments>
+    <interviewLabel>Save Contact Message {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Save Contact Message</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Save_Message</name>
+        <label>Save Message</label>
+        <locationX>176</locationX>
+        <locationY>347</locationY>
+        <connector>
+            <targetReference>Send_Email</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Company__c</field>
+            <value>
+                <elementReference>$Record.Company__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Event_Id__c</field>
+            <value>
+                <elementReference>$Record.EventUuid</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Message__c</field>
+            <value>
+                <elementReference>$Record.Message__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Sender_Email__c</field>
+            <value>
+                <elementReference>$Record.Sender_Email__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Sender_Name__c</field>
+            <value>
+                <elementReference>$Record.Sender_Name__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Contact_Message__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordLookups>
+        <name>Find_Recipient</name>
+        <label>Find Recipient</label>
+        <locationX>176</locationX>
+        <locationY>239</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Save_Message</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Site_Key__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>main</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Candidate__c</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Email__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Mark_Email_Failed</name>
+        <label>Mark Email Failed</label>
+        <locationX>440</locationX>
+        <locationY>563</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Save_Message</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Email_Failed__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <object>Contact_Message__c</object>
+    </recordUpdates>
+    <runInMode>SystemModeWithoutSharing</runInMode>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Find_Recipient</targetReference>
+        </connector>
+        <object>Portfolio_Contact__e</object>
+        <triggerType>PlatformEvent</triggerType>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <description>Plain text, so nothing a visitor types can become a link or a picture.</description>
+        <name>Email_Body</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>From: {!$Record.Sender_Name__c}
+Email: {!$Record.Sender_Email__c}
+Company: {!$Record.Company__c}
+
+{!$Record.Message__c}
+
+--
+Sent with the contact form of the portfolio site. To answer, write to the address above. A reply to this email does not reach the sender.</text>
+    </textTemplates>
+    <textTemplates>
+        <name>Email_Subject</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Portfolio message from {!$Record.Sender_Name__c}</text>
+    </textTemplates>
+</Flow>

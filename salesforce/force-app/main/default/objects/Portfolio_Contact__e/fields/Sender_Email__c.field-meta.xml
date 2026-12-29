@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sender_Email__c</fullName>
+    <description>Email address that the visitor typed. An event has no email field type, so the site checks the format.</description>
+    <label>Sender Email</label>
+    <length>254</length>
+    <required>true</required>
+    <type>Text</type>
+</CustomField>

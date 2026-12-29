@@ -1,17 +1,20 @@
 ---
 interface Props {
-  href: string;
+  /** Where a link leads. Without it this is a real button. */
+  href?: string;
+  type?: 'button' | 'submit';
   /** `accent` is for the one main action on a dark surface. */
   variant?: 'primary' | 'secondary' | 'accent';
   size?: 'small' | 'medium' | 'large';
 }
 
-const { href, variant = 'primary', size = 'medium' } = Astro.props;
+const { href, type = 'button', variant = 'primary', size = 'medium' } = Astro.props;
+const Tag = href ? 'a' : 'button';
 ---
 
-<a class:list={['button', variant, size]} href={href}>
+<Tag class:list={['button', variant, size]} href={href} type={href ? undefined : type}>
   <slot />
-</a>
+</Tag>
 
 <style>
   .button {
@@ -20,9 +23,11 @@ const { href, variant = 'primary', size = 'medium' } = Astro.props;
     justify-content: center;
     border: 2px solid transparent;
     border-radius: var(--radius-button);
+    font-family: inherit;
     font-weight: 600;
     line-height: 1.2;
     text-decoration: none;
+    cursor: pointer;
     transition: transform var(--duration-hover) var(--ease-arrive);
   }
 

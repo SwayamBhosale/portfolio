@@ -1,0 +1,213 @@
+---
+import { contactLimits, trapField } from '../../lib/contact';
+import Button from '../Button.astro';
+
+interface Props {
+  /** Shown when a message cannot be sent. */
+  email: string;
+}
+
+const { email } = Astro.props;
+
+const lines = [
+  { name: 'name', label: 'Name', type: 'text', autocomplete: 'name', required: true },
+  { name: 'email', label: 'Email', type: 'email', autocomplete: 'email', required: true },
+  {
+    name: 'company',
+    label: 'Company (optional)',
+    type: 'text',
+    autocomplete: 'organization',
+    required: false,
+  },
+] as const;
+---
+
+<div class="letter" data-enter="rise">
+  {/* The script sends the form. Without it, the answer of the endpoint would replace the page. */}
+  <form action="/api/contact" method="post" aria-label="Send me a message">
+    {lines.map(({ name, label, type, autocomplete, required }) => (
+      <div class:list={['field', name]}>
+        <label for={`contact-${name}`}>{label}</label>
+        <input
+          id={`contact-${name}`}
+          name={name}
+          type={type}
+          autocomplete={autocomplete}
+          required={required}
+          aria-describedby={`contact-${name}-problem`}
+        />
+        <p class="problem" id={`contact-${name}-problem`} hidden />
+      </div>
+    ))}
+    <div class="field message">
+      <label for="contact-message">Message</label>
+      <textarea
+        id="contact-message"
+        name="message"
+        rows="5"
+        required
+        aria-describedby="contact-message-hint contact-message-problem"
+      ></textarea>
+      <p class="hint" id="contact-message-hint">
+        Up to {contactLimits.message.toLocaleString('en-US')} characters.
+      </p>
+      <p class="problem" id="contact-message-problem" hidden></p>
+    </div>
+    <div class="trap" aria-hidden="true">
+      <label for="contact-trap">Leave this empty</label>
+      <input id="contact-trap" name={trapField} type="text" tabindex="-1" autocomplete="off" />
+    </div>
+    <div class="send">
+      <Button type="submit" variant="accent" size="large">
+        <span class="ready">Send message</span>
+        <span class="busy">Sending…</span>
+      </Button>
+      <p class="hint">
+        Your details are saved in my private Salesforce org and emailed to me. I use them only to
+        answer you.
+      </p>
+    </div>
+    <p class="failure" role="alert" data-failure hidden>
+      Your message was not sent, but your text is still here. Try again, or write to{' '}
+      <a href={`mailto:${email}`}>{email}</a>.
+    </p>
+  </form>
+  <p class="visually-hidden" role="status" data-progress></p>
+  <p class="sent" tabindex="-1" data-sent hidden>
+    Delivered. Thank you, I'll get back to you.
+  </p>
+</div>
+
+<style>
+  .letter {
+    --focus: var(--deep-blue);
+
+    max-width: 660px;
+    margin-top: var(--space-7);
+    padding: clamp(20px, 3vw, 36px);
+    border-radius: var(--radius-panel);
+    background: var(--paper);
+    color: var(--navy);
+  }
+
+  form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  form[hidden] {
+    display: none;
+  }
+
+  .company,
+  .message,
+  .send,
+  .failure {
+    grid-column: 1 / -1;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: var(--size-small);
+    font-weight: 600;
+  }
+
+  input,
+  textarea {
+    display: block;
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 14px;
+    border: var(--border-line);
+    border-radius: var(--radius-button);
+    background: var(--white);
+    color: var(--navy);
+    font: inherit;
+    line-height: var(--leading-text);
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  /* The colour is never the only sign: a message below the field says what is wrong. */
+  [aria-invalid] {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 2px var(--orange);
+  }
+
+  .hint {
+    color: var(--text-muted);
+    font-size: var(--size-label);
+  }
+
+  .problem {
+    margin-top: 6px;
+    padding-left: 10px;
+    border-left: 4px solid var(--orange);
+    font-size: var(--size-label);
+    font-weight: 600;
+  }
+
+  .message .hint {
+    margin-top: 6px;
+  }
+
+  /* Out of sight instead of hidden, because some programs skip hidden fields. */
+  .trap {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .send {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-5);
+  }
+
+  .send .hint {
+    flex: 1 1 260px;
+  }
+
+  .busy,
+  .send :global([aria-disabled]) .ready {
+    display: none;
+  }
+
+  .send :global([aria-disabled]) .busy {
+    display: inline;
+  }
+
+  .failure {
+    padding: var(--space-4);
+    border: 2px solid var(--orange);
+    border-radius: var(--radius-button);
+    overflow-wrap: anywhere;
+  }
+
+  .sent {
+    font-family: var(--font-heading);
+    font-size: var(--size-card);
+    letter-spacing: var(--tracking-card);
+    line-height: var(--leading-card);
+  }
+
+  /* Without scripting nothing could be sent. The email address is right below. */
+  @media (scripting: none) {
+    .letter {
+      display: none;
+    }
+  }
+
+  @media (max-width: 760px) {
+    form {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
