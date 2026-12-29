@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { handleContact } from './contact';
+import { post, salesforce, signedIn } from './testing';
 
 const env = {
   CONTACT_ENABLED: 'true',
@@ -19,29 +20,7 @@ beforeEach(() => {
   log.mockClear();
 });
 
-const signedIn = () => Response.json({ access_token: 'the-token' });
 const published = () => Response.json({ success: true }, { status: 201 });
-
-function salesforce(...answers: (() => Response | Error)[]) {
-  return vi.fn<typeof fetch>(() => {
-    const answer = answers.shift()?.();
-    if (!answer) throw new Error('An unexpected call');
-    return answer instanceof Error ? Promise.reject(answer) : Promise.resolve(answer);
-  });
-}
-
-function post(body: unknown, headers: Record<string, string> = {}): Request {
-  return new Request('https://site.example/api/contact', {
-    method: 'POST',
-    headers: {
-      host: 'site.example',
-      origin: 'https://site.example',
-      'content-type': 'application/json',
-      ...headers,
-    },
-    body: typeof body === 'string' ? body : JSON.stringify(body),
-  });
-}
 
 describe('sending a message', () => {
   it('publishes one event with the values of the form', async () => {
