@@ -141,21 +141,28 @@ test.describe('with motion', () => {
   test.use({ contextOptions: { reducedMotion: 'no-preference' } });
 
   test('delivers the packet to the postbox after a message was sent', async ({ page }) => {
+    // Counts the starts. The movement is short, so a look at the page could come too late.
+    await page.addInitScript(() => {
+      const animate = Element.prototype.animate;
+      Element.prototype.animate = function (...settings) {
+        if (this.matches('.postbox-packet')) {
+          const { dataset } = document.documentElement;
+          dataset['deliveries'] = String(Number(dataset['deliveries'] ?? 0) + 1);
+        }
+        return animate.apply(this, settings);
+      };
+    });
+    const deliveries = () =>
+      page.evaluate(() => Number(document.documentElement.dataset['deliveries'] ?? 0));
     await answerWith(page, 200, { sent: true });
     await page.goto('/');
     await fillIn(page);
-    const moving = () =>
-      page
-        .locator('.postbox-packet')
-        .evaluate((packet) =>
-          packet.getAnimations().some(({ playState }) => playState === 'running'),
-        );
-    await expect.poll(moving).toBe(false);
+    const before = await deliveries();
 
     await sendButton(page).click();
     await page.locator('.postbox').scrollIntoViewIfNeeded();
 
-    await expect.poll(moving, { intervals: [50] }).toBe(true);
+    await expect.poll(deliveries).toBeGreaterThan(before);
   });
 });
 
