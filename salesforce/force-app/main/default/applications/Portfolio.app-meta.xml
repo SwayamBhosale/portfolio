@@ -17,5 +17,6 @@
     <tabs>Experience__c</tabs>
     <tabs>Credential__c</tabs>
     <tabs>Skill__c</tabs>
+    <tabs>Contact_Message__c</tabs>
     <uiType>Lightning</uiType>
 </CustomApplication>
