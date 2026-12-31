@@ -126,7 +126,7 @@ const project = z.strictObject({
   slug,
   title: text,
   summary: text,
-  imageKey: z.enum(['ticket', 'form', 'signup']),
+  imageKey: z.enum(['ticket', 'form', 'signup', 'site']),
   domain: optional(text),
   role: optional(text),
   team: optional(text),

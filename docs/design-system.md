@@ -95,11 +95,11 @@ The browser decides when the new page first appears, so the stylesheet with that
 
 ## Sharing image and icons
 
-`npm run share-images` draws `share.png` and the icons in `site/public/` from the site's own components. Run it again after the name, the tagline or the kingfisher changes.
+`npm run share-images` draws `share.png` and the icons in `site/public/`, and the architecture picture of the project "This portfolio", from the site's own components. Run it again after the name, the tagline or a drawing changes.
 
 ## Photo and résumé
 
-- **Photo:** `site/src/assets/photo.jpeg`, a temporary picture. To change it, replace the file and update its description in `About.astro`. Without a file the frame is left out.
+- **Photo:** save a portrait, at least 1000 px on the short side, as `site/src/assets/photo.jpg`. Until there is one, the kingfisher hangs in the frame.
 - **Résumé:** `site/public/resume.pdf`. To change it, replace the file. The links in the header, menu, hero, record card and contact section appear while `resumeUrl` is set in the content. Search engines are asked not to index the file, because the current one shows a phone number. That rule is in `site/vercel.json`.
 
 ## Trailhead artwork

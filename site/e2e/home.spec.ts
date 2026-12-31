@@ -34,6 +34,15 @@ test.describe('content', () => {
     }
   });
 
+  test('does not show a picture of somebody else as Swayam', async ({ page }) => {
+    await page.goto('/');
+    const frame = page.locator('#about figure');
+
+    // A portrait says whose it is. Without one, the kingfisher hangs there under its own name.
+    const portraits = await frame.getByRole('img').count();
+    await expect(frame).toHaveText(portraits > 0 ? /^Swayam/ : 'My messenger');
+  });
+
   test('shows the sections in the order of the header links', async ({ page }) => {
     await page.goto('/');
 
@@ -60,6 +69,16 @@ test.describe('content', () => {
     await expect(trail.getByRole('link', { name: 'See the profile' })).toBeVisible();
     await expect(page.getByRole('contentinfo')).toContainText('not affiliated with or endorsed');
   });
+
+  for (const width of [1440, 1181, 1180, 390]) {
+    test(`has a profile link that nothing covers at ${width} px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto('/');
+
+      // A trial does everything except the click, and fails when something else would receive it.
+      await page.getByRole('link', { name: 'See the profile' }).click({ trial: true });
+    });
+  }
 
   for (const width of [1440, 390, 360]) {
     // Salesforce allows its badges only unaltered.
@@ -248,11 +267,14 @@ test.describe('motion', () => {
       );
     await expect.poll(running).toBe(0);
 
+    // The packet follows the scroll position for some frames, and then the loop has to stop.
     const frames = () => page.evaluate(() => document.documentElement.dataset['frames']);
-    const before = await frames();
-    await page.waitForTimeout(500);
-
-    expect(await frames()).toBe(before);
+    const sleeps = async () => {
+      const before = await frames();
+      await page.waitForTimeout(500);
+      return (await frames()) === before;
+    };
+    await expect.poll(sleeps).toBe(true);
   });
 });
 
@@ -290,7 +312,7 @@ test.describe('without JavaScript', () => {
         await expect(heading).toBeVisible();
       }
       await expect(page.getByRole('heading', { level: 2 })).toHaveCount(6);
-      await expect(page.getByRole('main').getByText('Built with')).toHaveCount(3);
+      await expect(page.getByRole('main').getByText('Built with')).toHaveCount(4);
       for (const details of await page.getByRole('main').getByText('Built with').all()) {
         await expect(details).toBeVisible();
       }

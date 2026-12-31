@@ -72,7 +72,7 @@ function serve(folder: string) {
         if (!new RegExp(`^${source}$`).test(path)) continue;
         for (const { key, value } of headers) response.setHeader(key, value);
       }
-      if (path.startsWith('/api/')) {
+      if (path.startsWith('/api/') || path === '/_image') {
         const answer = await endpoints.fetch(toRequest(request));
         response.writeHead(answer.status, Object.fromEntries(answer.headers));
         response.end(Buffer.from(await answer.arrayBuffer()));

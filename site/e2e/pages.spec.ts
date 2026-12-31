@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { expectNoSidewaysScroll, expectNoViolations } from './accessibility';
+import { nextControl } from './keyboard';
 
 const site = 'https://swayambhosale.vercel.app';
 
@@ -69,10 +70,10 @@ for (const { name, path, status, heading, title } of pages) {
 test('the 404 page leads back to the home page with the keyboard', async ({ page }) => {
   await page.goto('/this-page-does-not-exist');
 
-  await page.keyboard.press('Tab');
+  await page.keyboard.press(nextControl(page));
   await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
   await page.keyboard.press('Enter');
-  await page.keyboard.press('Tab');
+  await page.keyboard.press(nextControl(page));
   await expect(page.getByRole('link', { name: 'Go to the home page' })).toBeFocused();
   await page.keyboard.press('Enter');
 
@@ -94,7 +95,7 @@ test('the sitemap lists every page and robots.txt leads to it', async ({ request
 
   const sitemap = await (await request.get('/sitemap.xml')).text();
   const addresses = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, address]) => address ?? '');
-  expect(addresses).toHaveLength(4);
+  expect(addresses).toHaveLength(5);
   for (const address of addresses) {
     const response = await request.get(address.replace(site, ''), { maxRedirects: 0 });
     expect(response.status(), address).toBe(200);

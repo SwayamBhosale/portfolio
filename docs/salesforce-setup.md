@@ -150,7 +150,8 @@ To turn a part off, set its switch to `false` and redeploy. A new value for `AGE
 1. In the Vercel project, open **Firewall**, then **Configure**, then **New Rule**. Name it `Limit API requests`.
 2. If **Request Path** starts with `/api/`, and **Method** equals `POST`.
 3. Then **Rate Limit**: **Fixed Window**, 60 seconds, 20 requests, key **IP**, and the follow-up **Too Many Requests (429)**.
-4. **Save Rule**, **Review Changes**, **Publish**. It works at once, without a new deployment.
+4. **Save Rule**, **Review Changes**, **Publish**. A saved rule does nothing until it is published. Then it works at once, without a new deployment.
+5. Test it with the command in the monthly list of `docs/runbook.md`. Some of the answers must be 429.
 
 A question needs one request, so a person does not reach the limit. The Hobby plan allows one rule of this kind for each project.
 
@@ -164,7 +165,9 @@ A question needs one request, so a person does not reach the limit. The Hobby pl
 
 - **New image:** Salesforce holds only the name of an image. Commit the file to the site repository first, then use its name as the image key.
 - **Backup:** run `npm run content:pull` after a larger change and commit the file. Hidden records are not included, so drafts never reach the public repository.
-- **Restore:** `npm run content:import` loads the file into the org. It replaces newer edits in Salesforce with what the file says, so look at the preview first. It never deletes a record.
+- **Restore:** `npm run content:import` loads the file into the org. It replaces newer edits in Salesforce with what the file says, so pull first and look at the preview. It never deletes a record.
+
+`docs/runbook.md` has the same steps in detail, and how to replace a secret, roll back, or restore a lost org.
 
 ## Who can do what
 
@@ -181,14 +184,6 @@ A question needs one request, so a person does not reach the limit. The Hobby pl
 The content API returns only records that are shown on the site. The integration user could still read a hidden record with its own query, so **hidden does not mean confidential**. Never write client names or internal details in any record.
 
 Checked on 28 December 2026 with the real sign-in of the integration user: it sees only the seven portfolio objects, it cannot change them, and it cannot read accounts, contacts or `Last Published`. Like every Salesforce user, it can read the names and email addresses of the other users in the org.
-
-## Replace the consumer secret
-
-Do this at once if the secret was shown anywhere, for example in a chat, a screenshot or a log.
-
-1. In **External Client App Manager**, open the app, then **Settings**, **OAuth Settings**, **Consumer Key and Secret**, and create new values there.
-2. Update `SALESFORCE_CLIENT_ID` and `SALESFORCE_CLIENT_SECRET` in Vercel and in `site/.env`.
-3. Run `npm run content:pull` to test them. A build that ran with the old values fails, and the live site stays as it was.
 
 ## When something fails
 

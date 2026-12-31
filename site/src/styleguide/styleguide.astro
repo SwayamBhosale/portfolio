@@ -154,7 +154,7 @@ const radii = ['small', 'button', 'option', 'step', 'record', 'panel'];
     title="Project cards: with every field, open, and with required fields only"
     id="projects"
   >
-    <ProjectCards>
+    <ProjectCards count={3}>
       <ProjectCard
         {...sampleProject}
         title="Sample project with every field"
@@ -181,7 +181,7 @@ const radii = ['small', 'button', 'option', 'step', 'record', 'panel'];
   </Example>
 
   <Example title="Project cards with today's real content">
-    <ProjectCards>
+    <ProjectCards count={projects.length}>
       {projects.map(({ title, summary, imageKey, tools, result, role }, index) => (
         <ProjectCard
           title={title}

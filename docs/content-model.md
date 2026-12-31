@@ -77,7 +77,7 @@ To add a screenshot, save it as `site/src/assets/projects/<image key>.png` and a
 
 - The trail has three places for superbadges. It shows the newest three, and the text says how many there are in total.
 - The hero underlines the word "connect". A headline without that word has no underline.
-- The project colours repeat after the third project.
+- The project colours repeat after the third project. On a wide screen all cards share one row, and four are the most that fit.
 
 ## Unfinished content
 

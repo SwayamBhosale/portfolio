@@ -25,6 +25,11 @@
                 <default>false</default>
                 <label>signup</label>
             </value>
+            <value>
+                <fullName>site</fullName>
+                <default>false</default>
+                <label>site</label>
+            </value>
         </valueSetDefinition>
     </valueSet>
 </CustomField>

@@ -24,6 +24,19 @@ export default defineConfig({
     },
     // 360 px is the narrowest width the site supports.
     { name: 'phone', use: { ...devices['Pixel 7'], viewport: { width: 360, height: 740 } } },
+    {
+      name: 'firefox',
+      use: { ...devices['Desktop Firefox'], viewport: { width: 1440, height: 900 } },
+    },
+    // WebKit is the engine of Safari.
+    {
+      name: 'webkit',
+      use: { ...devices['Desktop Safari'], viewport: { width: 1440, height: 900 } },
+    },
+    {
+      name: 'webkit-phone',
+      use: { ...devices['iPhone 14'], viewport: { width: 390, height: 844 } },
+    },
   ],
   // Everything is built first, so the tests never run against an old build. One build follows the
   // other, because both write their endpoints to the same folder. The production build is last.

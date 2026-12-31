@@ -92,7 +92,7 @@ const details = [
 <style>
   .card {
     --card-text: var(--text-body);
-    --closed-width: calc((100cqw - 2 * var(--space-5)) / 3.85);
+    --closed-width: calc((100cqw - (var(--count) - 1) * var(--space-5)) / (var(--count) + 0.85));
 
     position: relative;
     display: grid;
