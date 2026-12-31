@@ -39,3 +39,14 @@ test('the assistant endpoints are on the server and fail quietly', async ({ requ
   });
   expect(message.status()).toBe(400);
 });
+
+test('nobody can make the server resize pictures', async ({ page, request }) => {
+  await page.goto('/');
+  const picture = await page.locator('img').first().getAttribute('src');
+
+  const response = await request.get('/_image', {
+    params: { href: picture ?? '', w: '4000', f: 'png' },
+  });
+
+  expect(response.status()).toBe(404);
+});
