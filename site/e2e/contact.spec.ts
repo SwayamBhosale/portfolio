@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { expectNoSidewaysScroll, expectNoViolations } from './accessibility';
+import { nextControl } from './keyboard';
 
 // An accessibility check in the middle of an entrance would measure text that is half faded in.
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
@@ -29,13 +30,13 @@ test('sends a message with the keyboard and confirms it', async ({ page }) => {
 
   await field(page, 'Name').focus();
   await page.keyboard.type('Ada');
-  await page.keyboard.press('Tab');
+  await page.keyboard.press(nextControl(page));
   await page.keyboard.type('ada@example.com');
-  await page.keyboard.press('Tab');
-  await page.keyboard.press('Tab');
+  await page.keyboard.press(nextControl(page));
+  await page.keyboard.press(nextControl(page));
   await page.keyboard.type('Hello.');
   // The hidden field is not in the way.
-  await page.keyboard.press('Tab');
+  await page.keyboard.press(nextControl(page));
   await expect(sendButton(page)).toBeFocused();
   await page.keyboard.press('Enter');
 

@@ -47,7 +47,10 @@ test('every link inside the site works', async ({ page, request }) => {
 test('every page works under the content security policy', async ({ page }) => {
   const problems: string[] = [];
   page.on('console', (message) => {
-    if (message.type() === 'error') problems.push(message.text());
+    if (message.type() !== 'error') return;
+    // Firefox writes this itself when a test window is behind another one. The page opens as usual.
+    if (message.text().includes('Skipped ViewTransition due to document being hidden')) return;
+    problems.push(message.text());
   });
   page.on('pageerror', ({ message }) => problems.push(message));
 
