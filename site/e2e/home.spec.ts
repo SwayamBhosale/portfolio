@@ -267,11 +267,14 @@ test.describe('motion', () => {
       );
     await expect.poll(running).toBe(0);
 
+    // The packet follows the scroll position for some frames, and then the loop has to stop.
     const frames = () => page.evaluate(() => document.documentElement.dataset['frames']);
-    const before = await frames();
-    await page.waitForTimeout(500);
-
-    expect(await frames()).toBe(before);
+    const sleeps = async () => {
+      const before = await frames();
+      await page.waitForTimeout(500);
+      return (await frames()) === before;
+    };
+    await expect.poll(sleeps).toBe(true);
   });
 });
 
