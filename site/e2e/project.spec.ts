@@ -64,6 +64,27 @@ test.describe('section navigation', () => {
   });
 });
 
+test('the project about this site has a picture of the architecture and its code', async ({
+  page,
+}) => {
+  // An accessibility check in the middle of an entrance would measure text that is half faded in.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/projects/this-portfolio');
+
+  const picture = page.getByRole('img', { name: /the browser talks only to Vercel/ }).first();
+  await picture.scrollIntoViewIfNeeded();
+  await expect(picture).toHaveJSProperty('complete', true);
+  expect(await picture.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(
+    0,
+  );
+  await expect(page.getByRole('link', { name: 'Code on GitHub' })).toHaveAttribute(
+    'href',
+    'https://github.com/SwayamBhosale/portfolio',
+  );
+  await expectNoViolations(page);
+  await expectNoSidewaysScroll(page);
+});
+
 test('a real project shows no empty section', async ({ page }) => {
   await page.goto('/projects/government-form-filling');
 

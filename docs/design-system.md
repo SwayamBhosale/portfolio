@@ -95,7 +95,7 @@ The browser decides when the new page first appears, so the stylesheet with that
 
 ## Sharing image and icons
 
-`npm run share-images` draws `share.png` and the icons in `site/public/` from the site's own components. Run it again after the name, the tagline or the kingfisher changes.
+`npm run share-images` draws `share.png` and the icons in `site/public/`, and the architecture picture of the project "This portfolio", from the site's own components. Run it again after the name, the tagline or a drawing changes.
 
 ## Photo and résumé
 

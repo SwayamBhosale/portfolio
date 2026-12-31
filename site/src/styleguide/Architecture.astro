@@ -1,0 +1,118 @@
+---
+import Cloud from '../components/illustrations/Cloud.astro';
+
+/**
+ * The architecture picture of the project "This portfolio". `npm run share-images` saves it as
+ * src/assets/projects/portfolio-architecture.png. docs/architecture.md has the same diagram.
+ */
+const boxes = [
+  { x: 30, y: 110, width: 210, height: 600, lines: ["Visitor's", 'browser'] },
+  { x: 380, y: 110, width: 300, height: 120, lines: ['Static pages'] },
+  { x: 380, y: 320, width: 300, height: 130, lines: ['Site build'] },
+  { x: 380, y: 580, width: 300, height: 130, lines: ['Server endpoints'] },
+  { x: 950, y: 320, width: 340, height: 130, lines: ['Content records'] },
+  { x: 950, y: 500, width: 340, height: 110, lines: ['Contact event', 'and flow'] },
+  { x: 950, y: 645, width: 340, height: 90, lines: ['Agentforce agent'] },
+];
+const panels = [
+  { x: 350, width: 360, name: 'Vercel' },
+  { x: 920, width: 400, name: 'Salesforce org' },
+];
+const arrows = [
+  { d: 'M240 170H372', label: ['reads'], x: 297, y: 156 },
+  { d: 'M240 645H372', label: ['sends'], x: 297, y: 631 },
+  { d: 'M530 320V240', label: ['creates'], x: 590, y: 286 },
+  { d: 'M680 358H942', label: ['reads once', 'per build'], x: 815, y: 312 },
+  { d: 'M950 412H688', label: ['Publish starts it'], x: 815, y: 446, accent: true },
+  { d: 'M680 620C780 620 840 556 942 556', label: ['publishes'], x: 790, y: 562 },
+  { d: 'M680 670C780 670 840 692 942 692', label: ['asks'], x: 800, y: 730 },
+];
+/** Centres one or two lines of text on a height. */
+const lineY = (middle: number, index: number, count: number) =>
+  middle + 10 + (index - (count - 1) / 2) * 36;
+---
+
+<svg id="architecture" width="1350" height="790" viewBox="0 0 1350 790" fill="none">
+  <defs>
+    <marker
+      id="tip"
+      viewBox="0 0 12 12"
+      refX="7"
+      refY="6"
+      markerWidth="5"
+      markerHeight="5"
+      orient="auto"
+    >
+      <path d="M1 1L11 6L1 11Z" fill="context-stroke"></path>
+    </marker>
+  </defs>
+  <rect width="1350" height="790" fill="var(--paper)"></rect>
+  {panels.map(({ x, width, name }) => (
+    <>
+      <rect x={x} y="24" width={width} height="742" rx="28" fill="var(--pale)" />
+      <text class="panel" x={x + 30} y="78">
+        {name}
+      </text>
+    </>
+  ))}
+  <g transform="translate(1000 110) scale(.74) translate(-720 -553)">
+    <Cloud />
+  </g>
+  {boxes.map(({ x, y, width, height, lines }) => (
+    <>
+      <rect
+        x={x}
+        y={y}
+        width={width}
+        height={height}
+        rx="16"
+        fill="var(--white)"
+        stroke="var(--navy)"
+        stroke-width="4"
+      />
+      {lines.map((line, index) => (
+        <text class="box" x={x + width / 2} y={lineY(y + height / 2, index, lines.length)}>
+          {line}
+        </text>
+      ))}
+    </>
+  ))}
+  {arrows.map(({ d, label, x, y, accent }) => (
+    <>
+      <path
+        d={d}
+        stroke={accent ? 'var(--orange)' : 'var(--deep-blue)'}
+        stroke-width="5"
+        marker-end="url(#tip)"
+      />
+      {label.map((line, index) => (
+        <text class="label" x={x} y={y + index * 28}>
+          {line}
+        </text>
+      ))}
+    </>
+  ))}
+</svg>
+
+<style>
+  text {
+    fill: var(--navy);
+    font-family: var(--font-body);
+    text-anchor: middle;
+  }
+
+  .panel {
+    font-family: var(--font-heading);
+    font-size: 38px;
+    text-anchor: start;
+  }
+
+  .box {
+    font-size: 31px;
+    font-weight: 600;
+  }
+
+  .label {
+    font-size: 25px;
+  }
+</style>

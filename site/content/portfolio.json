@@ -147,9 +147,65 @@
       "summary": "Linked a partner signup website to Salesforce, with validation and testing built in.",
       "imageKey": "signup",
       "tools": ["Apex", "APIs", "event handling", "validation", "integration testing"]
+    },
+    {
+      "slug": "this-portfolio",
+      "title": "This portfolio",
+      "summary": "A static website whose content, contact form and assistant run on Salesforce.",
+      "imageKey": "site",
+      "team": "Solo project",
+      "timeline": "December 2026",
+      "tools": ["Astro", "TypeScript", "Apex", "Flow", "Platform Events", "Agentforce", "Vercel"],
+      "repositoryUrl": "https://github.com/SwayamBhosale/portfolio",
+      "problemSummary": "The site had to show my Salesforce work, load quickly on a phone and stay online when Salesforce is not available.",
+      "challenge": "The contact form said that a message was delivered, but no record appeared. The event subscription was stuck, and Salesforce showed no error. Deploying the flow again renewed it, and I wrote down how to check it.",
+      "failureHandling": "If Salesforce cannot be reached during a build, or a field is not valid, the build stops and the last good site stays online. If a message cannot be sent, the text stays in the form and my email address is shown. If the assistant is off or not available, the rest of the site is complete without it.",
+      "testing": "Browser tests run in Chromium, Firefox and WebKit. They cover screens from 360 to 1920 px, the keyboard, reduced motion, a slow connection and the pages without JavaScript. Apex tests run with every deployment to Salesforce, and a failed test cancels the deployment.",
+      "limitation": "A stuck event subscription still shows no error, so I check it by hand.",
+      "lessonDifferently": "I would add an automatic check that every message sent through the form also became a record, because a stuck subscription shows no error."
     }
   ],
-  "decisions": [],
+  "decisions": [
+    {
+      "project": "this-portfolio",
+      "question": "Build the site in Salesforce, or beside it?",
+      "options": [
+        {
+          "name": "Experience Cloud site",
+          "forAndAgainst": "Everything is on one platform. The platform limits design and page weight, and visitors depend on the org."
+        },
+        {
+          "name": "Static site with content in Salesforce",
+          "forAndAgainst": "Full control over design and speed. The integration has to be built, secured and maintained."
+        },
+        {
+          "name": "Static site with content in files",
+          "forAndAgainst": "The simplest choice. It shows no Salesforce work, and every change needs a commit."
+        }
+      ],
+      "choice": "A static site, with Salesforce as the backend",
+      "reason": "I wanted the site itself to be an example of my Salesforce work, and still load fast and stay online when Salesforce is not available.",
+      "cost": "There are two platforms to maintain, and credentials between them to protect.",
+      "effect": "Visitors do not depend on Salesforce to read the site."
+    },
+    {
+      "project": "this-portfolio",
+      "question": "Read Salesforce on every visit, or only when I publish?",
+      "options": [
+        {
+          "name": "On every visit",
+          "forAndAgainst": "Changes appear at once. Every visitor waits for Salesforce, and the page fails when Salesforce fails."
+        },
+        {
+          "name": "When I click Publish",
+          "forAndAgainst": "Visitors never wait for Salesforce. A change appears after one build."
+        }
+      ],
+      "choice": "Rebuild the site when I click Publish",
+      "reason": "The content changes a few times a month, so a short wait after publishing costs less than a wait on every visit.",
+      "effect": "API use depends on how often I publish, not on how many people visit."
+    }
+  ],
   "projectItems": [
     {
       "project": "salesforce-zendesk-integration",
@@ -180,6 +236,81 @@
       "project": "partner-signup-onboarding",
       "type": "My work",
       "text": "Included validation, event handling and testing."
+    },
+    {
+      "project": "this-portfolio",
+      "type": "Goal",
+      "text": "Let me change the content in Salesforce and publish it with one click."
+    },
+    {
+      "project": "this-portfolio",
+      "type": "Goal",
+      "text": "Keep every page readable when Salesforce is not available."
+    },
+    {
+      "project": "this-portfolio",
+      "type": "Goal",
+      "text": "Never send a Salesforce token to a visitor's browser."
+    },
+    {
+      "project": "this-portfolio",
+      "type": "My work",
+      "text": "Built the website, the Salesforce data model and the content API."
+    },
+    {
+      "project": "this-portfolio",
+      "type": "My work",
+      "text": "Built a Publish button in Salesforce that starts a new build of the site."
+    },
+    {
+      "project": "this-portfolio",
+      "type": "My work",
+      "text": "Built a contact form that publishes a platform event, and a flow that saves and emails the message."
+    },
+    {
+      "project": "this-portfolio",
+      "type": "My work",
+      "text": "Built an Agentforce assistant with one read-only action."
+    },
+    {
+      "project": "this-portfolio",
+      "type": "Step",
+      "text": "Edit in Salesforce",
+      "imageKey": "salesforce",
+      "caption": "I change a record and click Publish."
+    },
+    {
+      "project": "this-portfolio",
+      "type": "Step",
+      "text": "Check in the build",
+      "imageKey": "check",
+      "caption": "Vercel reads the content once and checks every field."
+    },
+    {
+      "project": "this-portfolio",
+      "type": "Step",
+      "text": "Read on the site",
+      "imageKey": "website",
+      "caption": "Visitors get finished pages that need no call to Salesforce."
+    },
+    {
+      "project": "this-portfolio",
+      "type": "Detail",
+      "text": "How a contact message travels",
+      "caption": "A small server endpoint checks the message and publishes a platform event. A flow saves it as a record and sends me an email. The visitor does not wait for either."
+    },
+    {
+      "project": "this-portfolio",
+      "type": "Detail",
+      "text": "What keeps the assistant safe",
+      "caption": "It answers from public portfolio facts and has no action that changes data. The browser gets an encrypted reference instead of the real session, and the assistant can be switched off."
+    },
+    {
+      "project": "this-portfolio",
+      "type": "Screen",
+      "text": "Architecture: the browser talks only to Vercel. The build on Vercel reads content records from Salesforce, and server endpoints pass on contact messages and questions. Publish in Salesforce starts a new build.",
+      "imageKey": "portfolio-architecture",
+      "caption": "No arrow leads from the browser to Salesforce. That is the main rule of the design."
     }
   ]
 }

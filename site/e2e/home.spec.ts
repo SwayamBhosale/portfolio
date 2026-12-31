@@ -312,7 +312,7 @@ test.describe('without JavaScript', () => {
         await expect(heading).toBeVisible();
       }
       await expect(page.getByRole('heading', { level: 2 })).toHaveCount(6);
-      await expect(page.getByRole('main').getByText('Built with')).toHaveCount(3);
+      await expect(page.getByRole('main').getByText('Built with')).toHaveCount(4);
       for (const details of await page.getByRole('main').getByText('Built with').all()) {
         await expect(details).toBeVisible();
       }

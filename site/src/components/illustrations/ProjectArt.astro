@@ -1,10 +1,11 @@
 ---
 import Cloud from './Cloud.astro';
 import Drawing from './Drawing.astro';
+import Kingfisher from './Kingfisher.astro';
 import Packet from './Packet.astro';
 
 interface Props {
-  kind: 'ticket' | 'form' | 'signup';
+  kind: 'ticket' | 'form' | 'signup' | 'site';
 }
 
 const { kind } = Astro.props;
@@ -251,6 +252,63 @@ const { kind } = Astro.props;
       </g>
     </>
   )}
+  {kind === 'site' && (
+    <>
+      <path
+        d="M48 48Q48 36 60 35L330 24Q342 24 342 36L348 262Q348 274 336 274L64 284Q52 284 52 272Z"
+        fill="var(--paper)"
+        stroke="var(--navy)"
+        stroke-width="5"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M49 78L48 48Q48 36 60 35L330 24Q342 24 342 36L343 66Z"
+        fill="var(--blue)"
+        stroke="var(--navy)"
+        stroke-width="5"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M72 58h.1M92 57h.1M112 56h.1"
+        stroke="var(--navy)"
+        stroke-width="10"
+        stroke-linecap="round"
+      />
+      <path
+        d="M80 116L188 111M80 142L160 138"
+        stroke="var(--navy)"
+        stroke-width="9"
+        stroke-linecap="round"
+      />
+      <path
+        d="M80 176L176 172M80 200L150 197"
+        stroke="var(--sky)"
+        stroke-width="9"
+        stroke-linecap="round"
+      />
+      <path
+        d="M182 250C220 256 290 254 330 246"
+        stroke="var(--navy)"
+        stroke-width="4"
+        stroke-linecap="round"
+      />
+      <g transform="translate(272 250) scale(.62)">
+        <Kingfisher />
+      </g>
+      <path
+        d="M96 283C70 350 150 330 176 372"
+        stroke="var(--navy)"
+        stroke-width="3"
+        stroke-linecap="round"
+      />
+      <g transform="translate(150 306) scale(0.5) translate(-720 -553)">
+        <Cloud />
+      </g>
+      <g class="art-packet site-packet">
+        <Packet />
+      </g>
+    </>
+  )}
 </Drawing>
 
 <style>
@@ -266,6 +324,12 @@ const { kind } = Astro.props;
   .signup-packet {
     offset-path: path('M208 258C300 262 250 372 330 378');
     offset-distance: 45%;
+  }
+
+  /* From the cloud up to the page: content travels in this direction. */
+  .site-packet {
+    offset-path: path('M176 372C150 330 70 350 96 283');
+    offset-distance: 60%;
   }
 
   .art-line {

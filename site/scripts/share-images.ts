@@ -1,6 +1,7 @@
 /**
- * Makes the sharing image and the icons in public/ from the site's own drawings. Run it with
- * `npm run share-images` after the name, the tagline or the drawings change.
+ * Makes the sharing image and the icons in public/, and the architecture picture of the project
+ * "This portfolio", from the site's own drawings. Run it with `npm run share-images` after the
+ * name, the tagline or the drawings change.
  */
 import { writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -16,6 +17,19 @@ try {
   await page.goto(`http://localhost:${server.address.port}/styleguide/share`);
   await page.evaluate(() => document.fonts.ready);
   await page.locator('#share').screenshot({ path: publicFile('share.png') });
+
+  const architecture = page.locator('#architecture');
+  // One and a half times as large, so that it stays sharp on a phone and in the viewer.
+  await architecture.evaluate((svg) => {
+    svg.setAttribute('width', '2025');
+    svg.setAttribute('height', '1185');
+    svg.setAttribute('style', 'max-width: none');
+  });
+  await architecture.screenshot({
+    path: fileURLToPath(
+      new URL('../src/assets/projects/portfolio-architecture.png', import.meta.url),
+    ),
+  });
 
   const icon = page.locator('#icon');
   for (const [name, size] of [

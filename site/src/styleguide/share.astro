@@ -8,8 +8,9 @@ import Packet from '../components/illustrations/Packet.astro';
 import Pole from '../components/illustrations/Pole.astro';
 import Wire from '../components/illustrations/Wire.astro';
 import { getContent } from '../content-source';
+import Architecture from './Architecture.astro';
 
-/** The sharing image and the icon. scripts/share-images.ts takes pictures of them. */
+/** The sharing image, the icon and the architecture picture. scripts/share-images.ts takes pictures of them. */
 const { candidate } = await getContent();
 ---
 
@@ -42,6 +43,7 @@ const { candidate } = await getContent();
         <rect x="-184" y="-238" width="260" height="260" fill="var(--pale)"></rect>
         <Kingfisher />
       </svg>
+      <Architecture />
     </main>
   </body>
 </html>

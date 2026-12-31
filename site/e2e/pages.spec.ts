@@ -95,7 +95,7 @@ test('the sitemap lists every page and robots.txt leads to it', async ({ request
 
   const sitemap = await (await request.get('/sitemap.xml')).text();
   const addresses = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, address]) => address ?? '');
-  expect(addresses).toHaveLength(4);
+  expect(addresses).toHaveLength(5);
   for (const address of addresses) {
     const response = await request.get(address.replace(site, ''), { maxRedirects: 0 });
     expect(response.status(), address).toBe(200);

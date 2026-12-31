@@ -1,8 +1,14 @@
 ---
 /** The row that holds the project cards. Below 1180 px the cards stack. */
+interface Props {
+  /** How many cards share the row. */
+  count: number;
+}
+
+const { count } = Astro.props;
 ---
 
-<div class="cards">
+<div class="cards" style={`--count: ${count}`}>
   <slot />
 </div>
 

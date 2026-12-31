@@ -26,7 +26,7 @@ async function crawl(page: Page): Promise<Map<string, Set<string>>> {
 
 test('every link inside the site works', async ({ page, request }) => {
   const found = await crawl(page);
-  expect([...found.keys()].filter((path) => path.startsWith('/projects/'))).toHaveLength(3);
+  expect([...found.keys()].filter((path) => path.startsWith('/projects/'))).toHaveLength(4);
 
   for (const path of found.keys()) {
     const response = await request.get(path, { maxRedirects: 0 });
