@@ -3,6 +3,7 @@ import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import type { Candidate } from '../../content-source';
 import Drawing from '../illustrations/Drawing.astro';
+import Kingfisher from '../illustrations/Kingfisher.astro';
 import PhotoFrame from '../PhotoFrame.astro';
 import SectionHeading from '../SectionHeading.astro';
 import HomeSection from './HomeSection.astro';
@@ -13,17 +14,14 @@ interface Props {
 
 const { candidate } = Astro.props;
 
-/** The picture is src/assets/photo.*. Without that file the frame is left out. */
+/** A portrait at src/assets/photo.* is used when there is one. Until then the kingfisher is shown. */
 const [photo] = Object.values(
   import.meta.glob<ImageMetadata>('../../assets/photo.{jpg,jpeg,png,webp}', {
     eager: true,
     import: 'default',
   }),
 );
-/** Describes the current picture. Change it together with the file. */
-const photoDescription = 'Cartoon man in a white shirt and green trousers, holding out his hands';
-const firstName = candidate.name.split(' ')[0];
-const city = candidate.location.split(',')[0];
+const photoCaption = [candidate.name.split(' ')[0], candidate.location.split(',')[0]].join(', ');
 const paragraphs = [...candidate.about, candidate.personalDetail].filter(Boolean);
 ---
 
@@ -38,12 +36,22 @@ const paragraphs = [...candidate.about, candidate.personalDetail].filter(Boolean
       />
     </Drawing>
   </div>
-  <div class:list={['about', { 'with-photo': photo }]}>
-    {photo && (
-      <PhotoFrame caption={`${firstName}, ${city}`}>
-        <Image src={photo} alt={photoDescription} widths={[400, 800]} sizes="400px" />
-      </PhotoFrame>
-    )}
+  <div class="about">
+    <PhotoFrame caption={photo ? photoCaption : 'My messenger'}>
+      {photo ? (
+        <Image
+          src={photo}
+          alt={`Portrait of ${candidate.name}`}
+          widths={[400, 800]}
+          sizes="400px"
+        />
+      ) : (
+        <Drawing width={340} height={425} viewBox="-212 -300 340 425">
+          <path d="M-212 -10C-100 6 40 8 128 -2" stroke="var(--navy)" stroke-width="5" />
+          <Kingfisher />
+        </Drawing>
+      )}
+    </PhotoFrame>
     <div class="text">
       <SectionHeading size="about">{candidate.aboutHeading}</SectionHeading>
       <div class="paragraphs">
@@ -79,17 +87,8 @@ const paragraphs = [...candidate.about, candidate.personalDetail].filter(Boolean
     min-width: 0;
   }
 
-  .with-photo .text {
+  .text {
     padding-top: 90px;
-  }
-
-  /* Without a photo the text takes both columns, below the wire. */
-  @media (min-width: 1001px) {
-    .about:not(.with-photo) .text {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 96px;
-      padding-top: 56px;
-    }
   }
 
   .paragraphs {

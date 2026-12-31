@@ -34,6 +34,15 @@ test.describe('content', () => {
     }
   });
 
+  test('does not show a picture of somebody else as Swayam', async ({ page }) => {
+    await page.goto('/');
+    const frame = page.locator('#about figure');
+
+    // A portrait says whose it is. Without one, the kingfisher hangs there under its own name.
+    const portraits = await frame.getByRole('img').count();
+    await expect(frame).toHaveText(portraits > 0 ? /^Swayam/ : 'My messenger');
+  });
+
   test('shows the sections in the order of the header links', async ({ page }) => {
     await page.goto('/');
 
