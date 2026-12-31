@@ -1,6 +1,6 @@
 # Architecture
 
-This describes the finished system. `docs/plan.md` shows the day each part is built.
+This describes the finished system. `docs/runbook.md` shows how to run it.
 
 ## Components
 
@@ -134,6 +134,7 @@ sequenceDiagram
 - Scripts and styles are never put inside the HTML, so the policy needs no exception for them. The one exception is `style-src-attr`, for small values such as the place of a word in a headline. An attribute like that cannot run code.
 - The résumé has no content policy, because browsers show a PDF inside a page of their own that the policy could block.
 - Vercel adds `Strict-Transport-Security` itself.
+- Astro adds an endpoint for resizing pictures, `/_image`, to every site with a server. This site makes its pictures during the build, so the endpoint is closed and answers 404.
 - The toolbar that Vercel puts on preview deployments is blocked by the policy. This is expected.
 
 Secrets are kept in Vercel environment variables, Salesforce Setup and a local `.env` file that git ignores.
