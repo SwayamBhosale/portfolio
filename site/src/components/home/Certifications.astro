@@ -137,8 +137,10 @@ const shown =
     position: absolute;
   }
 
+  /* The drawing covers the whole section, so clicks have to pass through it to the links. */
   .land {
     inset: 0;
+    pointer-events: none;
   }
 
   .intro {

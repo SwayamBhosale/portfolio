@@ -61,6 +61,16 @@ test.describe('content', () => {
     await expect(page.getByRole('contentinfo')).toContainText('not affiliated with or endorsed');
   });
 
+  for (const width of [1440, 1181, 1180, 390]) {
+    test(`has a profile link that nothing covers at ${width} px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto('/');
+
+      // A trial does everything except the click, and fails when something else would receive it.
+      await page.getByRole('link', { name: 'See the profile' }).click({ trial: true });
+    });
+  }
+
   for (const width of [1440, 390, 360]) {
     // Salesforce allows its badges only unaltered.
     test(`does not stretch a badge at ${width} px`, async ({ page }) => {
